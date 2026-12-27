@@ -4,7 +4,7 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 **The pages:** https://reports.retroverse.studio/
 
-**Status, 2026-12-28:** one game has its page, [*Lot & Block*](https://reports.retroverse.studio/lot-and-block/), with [eight towns played by a program](https://reports.retroverse.studio/lot-and-block/samples.html). The cartridge on the game's page makes the code. What a link holds, byte by byte, is in that repo: `grow-test/tools/report.py`.
+**Status, 2026-12-28:** one game has its page, [*Lot & Block*](https://reports.retroverse.studio/lot-and-block/), with [ten towns played by a program](https://reports.retroverse.studio/lot-and-block/samples.html). The cartridge on the game's page makes the report's code. The page can also show the town itself as a book, from more codes, with a page for each block. The simulated towns have those codes; the cartridge does not make them yet. What a link holds, byte by byte, is in that repo: `grow-test/tools/report.py` and `city.py`.
 
 ## See it
 
@@ -22,10 +22,10 @@ make test     check the links and the history
 | File | What |
 | --- | --- |
 | `site/index.html` | The front door. The codes on the television open this short address, and the first letter after the `#` says which game's page to go on to |
-| `site/lot-and-block/` | *Lot & Block*'s page: what its link holds, its charts, its words and its look |
+| `site/lot-and-block/` | *Lot & Block*'s page: what its link holds, its charts, its words and its look. `land.js` draws the bare land from its number, `city.js` unpacks the town, and `book.js` makes the book |
 | `site/shell.js`, `site/shell.css` | What every game's page shares: open, save, print, sort, archive |
 | `site/history.js` | The saved games, in the browser's own storage. Each game has a list of its own |
-| `tools/simulate.py`, `tools/serve.py` | The simulated towns, and a small server to show the site |
+| `tools/simulate.py`, `tools/serve.py`, `tools/tiles.py` | The simulated towns, a small server to show the site, and the game's pictures for the page |
 
 One short address for every cartridge leaves the most room in the code, and a fix to the shared part reaches every game.
 
@@ -40,6 +40,8 @@ One short address for every cartridge leaves the most room in the code, and a fi
 | `draw(root, report, options)` | The report itself |
 | `sorts`, `filters`, `bests` | How the saved ones are sorted and sifted, and the best of them |
 | `resize` | What to do when the window changes width. It may be left out |
+| `gather(code, scans, saved)` | For a game with more than one code: puts them together, and says what is still to scan. It may be left out |
+| `book(report)` | Whether there is a book to print as well. It may be left out |
 
 ## Private
 

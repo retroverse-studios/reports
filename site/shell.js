@@ -21,9 +21,21 @@ function tell(text, label, act) {
 const saved = () => (box ? history.read(box, KEY) : []);
 const day = (t) => new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 
+// What a page has been shown in earlier scans. A game that needs more than one code puts them together (gather).
+let loose = null;
+const scans = { read: () => { try { return (box && JSON.parse(box.getItem(KEY + "-scans"))) || loose; } catch { return loose; } }, write: (v) => { loose = v; try { box.setItem(KEY + "-scans", JSON.stringify(v)); } catch { /* it lasts as long as the page is open */ } } };
+
 const check = (code) => { const report = G.parse(code); return report ? { key: G.key(report), line: G.line(report) } : null; };
 
 // ---------------------------------------------------------------- a report
+function scan(code) {
+  const got = G.gather(code, scans, saved().map((r) => r.code));
+  if (got.code) {
+    if (got.code !== code) window.history.replaceState(null, "", "#" + got.code);
+    show(got.code);
+  } else { open = null; draw(); }
+  if (got.say) tell(got.say, got.to ? "Go to it" : "", () => document.getElementById(got.to).scrollIntoView());
+}
 function show(code) {
   const report = G.parse(code), was = report && saved().find((r) => r.key === G.key(report));
   open = report ? { code, report, name: was ? was.name : "" } : null;
@@ -40,6 +52,8 @@ function draw() {
     $("report").className = G.id;
     G.draw($("report"), open.report, { name: open.name, most: history.MOST, rename });
   }
+  $("book").hidden = !open || !G.book || !G.book(open.report);
+  $("print").textContent = $("book").hidden ? "Print, or save as PDF" : "Print the report only";
   mark();
   list();
 }
@@ -61,7 +75,9 @@ $("save").onclick = () => {
     list();
   } catch { tell("This browser will not let the page save anything. A private window may be the reason. You can still print the report or copy its link."); }
 };
-$("print").onclick = () => window.print();
+const print = (book) => { document.body.classList.toggle("whole", book); window.print(); };
+$("print").onclick = () => print(false);
+$("book").onclick = () => print(true);
 $("copy").onclick = async () => {
   const link = location.href.split("#")[0] + "#" + open.code;
   try { await navigator.clipboard.writeText(link); tell("The link is copied. Whoever has it can see this report, without the name you gave it."); } catch { tell("Copy this link: " + link); }
@@ -120,7 +136,7 @@ $("file").onchange = async () => {
 
 const go = () => {
   const code = location.hash.slice(1);
-  if (code === "history") { if (!open) draw(); $("history").scrollIntoView(); } else if (code) show(code); else { open = null; draw(); }
+  if (code === "history") { if (!open) draw(); $("history").scrollIntoView(); } else if (code) (G.gather ? scan : show)(code); else { open = null; draw(); }
 };
 window.addEventListener("hashchange", go);
 let wide = window.innerWidth, wait = 0;

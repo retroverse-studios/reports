@@ -28,3 +28,15 @@ The plan this came from is in the studio's own notes. The steps before this fold
 Changed the same evening. Each game has a page in its own look with a list of its own, as the Fortune Machines do. The address in the codes stays as it was, and sends a code on to its game. Towns saved in the first hour move over by themselves. The question of what to call the list goes away: each game has its own word, and *Lot & Block*'s is "Your towns".
 
 **The cartridge makes its own code.** The same evening, in the `lot-and-block` repo. What a link holds moved there with it, so that the cartridge, the simulated towns and the page follow one description.
+
+## 2026-12-28: the town as a book
+
+**The question.** Michael scanned the cartridge's own code: "It scanned, put it on the web page and update the manual. Then let's start on the book." The book is his idea: the town printed, with a page for each block, because the survey map alone is only a dot a lot.
+
+**Packing the town.** The page draws the bare land itself from its number, so only what was built is sent. 78 towns were played to measure it: some by the tidy simulated players, and some by a new one that lets its streets turn and branch, more as a person might. A town came to 42 to 150 bytes, and the middle one to 81. A code has room for 90, so most towns need one code after the report's, and a sprawling one two. The plan had guessed up to three. The sums are small enough for the Atari's own processor.
+
+**Left out to save room.** Woods that were cleared and then left bare come back as woods in the book.
+
+**Built.** A cover, the survey map in colour, and a page for each block: the block large, in the game's own pictures, a list of what stands there, and which services reach it. The codes can be scanned in any order, and the page says which is missing. It prints one block to a page on A4 and on US Letter; the first printouts ran over on to extra sheets.
+
+**Next.** Michael to say what he thinks of the book. Then the cartridge makes the town's codes.

@@ -1,30 +1,18 @@
 // Lot & Block's report: the town's charter, its years as charts, its grades as a radar plot, and what happened.
-import { parse, key, SUBJECTS } from "./link.js";
+import { parse, key, letters, SUBJECTS } from "./link.js";
+import { part } from "./city.js";
+import { el, s, text, table, count, and } from "./draw.js";
+import { cover, pages } from "./book.js";
 import TILES from "./tiles.js";
 
 const LANDS = ["River Bend", "Lakeland", "Forest", "Crossing", "Plains"], LEVELS = ["Easy", "Normal", "Hard"], FOCUS = ["Money", "Learning", "Leisure", "All round"];
 const LETTERS = "ABCDF", LUCK = ["", "a boom year", "a town fair", "a state grant"], CITY = 200, GOAL = 25;
 const land = (r) => (r.land < 5 ? LANDS[r.land] : `Land no. ${String(r.number).padStart(3, "0")}`);
 const rank = (r) => (r.people >= CITY ? "City" : r.people >= 40 ? "Town" : r.people >= 10 ? "Village" : "Camp");
-const count = (n) => n.toLocaleString("en"), dollars = (n) => "$" + count(n), grade = (g) => (g === null || g === undefined ? "-" : LETTERS[g]);
+const dollars = (n) => "$" + count(n), grade = (g) => (g === null || g === undefined ? "-" : LETTERS[g]);
 const people = (n) => (n === 1 ? "1 person" : `${count(n)} people`);
-const and = (list) => (list.length < 2 ? list.join("") : list.slice(0, -1).join(", ") + " and " + list.at(-1));
 const title = (r) => `A ${rank(r).toLowerCase()} on ${land(r)}`;
 const ending = (r) => (r.bankrupt ? `bankrupt in year ${r.year}` : r.final === null ? `year ${r.year}, no final grade yet` : `final grade ${LETTERS[r.final]}`);
-
-function el(tag, text, cls) {
-  const e = document.createElement(tag);
-  if (text) e.textContent = text;
-  if (cls) e.className = cls;
-  return e;
-}
-function s(tag, attrs, ...kids) {
-  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
-  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
-  e.append(...kids);
-  return e;
-}
-const text = (x, y, words, attrs = {}) => s("text", { x, y, ...attrs }, words);
 
 // ---------------------------------------------------------------- what happened, from the numbers alone
 export function story(r) {
@@ -132,11 +120,39 @@ function radar(r) {
   LETTERS.split("").forEach((l, i) => { const y = 160 - R * (5 - i) / 5; g.append(text(C + 6, y + 12, l, { class: "scale halo" })); });
   return g;
 }
-function table(heads, rows, cls) {
-  const t = el("table", "", cls), h = t.createTHead().insertRow(), b = t.createTBody();
-  heads.forEach((v) => { const c = el("th"); c.scope = "col"; c.append(v); h.append(c); });
-  rows.forEach((r) => { const tr = b.insertRow(); r.forEach((v, i) => { const c = el(i ? "td" : "th", String(v)); if (!i) c.scope = "row"; tr.append(c); }); });
-  return t;
+function moreCodes() {
+  const p = el("section", "", "sheet more");
+  p.append(el("h2", "The town as a book"), el("p", "This report can grow into a book: your whole town from above, a survey map, and a page for every block you have built on, to look through or to print."));
+  const soon = el("p", "The town will come in a code of its own, in the next build of the game. Until then, "), a = el("a", "look through a simulated town's book");
+  a.href = "samples.html";
+  soon.append(a, ".");
+  p.append(soon);
+  return p;
+}
+
+// ---------------------------------------------------------------- the town's own codes, which come after the report's
+// m keeps what has been scanned: the last reports, and codes that wait for the rest. saved is the links of the saved towns.
+export function gather(code, m, saved) {
+  const kept = { reports: [], parts: [], ...m.read() }, p = part(code), r = p ? null : parse(code);
+  if (!p && !r) return { code };
+  if (r) kept.reports = [code, ...kept.reports.filter((c) => c !== code && c.split(".")[0] !== code.split(".")[0])].slice(0, 8);
+  else kept.parts = [code, ...kept.parts.filter((c) => c !== code)].slice(0, 40);
+  m.write(kept);
+  if (r && r.town) return { code };
+  const { chance, year } = p || { chance: r.chance, year: Math.min(255, r.year) }, mine = (c) => { const t = parse(c); return t && t.chance === chance && Math.min(255, t.year) === year ? t : null; };
+  const reports = [...kept.reports, ...saved].filter(mine), first = r ? code : reports[0];
+  const ready = first && [...reports.filter((c) => c.split(".")[0] === first.split(".")[0])].find((c) => parse(c).town);
+  if (!p && ready) return { code: ready };
+  const all = kept.parts.map(part).filter((q) => q && q.chance === chance && q.year === year), want = p || all[0];
+  if (!want) return { code };
+  const set = Array.from({ length: want.parts }, (_, i) => all.find((q) => q.part === i && q.parts === want.parts && q.check === want.check)), missing = set.flatMap((q, i) => (q ? [] : [i + 1]));
+  const have = want.parts === 1 ? "The town's code is here" : missing.length ? `Code ${and(set.flatMap((q, i) => (q ? [i + 1] : [])))} of the town's ${want.parts} is here` : `All ${want.parts} of the town's codes are here`;
+  if (!first) return { say: `${have}. Now scan the report's code, the one that says POINT YOUR PHONE AT THIS, and the book opens.` };
+  if (missing.length) return { code: first, say: `${have}. Scan code ${and(missing)} as well, and the book opens.` };
+  const whole = `${first.split(".")[0]}.${letters([year, want.check, ...set.flatMap((q) => q.data)])}`;
+  if (!parse(whole).town) return { code: first, say: "The town's code does not fit this report. Scan the report's code again, and then the town's." };
+  m.write({ ...kept, parts: kept.parts.filter((c) => { const q = part(c); return q && (q.chance !== chance || q.year !== year); }) });
+  return { code: whole, say: "Your town's book is ready. It comes after the report.", to: "town-book" };
 }
 
 // ---------------------------------------------------------------- the whole report
@@ -145,7 +161,7 @@ function draw(root, r, o) {
   Object.assign(name, { value: o.name, maxLength: o.most, placeholder: "Name your town", autocomplete: "off", spellcheck: false });
   name.setAttribute("aria-label", "The town's name");
   const printed = el("span", o.name || title(r), "printed");
-  name.oninput = () => { printed.textContent = name.value.trim() || title(r); o.rename(name.value); };
+  name.oninput = () => { root.querySelectorAll(".printed, .named").forEach((e) => { e.textContent = name.value.trim() || title(r); }); o.rename(name.value); };
   h.append(name, printed);
   const seal = el("div", "", "seal");
   seal.append(el("span", r.bankrupt ? "Year" : r.final === null ? "So far" : "Final grade"), el("b", r.bankrupt ? r.year : r.final === null ? grade(r.stages.at(-1)?.grades[0]) : LETTERS[r.final]),
@@ -170,7 +186,9 @@ function draw(root, r, o) {
   told.append(...story(r).map((t) => el("li", t)));
   report.append(el("h2", "What kind of town"), two, el("h3", "How it went"), told);
 
-  root.replaceChildren(charter, ...(r.years.length ? [years, report] : []));
+  const front = `A ${rank(r).toLowerCase()} of ${people(r.people)}, in its year ${r.year}. ${land(r)}, ${LEVELS[r.level].toLowerCase()} level.`;
+  root.replaceChildren(...(r.town ? [cover(r, o.name || title(r), front)] : []), charter, ...(r.years.length ? [years, report] : []), ...(r.town ? pages(r, o.name || title(r)) : []));
+  if (!r.town) root.append(moreCodes());
   if (r.years.length) charts(root, r);
   const again = el("p", "", "again"), a = el("a", "Play Lot & Block");
   a.href = "https://lot-and-block.retroverse.studio/";
@@ -181,7 +199,8 @@ function draw(root, r, o) {
 const lowest = (list, get) => list.reduce((a, b) => (get(b.report) < get(a.report) ? b : a));
 export default {
   id: "lot-and-block", name: "Lot & Block", yours: "Your towns",
-  parse, key, title, draw,
+  parse, key, title, draw, gather,
+  book: (r) => !!r.town,
   resize: (root, r) => { if (r.years.length) charts(root, r); },
   line: (r) => `${rank(r)} of ${people(r.people)}, ${ending(r)}`,
   sorts: [{ key: "people", label: "Most people", get: (r) => -r.people }, { key: "money", label: "Most money", get: (r) => -r.money },
