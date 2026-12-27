@@ -1,0 +1,196 @@
+// Lot & Block's report: the town's charter, its years as charts, its grades as a radar plot, and what happened.
+import { parse, key, SUBJECTS } from "./link.js";
+import TILES from "./tiles.js";
+
+const LANDS = ["River Bend", "Lakeland", "Forest", "Crossing", "Plains"], LEVELS = ["Easy", "Normal", "Hard"], FOCUS = ["Money", "Learning", "Leisure", "All round"];
+const LETTERS = "ABCDF", LUCK = ["", "a boom year", "a town fair", "a state grant"], CITY = 200, GOAL = 25;
+const land = (r) => (r.land < 5 ? LANDS[r.land] : `Land no. ${String(r.number).padStart(3, "0")}`);
+const rank = (r) => (r.people >= CITY ? "City" : r.people >= 40 ? "Town" : r.people >= 10 ? "Village" : "Camp");
+const count = (n) => n.toLocaleString("en"), dollars = (n) => "$" + count(n), grade = (g) => (g === null || g === undefined ? "-" : LETTERS[g]);
+const people = (n) => (n === 1 ? "1 person" : `${count(n)} people`);
+const and = (list) => (list.length < 2 ? list.join("") : list.slice(0, -1).join(", ") + " and " + list.at(-1));
+const title = (r) => `A ${rank(r).toLowerCase()} on ${land(r)}`;
+const ending = (r) => (r.bankrupt ? `bankrupt in year ${r.year}` : r.final === null ? `year ${r.year}, no final grade yet` : `final grade ${LETTERS[r.final]}`);
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+function s(tag, attrs, ...kids) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  e.append(...kids);
+  return e;
+}
+const text = (x, y, words, attrs = {}) => s("text", { x, y, ...attrs }, words);
+
+// ---------------------------------------------------------------- what happened, from the numbers alone
+export function story(r) {
+  const y = r.years, out = [], at = (list) => and(list.map((v) => v.year));
+  if (!y.length) return ["The first year has not ended yet, so there is nothing to tell."];
+  const top = y.reduce((a, b) => (b.people > a.people ? b : a));
+  if (r.city) out.push(`It became a city in year ${r.city}` + (r.city < GOAL ? `, ${GOAL - r.city === 1 ? "a year" : `${GOAL - r.city} years`} before the goal.` : "."));
+  else if (r.year < GOAL && !r.bankrupt) out.push(`It has until year ${GOAL} to become a city, and needs ${people(Math.max(1, CITY - r.people))} more.`);
+  else out.push(`It never became a city. That takes ${CITY} people, and the most it had as a year ended was about ${count(top.people)}, in year ${top.year}.`);
+  if (r.bankrupt) out.push(`It went bankrupt in year ${r.year}: it could not pay its upkeep two years running.`);
+  const loss = y.filter((v) => v.loss);
+  if (loss.length === y.length) out.push(y.length > 1 ? "It lost money every year." : "It lost money in its first year.");
+  else if (loss.length > 6) out.push(`It spent more than its tax brought in for ${loss.length} of its ${y.length} years.`);
+  else if (loss.length) out.push(`It lost money in year${loss.length > 1 ? "s" : ""} ${at(loss)}, and paid its way in the rest.`);
+  let best = null;
+  y.forEach((v, i) => { const up = v.people - (i ? y[i - 1].people : 0); if (!best || up > best.up) best = { up, year: v.year }; });
+  if (best.up > 4) out.push(`Its best year for growth was year ${best.year}, with about ${count(best.up)} more people.`);
+  const hot = y.filter((v) => v.fires), bad = hot.filter((v) => v.fires > 2);
+  if (!hot.length) out.push("Nothing burned.");
+  else if (hot.at(-1).year <= y.length - 5) out.push(`The last fire was in year ${hot.at(-1).year}.` + (r.stages.at(-1).grades[1] === 0 ? " Safety ended on an A." : ""));
+  else out.push(`There were fires in ${hot.length} of its ${y.length} years` + (bad.length ? `, and three or more in ${bad.length} of them.` : "."));
+  const wet = y.filter((v) => v.flood), big = wet.filter((v) => v.flood === 2);
+  if (wet.length) out.push(`The water rose in ${wet.length === 1 ? `year ${at(wet)}` : `${wet.length} years`}` + (big.length ? `, with a big flood in year${big.length > 1 ? "s" : ""} ${at(big)}.` : "."));
+  const last = r.stages.at(-1).grades, low = SUBJECTS.filter((_, i) => last[i] !== null && last[i] >= 3);
+  if (low.length) out.push(`${and(low)} finished low. ${low.length > 1 ? "Those are" : "That is"} where the next town could do better.`);
+  else if (last.every((g) => g === 0)) out.push("All five subjects finished on an A.");
+  return out;
+}
+
+// ---------------------------------------------------------------- the street under the charter
+function street(r) {
+  const rows = { City: "hospital house3 shop3 works3 arena house3 hq shop3 university house3 shop3 house3", Town: "trees0 house shop works school house park shop fire house works trees1",
+    Village: "trees1 trees0 house1 house shop1 park house1 works1 house trees0 trees1 trees0", Camp: "trees0 trees1 trees0 trees1 house1 trees0 house1 trees1 trees0 trees1 trees0 trees1" }[rank(r)].split(" ");
+  let d = "";
+  rows.forEach((name, i) => TILES[name].forEach((b, row) => { for (let k = 0; k < 8; k++) if (b & (128 >> k)) d += `M${i * 9 + k} ${row}h1v1h-1z`; }));
+  return s("svg", { viewBox: `0 0 ${rows.length * 9 - 1} 9`, class: "street", "aria-hidden": "true", "shape-rendering": "crispEdges" }, s("path", { d }), s("path", { d: `M0 8h${rows.length * 9 - 1}v.5H0z` }));
+}
+
+// ---------------------------------------------------------------- the charts: a column a year
+const TOPS = [100, 200, 400, 600, 1000, 2000, 4000, 6000, 8000, 10000];
+function columns(r, box, o) {
+  const W = Math.max(300, Math.min(900, box.clientWidth || 860)), L = 66, R = 8, top = 24, H = o.high, foot = top + H, rows = o.rows, tall = foot + 26 + rows.length * 20;
+  const slot = (W - L - R) / GOAL, bar = Math.min(24, slot - 2), max = TOPS.find((t) => t >= Math.max(...r.years.map(o.get), o.least)), y = (v) => foot - v / max * H, mid = (n) => L + slot * (n - .5);
+  const g = s("svg", { viewBox: `0 0 ${W} ${tall}`, class: "chart", role: "img", "aria-label": o.label });
+  for (const v of [0, max / 2, max]) g.append(s("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), class: v ? "grid" : "base" }), text(L - 8, y(v) + 4, o.show(v), { "text-anchor": "end" }));
+  for (const n of [1, 5, 10, 15, 20, 25]) g.append(text(mid(n), foot + 17, n, { "text-anchor": "middle" }));
+  for (const v of r.years) {
+    const h = Math.max(o.get(v) ? 1.5 : 0, foot - y(o.get(v))), c = Math.min(3, h), x = mid(v.year) - bar / 2;
+    g.append(s("path", { d: `M${x} ${foot}v${-(h - c)}q0 ${-c} ${c} ${-c}h${bar - 2 * c}q${c} 0 ${c} ${c}v${h - c}z`, class: "bar", "data-year": v.year }));
+  }
+  if (o.line) g.append(s("line", { x1: L, x2: W - R, y1: y(o.line[0]), y2: y(o.line[0]), class: "goal" }), text(L + 6, y(o.line[0]) - 6, o.line[1], { class: "strong halo" }));
+  if (o.flag) {
+    const v = r.years[o.flag - 1];
+    if (v) g.append(text(Math.min(mid(o.flag), W - R - 34), y(o.get(v)) - 8, "City", { "text-anchor": "middle", class: "strong halo" }));
+  }
+  rows.forEach(([name, mark], i) => {
+    const at = foot + 38 + i * 20;
+    g.append(text(L - 8, at + 4, name, { "text-anchor": "end" }), s("line", { x1: L, x2: W - R, y1: at, y2: at, class: "grid" }));
+    for (const v of r.years) { const m = mark(v); if (m) g.append(m(mid(v.year), at, Math.min(6, slot / 2 - 1))); }
+  });
+  const tip = el("div", "", "tip"), wrap = el("div", "", "plot");      // a year's numbers, under the pointer or a finger
+  tip.hidden = true;
+  const over = (e) => {
+    const b = g.getBoundingClientRect(), n = Math.floor(((e.clientX - b.left) * W / b.width - L) / slot), v = r.years[n];
+    g.querySelectorAll(".on").forEach((p) => p.classList.remove("on"));
+    tip.hidden = !v;
+    if (!v) return;
+    g.querySelector(`[data-year="${v.year}"]`).classList.add("on");
+    tip.replaceChildren(el("b", `Year ${v.year}`), ...facts(v).map((t) => el("span", t)));
+    tip.style.left = Math.max(0, Math.min(b.width - 170, mid(v.year) * b.width / W + (v.year > 13 ? -180 : 14))) + "px";
+  };
+  g.addEventListener("pointermove", over);
+  g.addEventListener("pointerdown", over);
+  g.addEventListener("pointerleave", () => { tip.hidden = true; g.querySelectorAll(".on").forEach((p) => p.classList.remove("on")); });
+  wrap.append(g, tip);
+  box.replaceChildren(wrap);
+}
+const events = (v) => [v.fires && (v.fires > 2 ? "3 fires or more" : v.fires === 1 ? "1 fire" : "2 fires"), ["", "a flood", "a big flood"][v.flood], LUCK[v.luck], v.loss && "lost money", v.debt && "in debt"].filter(Boolean);
+const facts = (v) => [`About ${people(v.people)}`, `About ${dollars(v.money)}`, ...events(v).map((t) => t[0].toUpperCase() + t.slice(1))];
+const flame = (n) => (x, y, k) => s("g", { class: "fire" }, ...Array.from({ length: n }, (_, i) => s("rect", { x: x - k, y: y + 5 - i * 5, width: 2 * k, height: 4 })));
+const wave = (n) => (x, y, k) => s("rect", { class: "flood", x: x - k, y: n > 1 ? y - 6 : y + 1, width: 2 * k, height: n > 1 ? 14 : 7 });
+const gem = (x, y, k) => s("path", { class: "luck", d: `M${x} ${y - k}l${k} ${k}l${-k} ${k}l${-k} ${-k}z` });
+const cross = (x, y, k) => s("path", { class: "lost", d: `M${x - k + 1} ${y - k + 1}l${2 * k - 2} ${2 * k - 2}m0 ${2 - 2 * k}l${2 - 2 * k} ${2 * k - 2}` });
+function charts(root, r) {
+  columns(r, root.querySelector(".people"), { high: 190, get: (v) => v.people, least: CITY + 1, show: count, line: [CITY, "A city: 200 people"], flag: r.city, label: `People at each year's end, years 1 to ${r.years.length}. The table below has the numbers.`,
+    rows: [["Fires", (v) => v.fires && flame(v.fires)], ["Floods", (v) => v.flood && wave(v.flood)]] });
+  columns(r, root.querySelector(".money"), { high: 120, get: (v) => v.money, least: 1, show: dollars, label: `Money at each year's end, years 1 to ${r.years.length}. The table below has the numbers.`,
+    rows: [["Luck", (v) => v.luck && gem], ["Loss", (v) => v.loss && cross]] });
+}
+
+// ---------------------------------------------------------------- the radar plot: five subjects, three stages of the town's life
+function radar(r) {
+  const C = 170, R = 112, g = s("svg", { viewBox: "0 0 340 285", class: "radar", role: "img", "aria-label": "The five grades at three stages of the town. The table beside it has the letters." });
+  const at = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return [C + Math.cos(a) * R * v, 160 + Math.sin(a) * R * v]; }, ring = (v) => SUBJECTS.map((_, i) => at(i, v).join()).join(" ");
+  for (let k = 1; k <= 5; k++) g.append(s("polygon", { points: ring(k / 5), class: "ring" }));
+  SUBJECTS.forEach((name, i) => {
+    const [x, y] = at(i, 1), [tx, ty] = at(i, 1.17);
+    g.append(s("line", { x1: C, y1: 160, x2: x, y2: y, class: "ring" }), text(tx, ty + 4, name, { "text-anchor": i === 0 ? "middle" : i < 3 ? "start" : "end", class: "strong", dx: i === 1 ? -8 : i === 4 ? 8 : 0 }));
+  });
+  const reach = (v) => (v === null ? 0 : (5 - v) / 5), shades = r.stages.map((_, i) => 3 - r.stages.length + i);
+  r.stages.forEach((st, i) => {
+    g.append(s("polygon", { points: st.grades.map((v, k) => at(k, reach(v)).join()).join(" "), class: `stage s${shades[i]}` }));
+    if (i === r.stages.length - 1) st.grades.forEach((v, k) => { const [x, y] = at(k, reach(v)); g.append(s("circle", { cx: x, cy: y, r: 4.5, class: "dot" })); });
+  });
+  LETTERS.split("").forEach((l, i) => { const y = 160 - R * (5 - i) / 5; g.append(text(C + 6, y + 12, l, { class: "scale halo" })); });
+  return g;
+}
+function table(heads, rows, cls) {
+  const t = el("table", "", cls), h = t.createTHead().insertRow(), b = t.createTBody();
+  heads.forEach((v) => { const c = el("th"); c.scope = "col"; c.append(v); h.append(c); });
+  rows.forEach((r) => { const tr = b.insertRow(); r.forEach((v, i) => { const c = el(i ? "td" : "th", String(v)); if (!i) c.scope = "row"; tr.append(c); }); });
+  return t;
+}
+
+// ---------------------------------------------------------------- the whole report
+function draw(root, r, o) {
+  const charter = el("section", "", "sheet charter"), h = el("h1"), name = document.createElement("input");
+  Object.assign(name, { value: o.name, maxLength: o.most, placeholder: "Name your town", autocomplete: "off", spellcheck: false });
+  name.setAttribute("aria-label", "The town's name");
+  const printed = el("span", o.name || title(r), "printed");
+  name.oninput = () => { printed.textContent = name.value.trim() || title(r); o.rename(name.value); };
+  h.append(name, printed);
+  const seal = el("div", "", "seal");
+  seal.append(el("span", r.bankrupt ? "Year" : r.final === null ? "So far" : "Final grade"), el("b", r.bankrupt ? r.year : r.final === null ? grade(r.stages.at(-1)?.grades[0]) : LETTERS[r.final]),
+    el("span", r.bankrupt ? "Bankrupt" : r.final === null ? "Money" : FOCUS[r.focus]));
+  const lead = el("p", `Founded on ${r.land < 5 ? "the land called " : ""}${land(r)}, on the ${LEVELS[r.level].toLowerCase()} level. In year ${r.year} it is a ${rank(r).toLowerCase()} of ${people(r.people)}, with ${dollars(r.money)} in hand.`, "lead");
+  const list = el("dl");
+  for (const [k, v] of [["Rank", rank(r)], ["People", count(r.people)], ["Money", dollars(r.money)], ["Became a city", r.city ? `Year ${r.city}` : r.year < GOAL && !r.bankrupt ? "Not yet" : "Never"]]) { const d = el("div"); d.append(el("dt", k), el("dd", v)); list.append(d); }
+  charter.append(el("p", "Lot & Block: town charter", "over"), h, seal, lead, list, street(r));
+
+  const years = el("section", "", "sheet years");
+  years.append(el("h2", r.years.length === GOAL ? "Twenty-five years" : r.years.length === 1 ? "One year" : `${r.years.length} years`), el("h3", "People, as each year ended"), el("div", "", "people"), el("h3", "Money, as each year ended"), el("div", "", "money"));
+  const more = el("details");
+  more.append(el("summary", "The numbers as a table"), el("p", "People and money for each year are rounded a little, to fit in the code on the television.", "small"),
+    table(["Year", "People", "Money", "What happened"], r.years.map((v) => [v.year, count(v.people), dollars(v.money), events(v).join(", ")]), "numbers"));
+  years.append(more);
+
+  const report = el("section", "", "sheet report"), two = el("div", "", "two"), side = el("div");
+  const stages = r.stages.map((st, i) => { const k = el("span", `Year ${st.year}`, "key"); k.prepend(el("i", "", `s${3 - r.stages.length + i}`)); return k; });
+  side.append(table(["", ...stages], SUBJECTS.map((n, i) => [n, ...r.stages.map((st) => grade(st.grades[i]))]), "grades"), el("p", "The outer ring is an A and the inner one an F.", "small"));
+  if (r.stages.length) two.append(radar(r), side);
+  const told = el("ul", "", "story");
+  told.append(...story(r).map((t) => el("li", t)));
+  report.append(el("h2", "What kind of town"), two, el("h3", "How it went"), told);
+
+  root.replaceChildren(charter, ...(r.years.length ? [years, report] : []));
+  if (r.years.length) charts(root, r);
+  const again = el("p", "", "again"), a = el("a", "Play Lot & Block");
+  a.href = "https://lot-and-block.retroverse.studio/";
+  again.append(a);
+  root.append(again);
+}
+
+const lowest = (list, get) => list.reduce((a, b) => (get(b.report) < get(a.report) ? b : a));
+export default {
+  css: "game.css",
+  parse, key, title, draw,
+  resize: (root, r) => { if (r.years.length) charts(root, r); },
+  line: (r) => `${rank(r)} of ${people(r.people)}, ${ending(r)}`,
+  sorts: [{ key: "people", label: "Most people", get: (r) => -r.people }, { key: "money", label: "Most money", get: (r) => -r.money },
+    { key: "grade", label: "Best final grade", get: (r) => (r.final === null ? 9 : r.final) }, { key: "city", label: "Soonest a city", get: (r) => r.city || 999 }],
+  filters: [{ key: "land", label: "Land", get: land }, { key: "level", label: "Level", get: (r) => LEVELS[r.level] }, { key: "focus", label: "Focus", get: (r) => FOCUS[r.focus] }],
+  bests(all) {
+    const most = lowest(all, (r) => -r.people), rich = lowest(all, (r) => -r.money), out = [["Most people", count(most.report.people), most.name], ["Most money", dollars(rich.report.money), rich.name]];
+    const cities = all.filter((r) => r.report.city);
+    if (cities.length) { const c = lowest(cities, (r) => r.city); out.push(["Soonest a city", `Year ${c.report.city}`, c.name]); }
+    return out;
+  },
+};
