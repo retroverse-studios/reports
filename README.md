@@ -4,7 +4,7 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 **The pages:** https://reports.retroverse.studio/
 
-**Status, 2026-12-27:** one game has its page, [*Lot & Block*](https://reports.retroverse.studio/lot-and-block/), with [eight towns played by a program](https://reports.retroverse.studio/lot-and-block/samples.html). The cartridge does not make the code yet.
+**Status, 2026-12-27:** one game has its page, [*Lot & Block*](https://reports.retroverse.studio/lot-and-block/), with [eight towns played by a program](https://reports.retroverse.studio/lot-and-block/samples.html). The cartridge makes the code in its newest build, which is not on its page yet. What a link holds, byte by byte, is in that repo: `grow-test/tools/report.py`.
 
 ## See it
 
@@ -25,7 +25,6 @@ make test     check the links and the history
 | `site/lot-and-block/` | *Lot & Block*'s page: what its link holds, its charts, its words and its look |
 | `site/shell.js`, `site/shell.css` | What every game's page shares: open, save, print, sort, archive |
 | `site/history.js` | The saved games, in the browser's own storage. Each game has a list of its own |
-| `tools/link.py` | What a *Lot & Block* link holds, byte by byte. The cartridge will write the same |
 | `tools/simulate.py`, `tools/serve.py` | The simulated towns, and a small server to show the site |
 
 One short address for every cartridge leaves the most room in the code, and a fix to the shared part reaches every game.

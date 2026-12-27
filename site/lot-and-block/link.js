@@ -1,4 +1,4 @@
-// What a Lot & Block link holds. tools/link.py writes the same and says what each byte is.
+// What a Lot & Block link holds. The lot-and-block repo's grow-test/tools/report.py writes the same and says what each byte is.
 const SAFE = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_", HEAD = 17;
 export const SUBJECTS = ["Money", "Safety", "Health", "Learning", "Fun"];
 

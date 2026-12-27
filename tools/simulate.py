@@ -14,7 +14,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.join(HERE, "..", "..", "lot-and-block")
 sys.path[:0] = [HERE, os.path.join(LAB, "grow-test", "tools"), os.path.join(LAB, "qr-test", "tools")]
-import link     # noqa: E402
+import report   # noqa: E402
 import town     # noqa: E402
 import tune     # noqa: E402
 
@@ -34,7 +34,7 @@ tune.PLAYERS["spender"] = dict(services={town.PARK: 0, town.FIRE: 0, town.HEALTH
 
 
 def play(player, level, land, seed, focus):
-    """One game -> its report, as link.pack wants it."""
+    """One game -> its report, as report.pack wants it."""
     r = tune.game((player, level, land, seed, ()))
     t = made[-1]
     rng = random.Random(seed)
@@ -67,7 +67,7 @@ def main():
     rows, out = [], []
     for name, player, level, land, seed, focus in TOWNS:
         r = play(player, level, land, seed, focus)
-        text = link.pack(r)
+        text = report.pack(r)
         out.append(dict(name=name, link=text, report=r))
         what = f"{LEVELS[level].title()} level, {r['people']} people, " + (f"bankrupt in year {r['year']}" if r["bankrupt"] else f"final grade {town.GRADES[r['final']]}")
         print(f"{name:<28}{what:<50}{len(text)} letters")
