@@ -2,17 +2,20 @@
 
 One web page for the reports of RetroVerse Studios' Atari 2600 games. A game shows a QR code on the television. A phone opens it here, and the page draws how the game went. The player can name it, print it, and keep it with their other games in the browser.
 
-**Status, 2026-12-27:** the page works on this computer with one game, *Lot & Block*, and with towns played by a program. The cartridge does not make the code yet, and the page is not on the web.
+**The page:** https://reports.retroverse.studio/
+
+**Status, 2026-12-27:** the page works with one game, *Lot & Block*, and with [eight towns played by a program](https://reports.retroverse.studio/samples.html). The cartridge does not make the code yet.
 
 ## See it
 
 ```
-make show     the reports of eight simulated towns, at http://localhost:8137/samples.html
-make phone    the same, with QR codes that a phone on the same Wi-Fi can scan
+make show     the site on this computer, at http://localhost:8137/
+make samples  play the simulated towns again
+make pages    make the site's page of AI-USE.md again, with the studio's landing kit
 make test     check the links and the history
 ```
 
-`make show` needs Python 3.11 or later, and the `lot-and-block` repo beside this one, whose rules play the towns. `make test` needs Node as well.
+`make show` needs only Python. `make samples` and `make test` need the `lot-and-block` repo beside this one, whose rules play the towns, and `make test` needs Node as well.
 
 ## How it is put together
 

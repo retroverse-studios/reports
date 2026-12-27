@@ -10,6 +10,3 @@ __pycache__/
 
 # the full record of each session, kept on Michael's machine
 journal-raw/
-
-# simulated reports, made again by make samples
-site/samples.html

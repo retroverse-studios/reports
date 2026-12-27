@@ -1,9 +1,9 @@
-.PHONY: show phone samples test
-show:           ## the reports of simulated towns, on this computer
+.PHONY: show samples pages test
+show:           ## the site on this computer
 	python3 -B tools/serve.py
-phone:          ## the same, with QR codes a phone on the same Wi-Fi can scan
-	python3 -B tools/serve.py --phone
-samples:
+samples:        ## play the simulated towns again
 	python3 -B tools/simulate.py
+pages:          ## AI-USE.md as a page of the site
+	node ../landing-kit/pages.mjs
 test: samples
 	node tests/test.mjs

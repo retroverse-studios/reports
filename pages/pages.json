@@ -1,0 +1,6 @@
+{
+  "repo": "https://github.com/retroverse-studios/reports",
+  "pages": [
+    { "from": "AI-USE.md", "to": "ai-use.html" }
+  ]
+}

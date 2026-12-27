@@ -1,12 +1,10 @@
 """Towns played by a program, as reports to look at.
 
-    python3 tools/simulate.py                     writes site/samples.html
-    python3 tools/simulate.py --site http://...   the same, with QR codes that open that address
+    python3 tools/simulate.py          writes site/samples.html, with a QR code for each
 
 The simulated players of Lot & Block (lot-and-block/grow-test/tools/tune.py)
 play its rules for 25 years. Nothing here is from a real game.
 """
-import argparse
 import html
 import json
 import os
@@ -20,6 +18,7 @@ import link     # noqa: E402
 import town     # noqa: E402
 import tune     # noqa: E402
 
+SITE = "https://reports.retroverse.studio/"
 LEVELS = [n for n, _, _ in town.LEVELS]
 made = []
 
@@ -65,9 +64,6 @@ def qr(address, text):
 
 
 def main():
-    a = argparse.ArgumentParser()
-    a.add_argument("--site", default="")
-    site = a.parse_args().site
     rows, out = [], []
     for name, player, level, land, seed, focus in TOWNS:
         r = play(player, level, land, seed, focus)
@@ -75,12 +71,12 @@ def main():
         out.append(dict(name=name, link=text, report=r))
         what = f"{LEVELS[level].title()} level, {r['people']} people, " + (f"bankrupt in year {r['year']}" if r["bankrupt"] else f"final grade {town.GRADES[r['final']]}")
         print(f"{name:<28}{what:<50}{len(text)} letters")
-        rows.append(f'<li><a href="./#{text}">{html.escape(name)}</a><span>{what}</span>{qr(site, text) if site else ""}</li>')
+        rows.append(f'<li><a href="./#{text}">{html.escape(name)}</a><span>{what}</span>{qr(SITE, text)}</li>')
     page = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulated towns</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="shell.css">
 <header class="top"><div class="wrap"><a class="brand" href="./">Game reports</a></div></header>
-<main class="wrap"><h1>Simulated towns</h1><p>A program played these games of Lot &amp; Block by the game's own rules. Nobody's real game is here. Open one to see its report.</p>
-<ul class="samples">{''.join(rows)}</ul></main></html>"""
+<main class="wrap"><h1>Simulated towns</h1><p>A program played these games of Lot &amp; Block by the game's own rules. Nobody's real game is here. Open one to see its report, or point a phone's camera at its code.</p>
+<ul class="samples">{''.join(rows)}</ul></main><footer class="wrap small"><p>Made with the help of generative AI models, under the direction of Michael Borck. <a href="ai-use.html">How AI was used</a>.</p></footer></html>"""
     with open(os.path.join(HERE, "..", "site", "samples.html"), "w") as f:
         f.write(page)
     os.makedirs(os.path.join(HERE, "..", "build"), exist_ok=True)

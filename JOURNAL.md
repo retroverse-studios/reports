@@ -19,4 +19,8 @@ The plan this came from is in the studio's own notes. The steps before this fold
 - Now and then a report did not load. Python's small server was turning browsers away. `tools/serve.py` lets more of them wait.
 - The first printout had no bars in its charts: a rule that hides the page's header in print hid them too.
 
-**Waiting for Michael.** How the report looks, the address, and what to call the history. It is "Your games" for now.
+**His answer.** Michael: "The simulated game/reports look good." His phone was not on the same network as the Mac. It read the code and found the address, but could not open the page.
+
+**Decided.** Michael said yes to a public repo and to `reports.retroverse.studio`, with the simulated towns on the page, so that a code can be scanned from anywhere. The address will be in every cartridge that makes a code, so it should not change.
+
+**Open.** What to call the history. It is "Your games" for now.

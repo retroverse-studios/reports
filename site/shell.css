@@ -30,6 +30,7 @@ a { color:var(--go); }
 #list span { grid-column:1; color:var(--soft); font-size:.95rem; } #list .btn { grid-column:2; grid-row:1 / span 3; }
 .samples { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(270px,1fr)); gap:1rem; }
 .samples li { background:var(--card); border-radius:6px; padding:1rem; display:grid; gap:.3rem; align-content:start; } .samples a { font-weight:700; font-size:1.15rem; } .qr { width:100%; max-width:240px; margin-top:.6rem; }
+.doc { max-width:46rem; padding-bottom:3rem; }
 @media (max-width:560px) { .top nav a:last-child { display:none; } }
 @media print {
   body { background:#fff; }

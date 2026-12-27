@@ -25,7 +25,7 @@ The fonts: Barlow by Jeremy Tribby, Rokkitt by Vernon Adams, and Courier Prime b
 - Michael checks the work by using it. He does not review the code line by line; the automated checks below do that job.
 - `make test` compares the page's reading of eight simulated towns with the games they came from, year by year. It checks that part of a link is refused, and that saving, deleting and archives work.
 
-Mistakes may remain. If you find one, please open an issue or send a pull request.
+Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/reports/issues) or send a pull request.
 
 ## The project history
 
