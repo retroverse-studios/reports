@@ -4,7 +4,7 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 **The pages:** https://reports.retroverse.studio/
 
-**Status, 2026-12-27:** one game has its page, [*Lot & Block*](https://reports.retroverse.studio/lot-and-block/), with [eight towns played by a program](https://reports.retroverse.studio/lot-and-block/samples.html). The cartridge makes the code in its newest build, which is not on its page yet. What a link holds, byte by byte, is in that repo: `grow-test/tools/report.py`.
+**Status, 2026-12-28:** one game has its page, [*Lot & Block*](https://reports.retroverse.studio/lot-and-block/), with [eight towns played by a program](https://reports.retroverse.studio/lot-and-block/samples.html). The cartridge on the game's page makes the code. What a link holds, byte by byte, is in that repo: `grow-test/tools/report.py`.
 
 ## See it
 
