@@ -4,7 +4,7 @@ Some people in the Atari 2600 scene would rather not use or support work made wi
 
 ## What generative AI models did
 
-- **Design.** Proposed one page for all the games, with a folder for each. Laid out the report and what a link holds.
+- **Design.** Proposed one short address for all the games. Laid out the report and what a link holds.
 - **Code.** Wrote the page, the simulator and the small server. The saved list grew from the one in our *NUMERON for the Atari 2600*, which was also written with generative AI models.
 - **Words.** Wrote the page's text and the lines that say how a town went. The page picks those lines by the report's numbers.
 - **Look.** Chose the page's layout and colours. The building pictures are *Lot & Block*'s own, which a model drew as shapes in a script.
@@ -12,7 +12,7 @@ Some people in the Atari 2600 scene would rather not use or support work made wi
 
 ## What Michael Borck did
 
-The idea of reports from the games is his: a certificate for a town, plots of its years, a radar plot, and a printout. So is a history kept in each player's own browser, to sort, filter, print and archive. He asked for simulated towns first.
+The idea of reports from the games is his: a certificate for a town, plots of its years, a radar plot, and a printout. So is a history kept in each player's own browser, to sort, filter, print and archive. He asked for simulated towns first, and for a page of its own for each game.
 
 He is a long-time watcher of the 2600 scene who makes things with AI. He is not an expert.
 

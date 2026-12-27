@@ -11,11 +11,10 @@ main > section { margin:1.6rem 0; }
 h1, h2 { line-height:1.15; text-wrap:balance; } main > h1 { margin-top:1.6rem; }
 a { color:var(--go); }
 .tools, .filters { display:flex; flex-wrap:wrap; gap:.6rem; margin:1rem 0; align-items:end; }
-.btn, .chip, select { font:600 .98rem/1.2 Barlow, sans-serif; color:var(--ink); background:var(--card); border:1px solid var(--soft); border-radius:6px; padding:.6rem .9rem; min-height:44px; cursor:pointer; }
-.btn:hover:not(:disabled), .chip:hover { background:#f3f1ec; }
+.btn, select { font:600 .98rem/1.2 Barlow, sans-serif; color:var(--ink); background:var(--card); border:1px solid var(--soft); border-radius:6px; padding:.6rem .9rem; min-height:44px; cursor:pointer; }
+.btn:hover:not(:disabled):hover { background:#f3f1ec; }
 .btn.go { background:var(--go); color:#fff; border-color:var(--go); } .btn.go:hover:not(:disabled) { background:#174b6e; }
 .btn:disabled { opacity:.55; cursor:default; }
-.chip { border-radius:99px; } .chip[aria-pressed=true] { background:var(--ink); color:#fff; }
 :focus-visible { outline:3px solid #e0912f; outline-offset:2px; }
 .filters label { display:grid; gap:.2rem; font-size:.9rem; color:var(--soft); }
 .notice { background:#fff4d6; border:1px solid #d8b45a; border-radius:6px; padding:.7rem 1rem; margin:1rem 0; }

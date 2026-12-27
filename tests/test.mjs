@@ -1,8 +1,8 @@
 // node tests/test.mjs, after python3 tools/simulate.py. The page's reading of each link beside the game it was made from, and the history.
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { parse, key } from "../site/games/lot-and-block/link.js";
-import game, { story } from "../site/games/lot-and-block/game.js";
+import { parse, key } from "../site/lot-and-block/link.js";
+import game, { story } from "../site/lot-and-block/game.js";
 import * as history from "../site/history.js";
 
 const all = JSON.parse(readFileSync(new URL("../build/samples.json", import.meta.url)));
@@ -31,11 +31,12 @@ for (const a of all) history.put(box, "t", { code: a.link, name: a.name, ...(awa
 assert.equal(history.read(box, "t").length, all.length);
 history.put(box, "t", { code: all[0].link, name: "Again", ...(await check(all[0].link)) });
 assert.equal(history.read(box, "t").length, all.length, "the same town is not saved twice");
-const file = history.pack(history.read(box, "t")), gone = history.take(box, "t", history.read(box, "t")[2].id);
-assert.deepEqual(await history.merge(box, "t", file, check), { added: 1, had: all.length - 1, bad: 0 });
+const file = history.pack(history.read(box, "t"), game.id), gone = history.take(box, "t", history.read(box, "t")[2].id);
+assert.deepEqual(await history.merge(box, "t", file, check, game.id), { added: 1, had: all.length - 1, bad: 0 });
 assert(history.read(box, "t").some((r) => r.name === gone.name));
-assert.deepEqual(await history.merge(box, "t", file.replace(all[1].link, "Aoops"), check), { added: 0, had: all.length - 1, bad: 1 });
-await assert.rejects(history.merge(box, "t", "{}", check));
+assert.deepEqual(await history.merge(box, "t", file.replace(all[1].link, "Aoops"), check, game.id), { added: 0, had: all.length - 1, bad: 1 });
+await assert.rejects(history.merge(box, "t", "{}", check, game.id));
+await assert.rejects(history.merge(box, "t", file, check, "another-game"), "another game's archive is refused");
 const town = (years, more) => ({ ...parse(all[0].link), years, city: 0, stages: [{ year: years.length, grades: [4, null, 4, 0, 0] }], ...more });
 const y = (year, more) => ({ year, people: 5, money: 9, fires: 0, flood: 0, luck: 0, loss: true, debt: false, ...more });
 assert(story(town([y(1), y(2)])).includes("It lost money every year."));

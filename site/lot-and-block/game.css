@@ -55,3 +55,7 @@
   .lot-and-block .sheet { box-shadow:none; break-inside:avoid; } .lot-and-block .report { break-before:page; } .lot-and-block .again { display:none; }
   .lot-and-block h1 input, .lot-and-block .again, .lot-and-block details, .lot-and-block .tip { display:none; } .lot-and-block .printed { display:inline; }
 }
+/* the page round the report, in the same paper */
+.page-lot-and-block { --ground:#f3ead2; --card:#fbf5e3; --ink:#23324a; --soft:#56627a; --go:#a93420; --game:#3f7d4e; }
+.page-lot-and-block .btn.go:hover:not(:disabled) { background:#83281a; }
+.page-lot-and-block #history h2, .page-lot-and-block #intro h1, .page-lot-and-block .brand { font-family:Rokkitt, Georgia, serif; font-weight:800; }

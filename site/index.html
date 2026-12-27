@@ -4,52 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game reports: RetroVerse Studios</title>
-<meta name="description" content="Reports from our Atari 2600 games. Scan the code on the television, see how your game went, print it, and keep a history of your games in your browser.">
+<meta name="description" content="Reports from our Atari 2600 games. Each game has a page of its own, where a code on the television opens how your game went.">
 <meta name="theme-color" content="#20262f">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="shell.css">
-<script type="module" src="shell.js"></script>
+<script>
+// The code on the television opens this short address. The first letter after the # says which game it is from.
+const GAMES = { A: "lot-and-block" }, code = location.hash.slice(1);
+if (/^[A-Z][\w-]{20,}$/.test(code) && Object.hasOwn(GAMES, code[0])) location.replace(GAMES[code[0]] + "/#" + code);
+</script>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="./">Game reports</a>
-  <nav><a href="#history">Your games</a><a href="https://2600.retroverse.studio/">The games</a></nav>
-</div></header>
+<header class="top"><div class="wrap"><a class="brand" href="./">Game reports</a><nav><a href="https://2600.retroverse.studio/">The games</a></nav></div></header>
 <main class="wrap">
-<noscript><p class="notice">This page needs JavaScript to draw a report.</p></noscript>
-<p id="notice" class="notice" role="status" hidden></p>
-
-<section id="open" hidden>
-  <div class="tools">
-    <button class="btn go" type="button" id="save">Save to your games</button>
-    <button class="btn" type="button" id="print">Print, or save as PDF</button>
-    <button class="btn" type="button" id="copy">Copy the link</button>
-  </div>
-  <article id="report"></article>
-</section>
-
-<section id="intro" hidden>
+<section>
   <h1>How did your game go?</h1>
-  <p>Some of our Atari 2600 games end with a square code on the television. Point your phone's camera at it, and the game's report opens here.</p>
-  <p>To see what one looks like, open <a href="samples.html">a simulated town</a>.</p>
-</section>
-
-<section id="history" tabindex="-1">
-  <h2>Your games</h2>
-  <p id="none">Nothing saved yet. Open a report and press Save to your games.</p>
-  <div id="have" hidden>
-    <div class="filters" id="games" role="group" aria-label="Which game"></div>
-    <div class="filters" id="sorts" hidden></div>
-    <div id="bests" class="bests" hidden></div>
-    <ul id="list"></ul>
-  </div>
-  <div class="tools">
-    <button class="btn" type="button" id="export">Save an archive</button>
-    <button class="btn" type="button" id="import">Load an archive</button>
-    <input type="file" id="file" accept=".json,application/json" hidden>
-  </div>
-  <p class="small">Your games are kept in this browser, on this device, and nowhere else. No server is sent them. If you clear the browser's data they go too, and a phone may clear them by itself after some weeks, so save an archive now and then. An archive also moves your games to another device.</p>
+  <p>Some of our Atari 2600 games will show a square code on the television. Point your phone's camera at it, and the report of your game opens on that game's own page. Your saved games are on the same page.</p>
+  <ul class="samples">
+    <li><a href="lot-and-block/">Lot &amp; Block</a><span>Your towns: a charter, twenty-five years as charts, and the grades.</span></li>
+  </ul>
 </section>
 </main>
 <footer class="wrap small"><p>Made with the help of generative AI models, under the direction of Michael Borck. <a href="ai-use.html">How AI was used</a>.</p></footer>

@@ -38,13 +38,13 @@ export function back(box, key, gone) {
   write(box, key, list);
 }
 
-export const pack = (list) => JSON.stringify({ kind: "retroverse-game-reports", version: 1, made: new Date().toISOString(), reports: list.map(clean) }, null, 1);
+export const pack = (list, game) => JSON.stringify({ kind: "retroverse-game-reports", game, version: 1, made: new Date().toISOString(), reports: list.map(clean) }, null, 1);
 
 // Add an archive's reports. `check` gives a code's key and line, or null if
 // it is no report. Games already here are left as they are.
-export async function merge(box, key, text, check) {
+export async function merge(box, key, text, check, game) {
   const file = JSON.parse(text);
-  if (!file || file.kind !== "retroverse-game-reports" || !Array.isArray(file.reports)) throw new Error("not an archive");
+  if (!file || file.kind !== "retroverse-game-reports" || (file.game && file.game !== game) || !Array.isArray(file.reports)) throw new Error("not an archive");
   const list = read(box, key), have = new Set(list.map((r) => r.key)), n = { added: 0, had: 0, bad: 0 };
   for (const r of file.reports) {
     const ok = r && typeof r.code === "string" && r.code.length < 2000 ? await check(r.code) : null;

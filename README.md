@@ -1,10 +1,10 @@
 # Game reports
 
-One web page for the reports of RetroVerse Studios' Atari 2600 games. A game shows a QR code on the television. A phone opens it here, and the page draws how the game went. The player can name it, print it, and keep it with their other games in the browser.
+The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A game shows a QR code on the television. A phone opens it on that game's page, which draws how the game went. The player can name it, print it, and keep it there with their other plays of the same game.
 
-**The page:** https://reports.retroverse.studio/
+**The pages:** https://reports.retroverse.studio/
 
-**Status, 2026-12-27:** the page works with one game, *Lot & Block*, and with [eight towns played by a program](https://reports.retroverse.studio/samples.html). The cartridge does not make the code yet.
+**Status, 2026-12-27:** one game has its page, [*Lot & Block*](https://reports.retroverse.studio/lot-and-block/), with [eight towns played by a program](https://reports.retroverse.studio/lot-and-block/samples.html). The cartridge does not make the code yet.
 
 ## See it
 
@@ -21,25 +21,26 @@ make test     check the links and the history
 
 | File | What |
 | --- | --- |
-| `site/index.html`, `site/shell.js` | The page round every report: open, save, print, sort, archive |
-| `site/history.js` | The saved games, in the browser's own storage |
-| `site/games.js` | The games the page knows. The first letter of a link says which one it is from |
-| `site/games/lot-and-block/` | Everything about *Lot & Block*: what its link holds, its charts, its words and its look |
+| `site/index.html` | The front door. The codes on the television open this short address, and the first letter after the `#` says which game's page to go on to |
+| `site/lot-and-block/` | *Lot & Block*'s page: what its link holds, its charts, its words and its look |
+| `site/shell.js`, `site/shell.css` | What every game's page shares: open, save, print, sort, archive |
+| `site/history.js` | The saved games, in the browser's own storage. Each game has a list of its own |
 | `tools/link.py` | What a *Lot & Block* link holds, byte by byte. The cartridge will write the same |
-| `tools/simulate.py`, `tools/serve.py` | The simulated towns, and a small server to show them |
+| `tools/simulate.py`, `tools/serve.py` | The simulated towns, and a small server to show the site |
 
-**Will it get too large?** The shared page is about 18K. A game's folder is loaded only when one of its reports is opened, or when its saved games are sorted. *Lot & Block*'s is 25K. So another game makes the page no slower for anybody who does not play it.
+One short address for every cartridge leaves the most room in the code, and a fix to the shared part reaches every game.
 
-**To add a game:** a folder in `site/games/` with a `game.js`, and a line in `site/games.js`. `game.js` gives the page:
+**To add a game:** a folder in `site/` with an `index.html` like *Lot & Block*'s and a `game.js`, a line in the front door's list, and its letter there. `game.js` gives the page:
 
 | Name | What |
 | --- | --- |
+| `id`, `name`, `yours` | The folder, the game's name, and what to call the saved ones, such as Your towns |
 | `parse(code)` | The report, from the link's letters, or null if it is not a whole one |
 | `key(report)` | The same for one game however often it is scanned, so it is saved once |
 | `title(report)`, `line(report)` | What to call it with no name, and one line for the list |
 | `draw(root, report, options)` | The report itself |
-| `sorts`, `filters`, `bests` | How this game's reports are sorted and sifted, and its best ones. Games are never ranked against each other |
-| `css`, `resize` | Its style sheet, and what to do when the window changes width. Both may be left out |
+| `sorts`, `filters`, `bests` | How the saved ones are sorted and sifted, and the best of them |
+| `resize` | What to do when the window changes width. It may be left out |
 
 ## Private
 

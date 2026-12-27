@@ -1,6 +1,6 @@
 """Towns played by a program, as reports to look at.
 
-    python3 tools/simulate.py          writes site/samples.html, with a QR code for each
+    python3 tools/simulate.py          writes site/lot-and-block/samples.html, with a QR code for each
 
 The simulated players of Lot & Block (lot-and-block/grow-test/tools/tune.py)
 play its rules for 25 years. Nothing here is from a real game.
@@ -73,11 +73,11 @@ def main():
         print(f"{name:<28}{what:<50}{len(text)} letters")
         rows.append(f'<li><a href="./#{text}">{html.escape(name)}</a><span>{what}</span>{qr(SITE, text)}</li>')
     page = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulated towns</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="shell.css">
-<header class="top"><div class="wrap"><a class="brand" href="./">Game reports</a></div></header>
+<title>Simulated towns</title><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../shell.css"><link rel="stylesheet" href="game.css">
+<body class="page-lot-and-block"><header class="top"><div class="wrap"><a class="brand" href="./">Lot &amp; Block: your towns</a></div></header>
 <main class="wrap"><h1>Simulated towns</h1><p>A program played these games of Lot &amp; Block by the game's own rules. Nobody's real game is here. Open one to see its report, or point a phone's camera at its code.</p>
-<ul class="samples">{''.join(rows)}</ul></main><footer class="wrap small"><p>Made with the help of generative AI models, under the direction of Michael Borck. <a href="ai-use.html">How AI was used</a>.</p></footer></html>"""
-    with open(os.path.join(HERE, "..", "site", "samples.html"), "w") as f:
+<ul class="samples">{''.join(rows)}</ul></main><footer class="wrap small"><p>Made with the help of generative AI models, under the direction of Michael Borck. <a href="../ai-use.html">How AI was used</a>.</p></footer></body></html>"""
+    with open(os.path.join(HERE, "..", "site", "lot-and-block", "samples.html"), "w") as f:
         f.write(page)
     os.makedirs(os.path.join(HERE, "..", "build"), exist_ok=True)
     with open(os.path.join(HERE, "..", "build", "samples.json"), "w") as f:

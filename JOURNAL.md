@@ -23,4 +23,6 @@ The plan this came from is in the studio's own notes. The steps before this fold
 
 **Decided.** Michael said yes to a public repo and to `reports.retroverse.studio`, with the simulated towns on the page, so that a code can be scanned from anywhere. The address will be in every cartridge that makes a code, so it should not change.
 
-**Open.** What to call the history. It is "Your games" for now.
+**A page for each game.** The model had built one page with one list for every game. Michael: "So we are doing one 'report' page per game/app, correct? I prefer that, so Lot & Block has its own page (and for multiple games of Lot & Block), and say Many Worlds has its own report (there are different worlds but one page for the cart), etc."
+
+Changed the same evening. Each game has a page in its own look with a list of its own, as the Fortune Machines do. The address in the codes stays as it was, and sends a code on to its game. Towns saved in the first hour move over by themselves. The question of what to call the list goes away: each game has its own word, and *Lot & Block*'s is "Your towns".

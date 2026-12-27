@@ -1,11 +1,11 @@
-// The page round every game's report: what comes after the # is opened by its
-// game's own folder, and saved games are kept in the browser.
-import GAMES from "./games.js";
+// The page round a game's reports: opens what comes after the #, prints it,
+// and keeps the player's games in the browser. Each game's page starts it
+// with that game's own game.js, and has a history of its own.
 import * as history from "./history.js";
 
-const KEY = "game-reports", $ = (id) => document.getElementById(id);
-let box = null, open = null, only = "", order = "saved", picks = {};      // open: { code, game, report, name }
-try { box = window.localStorage; box.getItem(KEY); } catch { box = null; }
+const $ = (id) => document.getElementById(id);
+let G = null, KEY = "", box = null, open = null, order = "saved", picks = {};      // open: { code, report, name }
+try { box = window.localStorage; box.getItem("reports"); } catch { box = null; }
 
 export function el(tag, text, props) {     // text is always text: a name may hold anything
   const e = document.createElement(tag);
@@ -21,58 +21,42 @@ function tell(text, label, act) {
 const saved = () => (box ? history.read(box, KEY) : []);
 const day = (t) => new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 
-const loaded = {};
-async function game(code) {                 // the folder of the game a code is from, or null
-  const about = Object.hasOwn(GAMES, code[0]) ? GAMES[code[0]] : null;
-  if (!about) return null;
-  if (!loaded[about.id]) {
-    const g = (await about.load()).default;
-    if (g.css) await new Promise((done) => document.head.append(el("link", "", { rel: "stylesheet", href: `games/${about.id}/${g.css}`, onload: done, onerror: done })));
-    loaded[about.id] = { ...about, ...g };
-  }
-  return loaded[about.id];
-}
-async function check(code) {
-  const g = await game(code), report = g && g.parse(code);
-  return report ? { key: g.key(report), line: g.line(report) } : null;
-}
+const check = (code) => { const report = G.parse(code); return report ? { key: G.key(report), line: G.line(report) } : null; };
 
 // ---------------------------------------------------------------- a report
-async function show(code) {
-  let g = null, report = null;
-  try { g = await game(code); report = g && g.parse(code); } catch (e) { console.error(e); tell("This report could not be loaded. Check the connection and try again.", "Try again", () => location.reload()); }
-  open = report ? { code, game: g, report, name: "" } : null;
-  if (!report && $("notice").hidden) tell("That link is not a whole report. Try scanning the code again.");
-  if (open) { const was = saved().find((r) => r.key === g.key(report)); open.name = was ? was.name : ""; $("notice").hidden = true; }
+function show(code) {
+  const report = G.parse(code), was = report && saved().find((r) => r.key === G.key(report));
+  open = report ? { code, report, name: was ? was.name : "" } : null;
+  if (open) $("notice").hidden = true; else tell("That link is not a whole report. Try scanning the code again.");
   draw();
   if (open) window.scrollTo(0, 0);
 }
 function draw() {
   $("open").hidden = !open;
   $("intro").hidden = !!open;
-  document.title = "Game reports: RetroVerse Studios";
+  document.title = `${G.name}: ${G.yours.toLowerCase()}`;
   if (open) {
-    document.title = `${open.name || open.game.title(open.report)}: ${open.game.name}`;
-    $("report").className = `game ${open.game.id}`;
-    open.game.draw($("report"), open.report, { name: open.name, most: history.MOST, rename });
+    document.title = `${open.name || G.title(open.report)}: ${G.name}`;
+    $("report").className = G.id;
+    G.draw($("report"), open.report, { name: open.name, most: history.MOST, rename });
   }
   mark();
   list();
 }
 function mark() {
   if (!open) return;
-  const was = saved().find((r) => r.key === open.game.key(open.report)), same = was && was.code === open.code && was.name === open.name.trim();
-  $("save").textContent = same ? "Saved" : was ? "Save the changes" : "Save to your games";
+  const was = saved().find((r) => r.key === G.key(open.report)), same = was && was.code === open.code && was.name === open.name.trim();
+  $("save").textContent = same ? "Saved" : was ? "Save the changes" : `Save to ${G.yours.toLowerCase()}`;
   $("save").disabled = !!same;
 }
 function rename(name) {
   open.name = name;
-  document.title = `${name || open.game.title(open.report)}: ${open.game.name}`;
+  document.title = `${name || G.title(open.report)}: ${G.name}`;
   mark();
 }
 $("save").onclick = () => {
   try {
-    history.put(box, KEY, { code: open.code, name: open.name, key: open.game.key(open.report), line: open.game.line(open.report) });
+    history.put(box, KEY, { code: open.code, name: open.name, key: G.key(open.report), line: G.line(open.report) });
     mark();
     list();
   } catch { tell("This browser will not let the page save anything. A private window may be the reason. You can still print the report or copy its link."); }
@@ -84,50 +68,32 @@ $("copy").onclick = async () => {
 };
 
 // ---------------------------------------------------------------- the history
-const chip = (text, on, act) => el("button", text, { type: "button", className: "chip", ariaPressed: String(on), onclick: act });
 function choice(label, now, options, act) {
   const l = el("label", label), s = el("select", "", { onchange: () => act(s.value) });
   s.append(...options.map(([v, t]) => el("option", t, { value: v, selected: v === now })));
   l.append(s);
   return l;
 }
-async function list() {
-  const all = saved(), letters = [...new Set(all.map((r) => r.code[0]))].filter((c) => GAMES[c]);
+function list() {
+  const all = saved().map((r) => ({ ...r, report: G.parse(r.code) })).filter((r) => r.report);
   $("none").hidden = all.length > 0;
   $("have").hidden = !all.length;
   $("export").disabled = !all.length;
-  if (only && !letters.includes(only)) only = "";
-  const one = only || (letters.length === 1 ? letters[0] : "");
-  $("games").hidden = letters.length < 2;
-  $("games").replaceChildren(chip(`All games (${all.length})`, !only, () => { only = ""; list(); }),
-    ...letters.map((c) => chip(`${GAMES[c].name} (${all.filter((r) => r.code[0] === c).length})`, only === c, () => { only = c; order = "saved"; picks = {}; list(); })));
-  let rows = one ? all.filter((r) => r.code[0] === one) : all;
-  $("sorts").hidden = $("bests").hidden = !one || rows.length < 2;
-  if (one && rows.length) {                  // one game: its own ways to sort and sift, and its bests
-    let g;
-    try { g = await game(one); } catch { g = null; }
-    if (g) {
-      const full = rows.map((r) => ({ ...r, report: g.parse(r.code) })).filter((r) => r.report);
-      rows = full.filter((r) => g.filters.every((f) => !picks[f.key] || f.get(r.report) === picks[f.key]));
-      const s = g.sorts.find((o) => o.key === order);
-      if (s) rows.sort((a, b) => s.get(a.report) - s.get(b.report));
-      $("sorts").replaceChildren(choice("Sort by", order, [["saved", "Newest"], ...g.sorts.map((o) => [o.key, o.label])], (v) => { order = v; list(); }),
-        ...g.filters.map((f) => {
-          const has = [...new Set(full.map((r) => f.get(r.report)))].sort();
-          return choice(f.label, picks[f.key] || "", [["", "All"], ...has.map((v) => [v, v])], (v) => { picks[f.key] = v; list(); });
-        }));
-      $("bests").replaceChildren(...g.bests(full.map((r) => ({ name: r.name || g.title(r.report), report: r.report }))).map(([what, value, who]) => {
-        const d = el("div");
-        d.append(el("span", what), el("b", value), el("span", who));
-        return d;
-      }));
-    }
-  }
+  $("sorts").hidden = $("bests").hidden = all.length < 2;
+  if (all.length < 2) { order = "saved"; picks = {}; }
+  const rows = all.filter((r) => G.filters.every((f) => !picks[f.key] || f.get(r.report) === picks[f.key])), s = G.sorts.find((o) => o.key === order);
+  if (s) rows.sort((a, b) => s.get(a.report) - s.get(b.report));
+  $("sorts").replaceChildren(choice("Sort by", order, [["saved", "Newest"], ...G.sorts.map((o) => [o.key, o.label])], (v) => { order = v; list(); }),
+    ...G.filters.map((f) => choice(f.label, picks[f.key] || "", [["", "All"], ...[...new Set(all.map((r) => f.get(r.report)))].sort().map((v) => [v, v])], (v) => { picks[f.key] = v; list(); })));
+  if (all.length) $("bests").replaceChildren(...G.bests(all.map((r) => ({ name: r.name || G.title(r.report), report: r.report }))).map(([what, value, who]) => {
+    const d = el("div");
+    d.append(el("span", what), el("b", value), el("span", who));
+    return d;
+  }));
   $("list").replaceChildren(...rows.map((r) => {
-    const li = el("li"), about = GAMES[r.code[0]], a = el("a", r.name || (about ? about.name : "A game this page does not know"), { href: "#" + r.code });
-    if (about) li.style.setProperty("--game", about.colour);
+    const li = el("li"), a = el("a", r.name || G.title(r.report), { href: "#" + r.code });
     if (open && open.code === r.code) a.setAttribute("aria-current", "true");
-    li.append(a, el("span", r.line || ""), el("span", `${about && !one ? about.name + ", " : ""}saved ${day(r.saved)}`, { className: "when" }), el("button", "Delete", { type: "button", className: "btn", ariaLabel: `Delete ${r.name || r.line}`, onclick: () => {
+    li.append(a, el("span", G.line(r.report)), el("span", `Saved ${day(r.saved)}`), el("button", "Delete", { type: "button", className: "btn", ariaLabel: `Delete ${r.name || G.line(r.report)}`, onclick: () => {
       const gone = history.take(box, KEY, r.id);
       mark(); list();
       if (gone) tell(`Deleted ${r.name || "one report"}.`, "Undo", () => { history.back(box, KEY, gone); mark(); list(); });
@@ -136,8 +102,8 @@ async function list() {
   }));
 }
 $("export").onclick = () => {
-  const url = URL.createObjectURL(new Blob([history.pack(saved())], { type: "application/json" }));
-  el("a", "", { href: url, download: `game-reports-${new Date().toISOString().slice(0, 10)}.json` }).click();
+  const url = URL.createObjectURL(new Blob([history.pack(saved(), G.id)], { type: "application/json" }));
+  el("a", "", { href: url, download: `${G.id}-${new Date().toISOString().slice(0, 10)}.json` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 $("import").onclick = () => $("file").click();
@@ -146,7 +112,7 @@ $("file").onchange = async () => {
   $("file").value = "";
   if (!f) return;
   try {
-    const n = await history.merge(box, KEY, await f.text(), check);
+    const n = await history.merge(box, KEY, await f.text(), check, G.id);
     tell(`Added ${n.added}.` + (n.had ? ` ${n.had} were here already.` : "") + (n.bad ? ` ${n.bad} could not be read.` : ""));
     mark(); list();
   } catch { tell("That file is not an archive from this page."); }
@@ -162,6 +128,16 @@ window.addEventListener("resize", () => {
   if (window.innerWidth === wide) return;
   wide = window.innerWidth;
   clearTimeout(wait);
-  wait = setTimeout(() => { if (open && open.game.resize) open.game.resize($("report"), open.report); }, 150);
+  wait = setTimeout(() => { if (open && G.resize) G.resize($("report"), open.report); }, 150);
 });
-go();
+
+export default function start(game) {
+  G = game;
+  KEY = "reports-" + G.id;
+  document.body.classList.add("page-" + G.id);
+  try {                                     // at first this was one page with one list for every game
+    const old = box && box.getItem("game-reports");
+    if (old && !box.getItem(KEY)) { box.setItem(KEY, old); box.removeItem("game-reports"); }
+  } catch { /* nothing to move */ }
+  go();
+}

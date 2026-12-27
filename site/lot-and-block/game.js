@@ -180,7 +180,7 @@ function draw(root, r, o) {
 
 const lowest = (list, get) => list.reduce((a, b) => (get(b.report) < get(a.report) ? b : a));
 export default {
-  css: "game.css",
+  id: "lot-and-block", name: "Lot & Block", yours: "Your towns",
   parse, key, title, draw,
   resize: (root, r) => { if (r.years.length) charts(root, r); },
   line: (r) => `${rank(r)} of ${people(r.people)}, ${ending(r)}`,

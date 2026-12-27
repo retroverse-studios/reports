@@ -25,7 +25,7 @@ class Server(http.server.ThreadingHTTPServer):
 
 
 if __name__ == "__main__":
-    print(f"Open http://localhost:{PORT}/samples.html   (control C stops it)", flush=True)
+    print(f"Open http://localhost:{PORT}/lot-and-block/samples.html   (control C stops it)", flush=True)
     try:
         Server(("127.0.0.1", PORT), functools.partial(Handler, directory=SITE)).serve_forever()
     except KeyboardInterrupt:
