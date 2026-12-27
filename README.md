@@ -11,6 +11,7 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 ```
 make show     the site on this computer, at http://localhost:8137/
 make samples  play the simulated towns again
+make towns    make the book of the simulated towns, Ten Towns, for the game's own site
 make pages    make the site's page of AI-USE.md again, with the studio's landing kit
 make test     check the links and the history
 ```
@@ -25,6 +26,7 @@ make test     check the links and the history
 | `site/lot-and-block/` | *Lot & Block*'s page: what its link holds, its charts, its words and its look. `land.js` draws the bare land from its number, `city.js` unpacks the town, and `book.js` makes the book |
 | `site/shell.js`, `site/shell.css` | What every game's page shares: open, save, print, sort, archive |
 | `site/history.js` | The saved games, in the browser's own storage. Each game has a list of its own |
+| `tools/towns.py` | Makes [Ten Towns](https://lot-and-block.retroverse.studio/towns.html), a page and a PDF in the `lot-and-block` repo, from the same drawing code |
 | `tools/simulate.py`, `tools/serve.py`, `tools/tiles.py` | The simulated towns, a small server to show the site, and the game's pictures for the page |
 
 One short address for every cartridge leaves the most room in the code, and a fix to the shared part reaches every game.

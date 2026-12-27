@@ -40,3 +40,5 @@ Changed the same evening. Each game has a page in its own look with a list of it
 **Built.** A cover, the survey map in colour, and a page for each block: the block large, in the game's own pictures, a list of what stands there, and which services reach it. The codes can be scanned in any order, and the page says which is missing. It prints one block to a page on A4 and on US Letter; the first printouts ran over on to extra sheets.
 
 **Next.** Michael to say what he thinks of the book. Then the cartridge makes the town's codes.
+
+**His answer.** The book is meant to be of the player's own town, and he had not seen that it is: the page showed only the simulated ones. He asked for those as one book with chapters, to study and to download from the game's page. Made the same morning as [Ten Towns](https://lot-and-block.retroverse.studio/towns.html), 70 pages, by the same drawing code. Each chapter says how the town was played and what to look for, and those claims were checked against the towns: in the one that mixed everything, 21 of the 22 cottages stand beside a works or a power station.
