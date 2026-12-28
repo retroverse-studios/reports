@@ -9,6 +9,7 @@ Some people in the Atari 2600 scene would rather not use or support work made wi
 - **The tale.** Worked out how to send a whole run of *Many Worlds* in nine letters, and laid out its booklet: the cover, the four bars as charts, and each card with the answer given.
 - **The gravestone.** Worked out how to send a *Phosphor Deep* hero in one code, and laid out the page: the stone, the floor they fell on, the road and the tally of what they killed. The words cut into the stone were written by a model.
 - **The case file.** Worked out how to send a closed case of *Please Go On* in one code by keeping only the questions that changed something, how to tell which of them the case needed, and the five measures of its radar plot. Laid out the page in the look of each book's year.
+- **The study book of cases.** Wrote *Eight Cases*, and the programs that measure what it says: how many sentences each case was from closed after every question, and 5,000 more cases asked by habit alone.
 - **The heroes' book.** Planned and wrote *Eight Heroes*, and the study behind it: a program that plays on from moments in the simulated heroes' lives, to see where each was won or lost.
 - **Code.** Wrote the page, the simulator and the small server. The saved list grew from the one in our *NUMERON for the Atari 2600*, which was also written with generative AI models.
 - **Words.** Wrote the page's text and the lines that say how a town went. The page picks those lines by the report's numbers.

@@ -1,5 +1,5 @@
 PYPY ?= python3
-.PHONY: show samples towns worlds tales deeps heroes books cases study eight pages test
+.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -18,6 +18,10 @@ books:          ## the books of Please Go On, from the repo beside this one
 	python3 -B tools/cases.py books
 cases:          ## close the simulated cases of Please Go On again
 	python3 -B tools/cases.py
+asking:         ## what those cases can teach, about a minute
+	python3 -B tools/asking.py
+eightcases:     ## the simulated cases as a book for the game's own site
+	python3 -B tools/eightcases.py
 study:          ## what those heroes can teach (PYPY=pypy3 is about ten times faster)
 	$(PYPY) tools/study.py heroes
 	$(PYPY) tools/study.py others

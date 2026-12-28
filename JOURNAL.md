@@ -101,4 +101,10 @@ That also settled the size. A whole conversation is far too long for a code. The
 
 He then asked for a score against the fewest questions needed, for charts and a radar plot, and for a short report in the game with the code for the long one. The game's solver gave the fewest as 9 or 10. A simulated player did it in 8, by putting two jobs in one question: a word that calms a witness beside the word they are being asked about. The solver never tried that. It does now, and the fewest is 8 or 9.
 
-**Next.** Michael looks at the simulated cases. Then the cartridge: a log of the turning points, the short report on the television, and the code.
+**The cartridge.** "Yes, start on the cartridge making the code. And like other game, turn the 'examples' in to a study reference book (HTML and PDF)". The cartridge now keeps the turning points as a case goes. When the case ends, fire shows a short report, and right draws the code. The tests play twelve cases on the cartridge and on the model, and the two codes must match square for square.
+
+**Eight Cases.** The book needed one number that nothing had: after each question, how many more would close the case. There are few enough states to work it out for all of them, 23,712 in the largest book. Drawn as a line, it shows where a case stood still. In the longest one, a word learned at question 67 was the answer, and the man who needed to hear it was not told until question 136.
+
+A program that understands nothing then asked 5,000 cases by habit alone. Taking each new word to all four witnesses helps a little, and so does a kind word. The two together get most cases of three books to one sentence from closed in 100 questions. The fourth book, *The Dark Light*, needs two words said together, and habit alone never gets there.
+
+**Next.** Michael scans the cartridge's code and reads the book.

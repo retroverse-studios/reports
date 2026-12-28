@@ -24,6 +24,8 @@ make deeps    fetch the rules of Phosphor Deep, when that game has a new edition
 make heroes   play the simulated heroes of Phosphor Deep again
 make books    fetch the books of Please Go On, when that game has a new edition of them
 make cases    close the simulated cases of Please Go On again
+make asking   work out what those cases can teach
+make eightcases   make them a book for the game's own site
 make study    play on from hundreds of moments in their lives, and thousands of whole adventures
 make eight    make the book of the simulated heroes, Eight Heroes, for the game's own site
 make pages    make the site's page of AI-USE.md again, with the studio's landing kit
@@ -47,6 +49,7 @@ make test     check the links and the history
 | `tools/worlds.py`, `tools/tales.py` | Fetch the decks of *Many Worlds*, and play its simulated tales |
 | `tools/heroes.py` | Fetches the rules of *Phosphor Deep*, and plays its simulated heroes |
 | `tools/cases.py` | Fetches the books of *Please Go On*, and closes its simulated cases |
+| `tools/asking.py`, `tools/eightcases.py` | How far each case was from closed after every question, and which habits of asking help, by playing thousands more. Then *Eight Cases*, the book about them, for *Please Go On*'s own site |
 | `tools/study.py`, `tools/eight.py` | Find where each simulated hero was won or lost, and make [Eight Heroes](https://phosphor-deep.retroverse.studio/heroes.html), a page and a PDF in the `phosphor-deep` repo |
 | `tools/simulate.py`, `tools/serve.py`, `tools/tiles.py` | The simulated towns, a small server to show the site, and the game's pictures for the page |
 
