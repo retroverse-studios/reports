@@ -20,6 +20,8 @@ make worlds   fetch the decks of Many Worlds, when that game has a new edition o
 make tales    play the simulated tales of Many Worlds again
 make deeps    fetch the rules of Phosphor Deep, when that game has a new edition of them
 make heroes   play the simulated heroes of Phosphor Deep again
+make study    play on from hundreds of moments in their lives, and thousands of whole adventures
+make eight    make the book of the simulated heroes, Eight Heroes, for the game's own site
 make pages    make the site's page of AI-USE.md again, with the studio's landing kit
 make test     check the links and the history
 ```
@@ -39,6 +41,7 @@ make test     check the links and the history
 | `tools/towns.py` | Makes [Ten Towns](https://lot-and-block.retroverse.studio/towns.html), a page and a PDF in the `lot-and-block` repo, from the same drawing code |
 | `tools/worlds.py`, `tools/tales.py` | Fetch the decks of *Many Worlds*, and play its simulated tales |
 | `tools/heroes.py` | Fetches the rules of *Phosphor Deep*, and plays its simulated heroes |
+| `tools/study.py`, `tools/eight.py` | Find where each simulated hero was won or lost, and make [Eight Heroes](https://phosphor-deep.retroverse.studio/heroes.html), a page and a PDF in the `phosphor-deep` repo |
 | `tools/simulate.py`, `tools/serve.py`, `tools/tiles.py` | The simulated towns, a small server to show the site, and the game's pictures for the page |
 
 One short address for every cartridge leaves the most room in the code, and a fix to the shared part reaches every game.

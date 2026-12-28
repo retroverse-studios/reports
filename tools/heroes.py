@@ -119,7 +119,7 @@ def main():
     page = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulated heroes</title><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../shell.css"><link rel="stylesheet" href="game.css">
 <body class="page-phosphor-deep"><header class="top"><div class="wrap"><a class="brand" href="./">Phosphor Deep: your heroes</a></div></header>
-<main class="wrap"><h1>Simulated heroes</h1><p>A program played these heroes of Phosphor Deep by the game's own rules. Nobody's real game is here. Open one, or point a phone's camera at its code.</p>
+<main class="wrap"><h1>Simulated heroes</h1><p>A program played these heroes of Phosphor Deep by the game's own rules. Nobody's real game is here. Open one, or point a phone's camera at its code.</p><p><a href="https://phosphor-deep.retroverse.studio/heroes.html">Eight Heroes</a> is a book about them: where each one was won or lost, and what would have saved them.</p>
 <ul class="samples">{''.join(rows)}</ul></main><footer class="wrap small"><p>Made with the help of generative AI models, under the direction of Michael Borck. <a href="../ai-use.html">How AI was used</a>.</p></footer></body></html>"""
     with open(os.path.join(SITE, "samples.html"), "w") as f:
         f.write(page)

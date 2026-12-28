@@ -91,7 +91,7 @@ function dots(cells, w, dx, dy, cls, fill) {         // cells: a Set of y * w + 
 }
 const CROSS = ".#.###.#..#..#.";                      // where the hero fell: a cross in place of the @
 // A floor in the game's own letters: 4 dots by 6 a letter, a dot 12 wide and 14 tall as on a television.
-function letters(r, cells, cls, extra = {}) {        // cells: [x, y, letter, class]
+export function letters(r, cells, cls, extra = {}) {        // cells: [x, y, letter, class]
   const w = W * 4, by = new Map();
   for (const [x, y, c, k] of cells) {
     const g = c === "\u2020" ? CROSS : r.E.font[c], set = by.get(k) || by.set(k, new Set()).get(k);
@@ -101,7 +101,8 @@ function letters(r, cells, cls, extra = {}) {        // cells: [x, y, letter, cl
   for (const [k, set] of by) g.append(dots(set, w, 12, 14, k));
   return g;
 }
-const GLYPH = { 1: ".", 2: "#", 3: "-", 4: "|", 5: "+", 6: ">", 7: "<" }, THING = { [GOLD]: "$", [POTION]: "!", [SWORD]: ")", [ARMOUR]: "[", [PRIZE]: "*" };
+export const GLYPH = { 1: ".", 2: "#", 3: "-", 4: "|", 5: "+", 6: ">", 7: "<" };
+export const THING = { [GOLD]: "$", [POTION]: "!", [SWORD]: ")", [ARMOUR]: "[", [PRIZE]: "*" };
 function knew(f, lit, seen) {                        // had the hero seen the tile at x, y?
   const walked = new Set(seen.map(String));
   return (x, y) => {
@@ -110,7 +111,7 @@ function knew(f, lit, seen) {                        // had the hero seen the ti
     return walked.has(`${x},${y}`);
   };
 }
-function fallen(r) {                                 // the floor as the hero knew it, and the rest of it, which a button shows
+export function fallen(r) {                                 // the floor as the hero knew it, and the rest of it, which a button shows
   const f = here(r), cells = [], known = knew(f, r.lit, r.seen);
   const lay = lying(r), over = new Map([[r.at.join(), ["\u2020", "me"]], [r.killerAt.join(), [r.E.monsters[r.killer].letter, "foe"]]]);
   for (const v of lay) if (!over.has(v.at.join())) over.set(v.at.join(), [THING[v.t], v.dark ? "dark thing" : "thing"]);
@@ -122,7 +123,7 @@ function fallen(r) {                                 // the floor as the hero kn
   }));
   return letters(r, cells, `floor heat${heat(r, r.dungeon, r.depth)}`, { role: "img", "aria-label": `Floor ${r.depth} of ${place(r)}. A cross marks where the hero fell, with ${the(r, r.killer)} beside it.` });
 }
-function plain(r, { f, lit, seen }) {                // another floor of the place, small
+export function plain(r, { f, lit, seen }) {                // another floor of the place, small
   const cells = [], over = new Map(missed(r, f, lit).map((v) => [v.at.join(), [THING[v.t], "dark thing"]])), known = knew(f, lit, seen);
   if (slept(r, f)) for (const m of f.monsters) if (!lit.includes(m.room) && !over.has(`${m.x},${m.y}`)) over.set(`${m.x},${m.y}`, [r.E.monsters[m.kind].letter, "dark beast"]);
   f.tiles.forEach((row, y) => row.forEach((t, x) => {
@@ -133,7 +134,7 @@ function plain(r, { f, lit, seen }) {                // another floor of the pla
 }
 
 // The chart of the land from the game, a colour for each region, a flag on each dungeon conquered, and a cross on the one that was the last.
-function chart(r) {
+export function chart(r) {
   const sets = [new Set(), new Set(), new Set()], left = new Set();
   r.E.chart.forEach((hex, y) => [...hex].forEach((c, i) => { const v = parseInt(c, 16); for (let b = 0; b < 4; b++) if (v >> (3 - b) & 1) left.add(y * 96 + i * 4 + b); }));
   for (const n of left) {                          // each hill or tree whole, in the colour of the land its middle is in
@@ -164,7 +165,7 @@ const noise = (x, y) => { let n = Math.imul(x * 374761393 + y * 668265263 | 0, 1
 const GLOW = [["#123a1c", "#1f6b30", "#6fd26f"], ["#3d2a0c", "#7a5719", "#e0b252"], ["#3f1410", "#8a2c22", "#e8685a"]];
 const HILLS = [["..##..", ".####.", "######", "######", ".####.", "..##.."], ["...######...", ".##########.", "############", "############"], ["....#....", "...##....", "...####..", "..#####..", ".#######.", ".########", "#########"]];
 // A headstone for the dead, the way out into the daylight for a winner, and a camp by the road for the rest.
-function scene(r) {
+export function scene(r) {
   const g = Array.from({ length: PH }, () => Array(PW).fill("#05070a")), h = heat(r, r.dungeon, r.dead ? r.depth : 1), glow = r.won ? ["#5c3a12", "#b5651d", "#ffd98a"] : GLOW[h], land = 62;
   const put = (x, y, c) => { if (x >= 0 && x < PW && y >= 0 && y < PH) g[y][x] = c; };
   const stamp = (rows, x, y, c) => rows.forEach((row, j) => [...row].forEach((v, i) => { if (v === "#") put(x + i, y + j, typeof c === "function" ? c(i, j) : c); }));

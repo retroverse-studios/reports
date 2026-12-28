@@ -8,6 +8,7 @@ Some people in the Atari 2600 scene would rather not use or support work made wi
 - **The book.** Worked out how to pack a whole town into a code or two, and laid out the book: the cover, the survey map and a page for each block, with the lines that say what a block is like.
 - **The tale.** Worked out how to send a whole run of *Many Worlds* in nine letters, and laid out its booklet: the cover, the four bars as charts, and each card with the answer given.
 - **The gravestone.** Worked out how to send a *Phosphor Deep* hero in one code, and laid out the page: the stone, the floor they fell on, the road and the tally of what they killed. The words cut into the stone were written by a model.
+- **The heroes' book.** Planned and wrote *Eight Heroes*, and the study behind it: a program that plays on from moments in the simulated heroes' lives, to see where each was won or lost.
 - **Code.** Wrote the page, the simulator and the small server. The saved list grew from the one in our *NUMERON for the Atari 2600*, which was also written with generative AI models.
 - **Words.** Wrote the page's text and the lines that say how a town went. The page picks those lines by the report's numbers.
 - **Look.** Chose the page's layout and colours. The building pictures are *Lot & Block*'s own, which a model drew as shapes in a script. The card pictures are *Many Worlds*' own, made the same way, and the paintings on its covers came from a generative image model on Michael's own machine. *Phosphor Deep*'s letters and chart are the game's own, and the scene with the stone is drawn by a script a model wrote.
@@ -15,7 +16,7 @@ Some people in the Atari 2600 scene would rather not use or support work made wi
 
 ## What Michael Borck did
 
-The idea of reports from the games is his: a certificate for a town, plots of its years, a radar plot, a printout, and the town as a book with a page for each block. So is the gravestone for *Phosphor Deep*. So is a history kept in each player's own browser, to sort, filter, print and archive. He asked for simulated towns first, and for a page of its own for each game.
+The idea of reports from the games is his: a certificate for a town, plots of its years, a radar plot, a printout, and the town as a book with a page for each block. So is the gravestone for *Phosphor Deep*. So is a history kept in each player's own browser, to sort, filter, print and archive. He asked whether the simulated heroes could make a book for players to learn from, and that became *Eight Heroes*. He asked for simulated towns first, and for a page of its own for each game.
 
 He is a long-time watcher of the 2600 scene who makes things with AI. He is not an expert.
 

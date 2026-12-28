@@ -81,4 +81,14 @@ Playing them side by side found two mistakes. The simulated heroes rested on the
 
 Nine floors of the Deep do not fit, so there the link has only every other tile of a corridor, and the page fills in the ones between. In the test that is wrong for 3 tiles of 3,501. The page now draws the way down, floor by floor, and says what was left behind in rooms nobody looked into. A hero home with a shard gets the floors too.
 
-**Next.** Michael to try the code from Stella. Then the book.
+**Published.** Michael scanned the code and it is live: "It scanned, publish it and start on the book".
+
+**Eight Heroes.** The book for players to learn from, a chapter for each simulated hero. The claim in each chapter, that something would have saved them, had to be measured. So a program plays each life again exactly as it was, stops at moments in the last dungeon, and plays on from each one 200 times with new dice: once as that hero played, and once as a careful one. The words in the book take their numbers from those files.
+
+Two of the eight turned out to be lost before their first step. One went into the Deep with four shards. One had left the sword and armour behind in the first dungeon. Neither came out once in 9,000 tries.
+
+The best thing in the book came from a number that looked wrong. In the Sunken Well a hero with both the sword and the armour did worse than one with only the sword. The better hero dared to wake a zombie, walked up to it, and so took the first blow every time. Standing still and letting it come takes that dungeon from 74% to 98%, and a whole adventure from 38% to 69%. The program had to learn the rest of it too: a monster can stop on the slant by a doorway, and then you step back into the corridor. The game's manual now says so.
+
+One lesson came out smaller than expected. Hurrying home killed two of the eight, but over a thousand adventures it costs a careful hero almost nothing. The book says that as well.
+
+**Next.** Michael to look at the book before it is published.

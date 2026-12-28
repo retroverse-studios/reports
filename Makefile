@@ -1,4 +1,5 @@
-.PHONY: show samples towns worlds tales deeps heroes pages test
+PYPY ?= python3
+.PHONY: show samples towns worlds tales deeps heroes study eight pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -13,6 +14,12 @@ deeps:          ## the rules of Phosphor Deep, from the repo beside this one
 	python3 -B tools/heroes.py rules
 heroes:         ## play the simulated heroes of Phosphor Deep again
 	python3 -B tools/heroes.py
+study:          ## what those heroes can teach (PYPY=pypy3 is about ten times faster)
+	$(PYPY) tools/study.py heroes
+	$(PYPY) tools/study.py others
+	$(PYPY) tools/study.py many 1000
+eight:          ## the simulated heroes as a book for the game's own site
+	python3 -B tools/eight.py
 pages:          ## AI-USE.md as a page of the site
 	node ../landing-kit/pages.mjs
 test: samples tales heroes
