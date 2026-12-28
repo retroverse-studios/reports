@@ -77,7 +77,7 @@ class Player:
         if not g.ending:
             return None
         n = report.BOOKS.index(b.path.parent.name)
-        link, left, size = report.pack(b, n, log.asked, log.turns)
+        link, left, size = report.pack(b, n, log.asked, log.turns, log.lost)
         return dict(book=n, link=link, left=left, size=size, ending=g.ending, asked=log.asked, said=said, turns=turns,
                     words=len(g.held - set(b.start)), flags=sorted(g.flags), trust=list(g.trust.values()))
 
