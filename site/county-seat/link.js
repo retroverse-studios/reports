@@ -111,6 +111,6 @@ export function town(r, t) {
 // What a long game had to leave out to fit in one code, or "" if all of it is here. link.js has the numbers.
 const LEFT = [[1, "the sizes of the buildings"], [2, "what stood on each lot at the turn"], [4, "every other count of the people"], [8, "the board at the turn"], [16, "the story month by month"]];
 export function leftOut(r) {
-  const out = LEFT.filter(([bit]) => r.left & bit && !(bit === 2 && r.left & 8) && !(bit === 4 && r.left & 16)).map(([, words]) => words);
+  const out = LEFT.filter(([bit]) => r.left & bit && !(bit === 2 && (r.left & 8 || (r.then && r.then.month === r.months))) && !(bit === 4 && r.left & 16)).map(([, words]) => words);
   return out.length ? `This game was too long for all of it to fit in one code. Left out: ${and(out)}.` : "";
 }
