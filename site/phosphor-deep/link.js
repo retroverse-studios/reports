@@ -95,7 +95,7 @@ export function parse(link) {               // the report, or null if it is not 
   const bits = [...link.slice(1)].map((c) => SAFE.indexOf(c).toString(2).padStart(6, "0")).join(""), b = bits.match(/.{8}/g).map((v) => parseInt(v, 2)), E = EDITIONS[b[0]];
   if (!E || (CHECK + b.slice(0, -1).reduce((a, v) => a + v, 0) & 255) !== b.at(-1) || /1/.test(bits.slice(b.length * 8)) || b[1] & 1 || b[2] & 3) return null;
   const state = b[1] >> 6, dead = state === 1, world = b[2] >> 2, dungeon = b[3] >> 4, depth = b[3] & 15, d = E.dungeons[dungeon], many = b[30] >> 4, deepest = b[30] & 15;
-  if (!d || state > 2 || !depth || depth > deepest || deepest > d.floors || (state === 2 && dungeon !== DEEP) || (state === 0 && dungeon === DEEP) || many > 6) return null;
+  if (!d || state > 2 || !depth || (deepest ? depth > deepest : state || many || !(b[1] & 8)) || deepest > d.floors || (state === 2 && dungeon !== DEEP) || (state === 0 && dungeon === DEEP) || many > 6) return null;
   const hpmax = num(b[4]), gold = num(b[6]) * 100 + num(b[7]), low = num(b[25]), done = [];
   let at = 31;
   for (let i = 0; i < many; i++, at += 3) done.push({ dungeon: b[at] >> 5, turns: (b[at] & 31) << 8 | b[at + 1], low: num(b[at + 2]) });

@@ -51,6 +51,7 @@ export function story(r) {
   } else {
     const v = r.done.at(-1);
     if (v) out.push(`${first(place(r, v.dungeon))} took you ${count(v.turns)} turns, and at the worst of it you had ${hurt(v.low)} left.`);
+    else out.push("You have only just come back, and have not gone in anywhere yet.");
     out.push(r.shards < 4 ? `${first(some(4 - r.shards, "more shard"))} will open the Phosphor Deep.` : r.shards < 6 ? `The Phosphor Deep is open to you. ${r.shards === 4 ? "Each shard past the fourth holds back some of the dead there." : "The fifth shard holds back some of the dead there, and a sixth would hold back more."}` : "The Phosphor Deep is open to you, and there is nothing left to fetch first.");
   }
   const near = r.done.reduce((m, v) => (!m || v.low < m.low ? v : m), null);
@@ -208,7 +209,7 @@ function road(r) {
   });
   box.append(el("h2", "The road"), chart(r));
   if (before.length) box.append(el("p", `Conquered before your last password: ${and(before.map((n) => place(r, n)))}.`));
-  box.append(t);
+  if (rows.length) box.append(t);
   return box;
 }
 function killed(r) {
@@ -234,7 +235,7 @@ function draw(root, r, o) {
   const stat = `HP ${r.hpmax}  )${r.atk}  [${r.dfn}  *${r.shards}  $${count(r.gold)}`;
   if (r.dead) face.append(el("p", "Rest in peace", "over"), h, el("p", `Killed by ${the(r, r.killer)}`, "by"), el("p", `Floor ${r.depth}, ${bare(r, r.dungeon)}`), el("p", stat, "stat"), el("p", epitaph(r), "last"));
   else if (r.won) face.append(el("p", "Out of the Deep", "over"), h, el("p", "with the Phosphor", "by"), el("p", "into the daylight"), el("p", stat, "stat"));
-  else face.append(el("p", "On the road", "over"), h, el("p", `with ${some(r.shards, "shard")}`, "by"), el("p", `out of ${place(r)}`), el("p", stat, "stat"));
+  else face.append(el("p", "On the road", "over"), h, el("p", `with ${some(r.shards, "shard")}`, "by"), el("p", r.deepest ? `out of ${place(r)}` : "back with a password"), el("p", stat, "stat"));
   front.append(scene(r), face);
   const went = el("section", "", "sheet went"), told = el("ul", "", "story");
   told.append(...story(r).map((t) => el("li", t)));
@@ -248,9 +249,9 @@ const deepness = (r) => (r.won ? 1000 : 0) + r.shards * 20 + (r.dead ? r.depth :
 export default {
   id: "phosphor-deep", name: "Phosphor Deep", yours: "Your heroes",
   parse, key, title, draw,
-  line: (r) => `${r.dead ? `Killed by ${a(r, r.killer)} on floor ${r.depth} of ${place(r)}${r.got ? `, with ${prize(r)}` : ""}` : r.won ? "Out of the Deep with the Phosphor" : `On the road, out of ${place(r)}`}. ${first(some(r.shards, "shard"))}, ${count(r.gold)} gold`,
+  line: (r) => `${r.dead ? `Killed by ${a(r, r.killer)} on floor ${r.depth} of ${place(r)}${r.got ? `, with ${prize(r)}` : ""}` : r.won ? "Out of the Deep with the Phosphor" : r.deepest ? `On the road, out of ${place(r)}` : "Back on the road with a password"}. ${first(some(r.shards, "shard"))}, ${count(r.gold)} gold`,
   sorts: [{ key: "far", label: "Furthest", get: (r) => -deepness(r) }, { key: "gold", label: "Most gold", get: (r) => -r.gold }],
-  filters: [{ key: "end", label: "Ending", get: (r) => ({ dead: "Fell", won: "Came home", map: "On the road" })[r.state] }, { key: "place", label: "Last place", get: (r) => bare(r, r.dungeon) }],
+  filters: [{ key: "end", label: "Ending", get: (r) => ({ dead: "Fell", won: "Came home", map: "On the road" })[r.state] }, { key: "place", label: "Last place", get: (r) => (r.deepest ? bare(r, r.dungeon) : "None yet") }],
   bests(all) {
     const over = all.filter((v) => v.report.state !== "map"), home = all.filter((v) => v.report.won), rich = all.reduce((m, v) => (v.report.gold > m.report.gold ? v : m)), by = new Map(), out = [];
     out.push(["Home with the Phosphor", `${home.length} of ${over.length}`, ""], ["Most gold", count(rich.report.gold), rich.name]);

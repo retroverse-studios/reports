@@ -17,6 +17,7 @@ import multiprocessing
 import os
 import random
 import sys
+from types import SimpleNamespace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.join(HERE, "..", "..", "phosphor-deep")
@@ -26,6 +27,7 @@ import qr as q      # noqa: E402    Lot & Block's fine code
 sys.path.insert(0, os.path.join(GAME, "tools"))
 import campaign as C    # noqa: E402
 import mkdata as M      # noqa: E402
+import password         # noqa: E402
 import report           # noqa: E402
 
 BARROW, WELL, MINE, WARREN, CRYPT, KEEP, DEEP = range(7)
@@ -82,6 +84,18 @@ def adventure(n):
     return [(link, t) for _, _, _, link, t in C.play(order, st, hero)]
 
 
+def begun():
+    """Heroes back with a password, their report opened before they have gone in anywhere."""
+    out = []
+    for hero in ((0b000001, 15, 5, 3, 110), (0b000101, 26, 7, 5, 690), (0b111111, 40, 9, 8, 600)):
+        log, g = report.Log(hero), SimpleNamespace(lev=SimpleNamespace(dungeon=0, depth=1), hard=False, slow=False, got=False, side=0, px=0, py=0, lit=set(), seen=set(), turns=0, tiles=[])
+        g.world, g.hpmax, g.atk, g.dfn, g.gold = hero
+        log.enter(0)
+        out.append((report.pack(report.MAP, g, log, [], 0), dict(state=0, dungeon=0, depth=1, world=hero[0], hpmax=hero[1], atk=hero[2], dfn=hero[3], gold=hero[4], hard=False, slow=False,
+            began=True, got=False, guard=False, kills=[0] * 10, potions=0, turns=0, low=log.low, word=password.make(*hero), done=[], floors=[])))
+    return out
+
+
 def code(link):
     """The link's QR code as an SVG."""
     q.SITE = SHORT.upper()
@@ -94,7 +108,7 @@ def code(link):
 def main():
     with multiprocessing.get_context("fork").Pool(max(2, min(6, (os.cpu_count() or 2) - 2))) as pool:
         looked, many = pool.map_async(sample, range(len(SAMPLES)), 1), pool.map_async(adventure, range(120), 4)
-        told, more = [(s[0], h) for s, h in zip(SAMPLES, looked.get())], [h for one in many.get() for h in one]
+        told, more = [(s[0], h) for s, h in zip(SAMPLES, looked.get())], [h for one in many.get() for h in one] + begun()
     rows = []
     for name, (link, t) in told:
         d = M.DUNGEONS[t["dungeon"]][0].title()
