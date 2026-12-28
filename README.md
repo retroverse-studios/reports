@@ -10,7 +10,7 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 [*Phosphor Deep*](https://reports.retroverse.studio/phosphor-deep/) has its page, with [eight heroes played by a program](https://reports.retroverse.studio/phosphor-deep/samples.html). A dead hero gets a gravestone, every floor of the last dungeon as far as they had seen it, and the password to go back with. Its cartridge draws the code when the joystick is pushed right at the tombstone or the win, and on the map for a hero still on the road. What a link holds is in that repo's `tools/report.py`.
 
-[*Please Go On*](https://reports.retroverse.studio/please-go-on/) has its page, with [eight cases closed by a program](https://reports.retroverse.studio/please-go-on/samples.html). A closed case opens as a file in the look of its year: how you asked, against the fewest questions the ending can take, the turning points, and what each witness said at them. Its cartridge does not make the code yet.
+[*Please Go On*](https://reports.retroverse.studio/please-go-on/) has its page, with [eight cases closed by a program](https://reports.retroverse.studio/please-go-on/samples.html). A closed case opens as a file in the look of its year: how you asked, against the fewest questions the ending can take, the turning points, and what each witness said at them. Its cartridge draws the code when a case is closed and the joystick is pushed right on the report. What a link holds is in that repo's `tools/report.py`.
 
 ## See it
 

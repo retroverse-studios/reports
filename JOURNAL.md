@@ -107,4 +107,6 @@ He then asked for a score against the fewest questions needed, for charts and a 
 
 A program that understands nothing then asked 5,000 cases by habit alone. Taking each new word to all four witnesses helps a little, and so does a kind word. The two together get most cases of three books to one sentence from closed in 100 questions. The fourth book, *The Dark Light*, needs two words said together, and habit alone never gets there.
 
-**Next.** Michael scans the cartridge's code and reads the book.
+**It scanned.** On 29 December Michael read the cartridge's code from a picture of its screen with a phone, and the case file opened. The cartridge, its manual and a section on the game's page went live the same day. A program also played a whole case in the page's own player, and the code read from there too.
+
+**Next.** Michael reads *Eight Cases*. It goes on the game's page once he is happy with it.
