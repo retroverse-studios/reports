@@ -6,7 +6,7 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 **Status, 2026-12-28:** two games have a page. The first is [*Lot & Block*](https://reports.retroverse.studio/lot-and-block/), with [fifteen towns played by a program](https://reports.retroverse.studio/lot-and-block/samples.html). The cartridge on the game's page makes the report's code, and then codes for the town itself, which the page shows as a book with a page for each block. A town in several parts gets a page of its districts, each with its own colour and count. A game can be 10, 25, 50 or 99 years, and in the long ones a column of the charts is two years or four. What a link holds, byte by byte, is in that repo: `grow-test/tools/report.py` and `city.py`.
 
-[*Many Worlds*](https://reports.retroverse.studio/many-worlds/) has its page too, with [eight tales played by a program](https://reports.retroverse.studio/many-worlds/samples.html). Its cartridge does not make the code yet. A link there is nine letters: the page has the cartridge's decks and rules, plays the run again from the player's answers, and tells it as a booklet. What the letters hold is in that repo's `tools/report.py`.
+[*Many Worlds*](https://reports.retroverse.studio/many-worlds/) has its page too, with [eight tales played by a program](https://reports.retroverse.studio/many-worlds/samples.html). Its cartridge draws the code when a run has ended and the joystick is pushed right. A link there is nine letters: the page has the cartridge's decks and rules, plays the run again from the player's answers, and tells it as a booklet. What the letters hold is in that repo's `tools/report.py`.
 
 ## See it
 

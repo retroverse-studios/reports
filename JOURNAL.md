@@ -58,3 +58,5 @@ The catch is that a changed deck would tell an old link another way. So a link a
 The plan had left open whether to show the answers not taken. The page shows both answers, since the player saw both on the television, but not what the other one would have done. A button shows that, with a word that it gives some of the world away.
 
 The test plays 3,608 runs again and finds every card, bar and ending as the game's own rules have them. Among them are all 66 endings and all 145 cards.
+
+**His answer, and the cartridge.** Michael: "Reports look good. Yes, start on the cartridge making the code." Build 0.5 of *Many Worlds* does it the same day. It keeps the answers in two bytes, and pushing right at an ending draws the code. The code was small enough to be drawn as the Fortune Machines draw theirs, with squares as big as the screen allows, so the way of making it came from *HEXON*. The test plays two runs of each world and compares the code at each ending with the one this repo's tool makes, square for square.

@@ -15,9 +15,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.join(HERE, "..", "..", "many-worlds")
-sys.path[:0] = [os.path.join(GAME, "tools"), os.path.join(HERE, "..", "..", "lot-and-block", "qr-test", "tools")]
+sys.path[:0] = [os.path.join(HERE, "..", "..", "lot-and-block", "qr-test", "tools"), os.path.join(GAME, "tools")]
+import qr as q  # noqa: E402    Lot & Block's, and so before the others: Many Worlds has one too, for its cartridge
 import deck     # noqa: E402
-import qr as q  # noqa: E402
 import report   # noqa: E402
 import sim      # noqa: E402
 
