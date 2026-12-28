@@ -78,6 +78,56 @@ def wander(level, land, number, seed, bend=.12, pace=3):
                     t.use(TOOL[rng.choice(want)], *spot)
         tune.month(t)
     return t
+
+
+def country(level, land, number, seed, places):
+    """A middle and small places far from it. places: the year each is begun, where, and whether a road is laid to it."""
+    rng = random.Random(seed)
+    t = Kept(bare(land, town.number_seed(number) if land == town.L_RANDOM else None), funds=town.LEVELS[level][1])
+    t.rnd = rng.randrange(1, 256)
+    spots, todo, way = [], [], []
+
+    def street(x0, y0, long):               # a street with a cross street, and the lots beside them
+        cells = [(x0 + i, y0) for i in range(long)] + [(x0 + long // 2, y0 + j) for j in range(-3, 4)]
+        way.extend(c for c in cells if 0 <= c[0] < town.WW and 0 <= c[1] < town.WH)
+        beside = [(x + a, y + b) for x, y in cells for a, b in ((0, -1), (0, 1), (-1, 0), (1, 0)) if (x + a, y + b) not in cells]
+        spots.append([p for p in dict.fromkeys(beside) if 0 <= p[0] < town.WW and 0 <= p[1] < town.WH])
+
+    hx, hy = town.START_BX * town.BW + 2, town.START_BY * town.BH + 4
+    street(hx, hy, 14)
+    places = sorted(places)
+    while t.months < town.GOAL_YEAR * 12 + 1 and not t.bankrupt:
+        while places and t.months >= places[0][0] * 12 and t.funds > 600:
+            _, x, y, joined = places.pop(0)
+            if joined:                      # a road across country, and then along
+                way.extend((hx + 7, j) for j in range(min(hy, y), max(hy, y) + 1))
+                way.extend((i, y) for i in range(min(hx + 7, x), max(hx + 7, x) + 1))
+            street(x, y, 9)
+        if t.months in (60, 132):
+            street(hx, hy + (6 if t.months == 60 else -6), 14)
+        while way and t.funds > 160:
+            c = way.pop(0)
+            if t.w[c[1]][c[0]] in (town.GRASS, town.TREES):
+                t.use(TOOL[town.ROAD], *c)
+        for _ in range(3):
+            k = rng.choices(range(len(spots)), [6] + [2] * (len(spots) - 1))[0]
+            free = [p for p in spots[k] if t.w[p[1]][p[0]] in (town.GRASS, town.TREES)]
+            want = [v for v, w in zip((town.HOUSE, town.SHOP, town.WORKS), t.want) if w]
+            if not free or way or t.funds < 200:
+                continue
+            spot = free[0] if rng.random() < .5 else rng.choice(free)
+            if t.pop + t.shops + t.works + 8 >= t.stn * town.CAP:
+                if t.funds > 560:
+                    t.use(TOOL[town.POWER], *spot)
+            elif t.pop > 14 and t.funds > 500 and rng.random() < .12:
+                t.use(TOOL[rng.choice(town.SERVICES)], *spot)
+            elif want:
+                t.use(TOOL[rng.choice(want)], *spot)
+        tune.month(t)
+    return t
+
+
+COUNTRY = [(6, 8, 9, False), (8, 76, 28, True), (12, 14, 54, False), (15, 80, 57, False)]
 tune.PLAYERS["spender"] = dict(services={town.PARK: 0, town.FIRE: 0, town.HEALTH: 0, town.SCHOOL: 0}, reserve=0, pace=4, follow=False)
 
 
@@ -87,6 +137,8 @@ def play(player, level, land, seed, focus):
     number = rng.randrange(256) if land == town.L_RANDOM else 0
     if player == "wander":
         t = wander(level, land, number, seed)
+    elif player == "country":
+        t = country(level, land, number, seed, COUNTRY)
     else:
         town.world = lambda which=0, _=None: bare(which, town.number_seed(number) if which == town.L_RANDOM else None)
         tune.game((player, level, land, seed, ()))
@@ -102,7 +154,8 @@ def play(player, level, land, seed, focus):
 TOWNS = [("A town that did well", "planner", 1, 0, 3, 0), ("A town of winding streets", "wander", 1, 2, 10, 3), ("Streets by the river", "wander", 1, 0, 13, 3),
          ("A town that struggled", "tax 3", 1, 1, 2, 3), ("A town that went bankrupt", "low at start", 2, 3, 8, 2),
          ("Rich, with no services", "no services", 1, 1, 2, 0), ("A random land", "slow planner", 0, 5, 12, 1), ("Works beside the houses", "careless", 2, 3, 8, 3),
-         ("Bankrupt in two years", "spender", 2, 0, 5, 0), ("A forest town", "late power", 1, 2, 7, 3)]
+         ("Bankrupt in two years", "spender", 2, 0, 5, 0), ("A forest town", "late power", 1, 2, 7, 3),
+         ("Country towns", "country", 0, 4, 4, 3)]          # (the ten before it are the book of Ten Towns)
 
 
 def qr(address, text):
@@ -134,7 +187,7 @@ def main():
     page = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulated towns</title><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../shell.css"><link rel="stylesheet" href="game.css">
 <body class="page-lot-and-block"><header class="top"><div class="wrap"><a class="brand" href="./">Lot &amp; Block: your towns</a></div></header>
-<main class="wrap"><h1>Simulated towns</h1><p>A program played these games of Lot &amp; Block by the game's own rules. Nobody's real game is here. Open one to see its report and its book. Or do as you would at the television: point a phone's camera at the report's code, and then at the town's. The same ten are <a href="https://lot-and-block.retroverse.studio/towns.html">a book to study</a>, with how each was played.</p>
+<main class="wrap"><h1>Simulated towns</h1><p>A program played these games of Lot &amp; Block by the game's own rules. Nobody's real game is here. Open one to see its report and its book. Or do as you would at the television: point a phone's camera at the report's code, and then at the town's. The first ten are <a href="https://lot-and-block.retroverse.studio/towns.html">a book to study</a>, with how each was played. The last has districts: a city with country towns around it.</p>
 <ul class="samples">{''.join(rows)}</ul></main><footer class="wrap small"><p>Made with the help of generative AI models, under the direction of Michael Borck. <a href="../ai-use.html">How AI was used</a>.</p></footer></body></html>"""
     with open(os.path.join(HERE, "..", "site", "lot-and-block", "samples.html"), "w") as f:
         f.write(page)

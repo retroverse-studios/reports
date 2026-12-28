@@ -5,7 +5,7 @@ import { parse, key } from "../site/lot-and-block/link.js";
 import game, { story } from "../site/lot-and-block/game.js";
 import * as history from "../site/history.js";
 import { START, part } from "../site/lot-and-block/city.js";
-import { survey } from "../site/lot-and-block/book.js";
+import { survey, districts } from "../site/lot-and-block/book.js";
 import { execFileSync } from "node:child_process";
 
 const all = JSON.parse(readFileSync(new URL("../build/samples.json", import.meta.url)));
@@ -46,7 +46,7 @@ for (const { name, link, codes, whole, lots, report } of all) {
     assert(got.slice(0, -1).every((g) => !g.code || g.code === link));
     assert.equal(game.gather(link, m, [whole]).code, whole, "the report scanned again still has its town");
   }
-  if (codes.length > 1) { several++; assert.match(game.gather(codes[1], memory(), [link]).say, /^Code 2 of the town's 2 is here\. Scan code 1/); }
+  if (codes.length > 1) { several++; assert.match(game.gather(codes[1], memory(), [link]).say, codes.length > 2 ? /^Code 2 of the town's 3 is here\. Scan codes 1 and 3 as well/ : /^Code 2 of the town's 2 is here\. Scan code 1 as well/); }
   const other = all.find((a) => a.report.chance !== report.chance), m = memory();
   game.gather(other.link, m, []);
   assert.equal(game.gather(codes[0], m, []).code, undefined, "another town's report does not take it");
@@ -55,6 +55,33 @@ for (const { name, link, codes, whole, lots, report } of all) {
   assert.equal(key(parse(whole)), key(parse(link)), "with its town or without, it is the same game");
 }
 assert(several > 0, "one of the towns needs two codes");
+
+// The districts: a road makes two of them one, a gap of two lots does not part them, and every lot is in one of them.
+{
+  const bare = () => new Uint8Array(96 * 64), put = (w, x, y, v) => { w[y * 96 + x] = v; }, homes = (w, x, y, n) => { for (let i = 0; i < n; i++) put(w, x + i, y, 4 | 3 << 4); };
+  const w = bare();
+  homes(w, 0, 0, 8); homes(w, 88, 60, 2);
+  let d = districts(w);
+  assert.deepEqual(d.list.map((q) => [q.name, q.people, q.blocks, q.gap]), [["village at A1", 24, ["A1"], 140], ["camp at H8", 6, ["H8"], 140]]);
+  put(w, 40, 30, 7);
+  d = districts(w);
+  assert(d.list.length === 2 && d.alone.length === 1, "a power station by itself is no district");
+  for (let x = 8; x < 88; x++) put(w, x, 0, 3);
+  for (let y = 0; y < 61; y++) put(w, 87, y, 3);
+  d = districts(w);
+  assert.deepEqual([d.list.length, d.list[0].people, d.list[0].near], [1, 30, undefined], "a road joins them");
+  const v = bare();
+  homes(v, 10, 10, 1); homes(v, 13, 10, 1);
+  assert.equal(districts(v).list.length, 1, "two bare lots between them");
+  put(v, 13, 10, 0); homes(v, 14, 10, 1);
+  assert.deepEqual(districts(v).list.map((q) => q.gap), [3, 3], "three part them");
+  for (const { name, whole } of all) {
+    const t = parse(whole).town, { list, alone } = districts(t), at = [...list, ...alone].flatMap((q) => q.at);
+    assert.equal(new Set(at).size, at.length);
+    assert.equal(at.length, [...t].filter((k) => (k & 15) > 2).length, `${name}: every lot is in one district`);
+    assert.equal(list.length, name === "Country towns" ? 4 : 1, `${name}: ${list.length} districts`);
+  }
+}
 
 const store = {}, box = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
 const check = async (code) => { const r = parse(code); return r ? { key: key(r), line: game.line(r) } : null; };
@@ -73,4 +100,4 @@ const y = (year, more) => ({ year, people: 5, money: 9, fires: 0, flood: 0, luck
 assert(story(town([y(1), y(2)])).includes("It lost money every year."));
 assert(story(town([y(1), y(2, { loss: false })])).some((t) => t.startsWith("It lost money in year 1, and paid")));
 assert.equal(story(town([])).length, 1);
-console.log(`ok: ${all.length} towns read as they were made, lot for lot, and the history saves, deletes, archives and loads`);
+console.log(`ok: ${all.length} towns read as they were made, lot for lot, their districts too, and the history saves, deletes, archives and loads`);

@@ -106,7 +106,7 @@ def main():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     with open(os.path.join(HERE, "..", "build", "samples.json")) as f:
         towns = {t["name"]: t for t in json.load(f)}
-    assert {c[0] for c in CHAPTERS} == set(towns), "a simulated town has no chapter"
+    assert set(towns) - {c[0] for c in CHAPTERS} == {"Country towns"}, "a simulated town has no chapter"
     chapters = [dict(title=title, how=how, look=look, link=towns[name]["whole"]) for name, title, how, look in CHAPTERS]
     with open(os.path.join(SITE, "lot-and-block", "game.css")) as f:
         css = f.read()

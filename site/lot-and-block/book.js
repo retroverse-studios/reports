@@ -40,6 +40,51 @@ export function survey(w) {                 // what each block has, and which se
   return blocks;
 }
 
+// The parts of a town that stand apart. Two lots with anything on them, a road
+// included, are in one district when they touch or are no more than two lots
+// apart. So a road from one to another makes the two one. A part with no
+// building anybody uses, such as a power station by itself, is not a district.
+const NEAR = 3;
+const rankOf = (people) => (people >= 200 ? "city" : people >= 40 ? "town" : people >= 10 ? "village" : "camp");
+export function districts(w) {
+  const whose = new Int16Array(W * H).fill(-1), out = [];
+  for (let i = 0; i < w.length; i++) {
+    if (kind(w[i]) <= WATER || whose[i] >= 0) continue;
+    const n = out.length, next = [i], d = { lots: 0, people: 0, shops: 0, works: 0, roads: 0, has: new Set(), at: [] };
+    whose[i] = n;
+    while (next.length) {
+      const j = next.pop(), v = w[j], k = kind(v), x = j % W, y = Math.floor(j / W);
+      d.lots++;
+      d.at.push(j);
+      d.has.add(k);
+      if (k === ROAD) d.roads++;
+      if (k === HOUSE) d.people += size(v);
+      if (k === SHOP) d.shops += size(v);
+      if (k === WORKS) d.works += size(v);
+      for (let b = Math.max(0, y - NEAR); b <= Math.min(H - 1, y + NEAR); b++) for (let a = Math.max(0, x - NEAR); a <= Math.min(W - 1, x + NEAR); a++) {
+        const q = b * W + a;
+        if (whose[q] < 0 && kind(w[q]) > WATER) { whose[q] = n; next.push(q); }
+      }
+    }
+    out.push(d);
+  }
+  for (const d of out) {                    // named by its size and the block it mostly stands in
+    const inn = new Map();
+    for (const j of d.at) { const b = (Math.floor(j / W) >> 3) * 8 + Math.floor(j % W / BW), v = w[j]; inn.set(b, (inn.get(b) || 0) + 1 + (kind(v) === HOUSE ? 4 * size(v) : 0)); }
+    d.blocks = [...inn.keys()].sort((a, b) => a - b).map(block);
+    d.home = [...inn].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+    d.name = `${rankOf(d.people)} at ${block(d.home)}`;
+  }
+  const alone = out.filter((d) => !(d.people + d.shops + d.works)), list = out.filter((d) => d.people + d.shops + d.works).sort((a, b) => b.people - a.people || b.lots - a.lots);
+  for (const d of list) {                   // and how many lots of road would join it to the nearest
+    for (const q of list) if (q !== d) for (const i of d.at) for (const j of q.at) {
+      const gap = Math.abs(i % W - j % W) + Math.abs(Math.floor(i / W) - Math.floor(j / W)) - 1;
+      if (!(d.gap <= gap)) { d.gap = gap; d.near = q; }
+    }
+  }
+  return { list, alone };
+}
+
 // ---------------------------------------------------------------- the pictures
 function tile(w, x, y) {
   const v = at(w, x, y), k = kind(v), odd = (x ^ y) & 1;
@@ -86,6 +131,26 @@ function map(w, blocks, go) {               // the whole land, a square a lot
     r.addEventListener("click", () => go(o.name));
     g.append(r);
   }
+  return g;
+}
+const COLOURS = 5;                          // and the rest are grey. Every one has its number on the map as well
+function parts(w, { list, alone }) {        // the whole land, a colour for each district
+  const L = 5, g = s("svg", { viewBox: `-${L} -${L} ${W + L + 1} ${H + L + 1}`, class: "map parts", role: "img", "aria-label": `A map of the districts: ${and(list.map((d, i) => `${i + 1}, the ${d.name}`))}.` });
+  const cells = (at) => at.map((j) => `M${j % W} ${Math.floor(j / W)}h1v1h-1z`).join(""), bare = (k) => cells([...w.keys()].filter((j) => kind(w[j]) === k));
+  g.append(s("rect", { x: 0, y: 0, width: W, height: H, class: "lot grass" }), s("path", { d: bare(TREES), class: "lot trees", "shape-rendering": "crispEdges" }), s("path", { d: bare(WATER), class: "lot water", "shape-rendering": "crispEdges" }));
+  for (let i = 0; i <= 8; i++) g.append(s("path", { class: "edge", d: `M${i * BW} 0v${H}M0 ${i * BH}h${W}` }));
+  for (let i = 0; i < 8; i++) g.append(text(i * BW + BW / 2, -1.4, "ABCDEFGH"[i], { "text-anchor": "middle" }), text(-1.6, i * BH + BH / 2 + 1.2, i + 1, { "text-anchor": "end" }));
+  g.append(s("path", { d: cells(alone.flatMap((d) => d.at)), class: "part p-", "shape-rendering": "crispEdges" }));
+  list.forEach((d, i) => {
+    const p = s("g", { class: `p${i < COLOURS ? i : "-"}`, "shape-rendering": "crispEdges" });
+    p.append(s("title", {}, `The ${d.name}, ${count(d.people)} people`), s("path", { d: cells(d.at.filter((j) => kind(w[j]) === ROAD)), class: "part way" }), s("path", { d: cells(d.at.filter((j) => kind(w[j]) !== ROAD)), class: "part" }));
+    g.append(p);
+  });
+  list.forEach((d, i) => {                  // its number over it, or under it at the top of the map
+    const ys = d.at.map((j) => Math.floor(j / W)), top = Math.min(...ys), low = Math.max(...ys), end = top > 7 ? top : low, xs = d.at.filter((j) => Math.floor(j / W) === end).map((j) => j % W);
+    const x = Math.min(W - 3, Math.max(3, (Math.min(...xs) + Math.max(...xs) + 1) / 2)), y = top > 7 ? top - 3.4 : low + 4.6;
+    g.append(s("circle", { cx: x, cy: y, r: 2.7, class: `disc p${i < COLOURS ? i : "-"}` }), text(x, y + 1.35, i + 1, { "text-anchor": "middle", class: "num" }));
+  });
   return g;
 }
 function where(blocks, o) {                 // a small map that says which block this is
@@ -139,7 +204,7 @@ export function cover(r, title, words) {    // printed only, at the front
 }
 export function pages(r, title) {
   const blocks = survey(r.town), town = blocks.filter((o) => o.built), out = [], go = (name) => document.getElementById(`block-${name}`).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  const above = el("section", "", "sheet above"), m = el("section", "", "sheet survey leaf");
+  const above = el("section", "", "sheet above"), m = el("section", "", `sheet survey leaf${town.length > 16 ? " crowd" : ""}`);
   above.id = "town-book";
   above.append(el("h2", "The town from above"), el("p", `Every building, as the game draws it. ${town.length === 1 ? "It all stands in one block" : `It stands in ${town.length} blocks`} of the world's 64, and each has a page below.`), plan(r.town, blocks));
   const key = el("ul", "", "legend");
@@ -153,6 +218,17 @@ export function pages(r, title) {
     table(["Block", "People", "Shops", "Works", "Services"], town.map((o) => [o.name, count(o.people), count(o.shops), count(o.works), SERVED.filter(([k]) => o.served.has(k)).map(([, t]) => t).join(", ") || "None"]), "blocks"),
     el("p", "These are counted from the buildings as they stood. The charter has the game's own count, taken once a month, so the two can differ by a few. Woods cleared and left bare are drawn as woods.", "small"));
   out.push(above, m);
+  const all = districts(r.town), { list } = all;
+  if (list.length > 1) {
+    const d = el("section", "", "sheet districts leaf"), gap = (q) => `${count(q.gap)} ${q.gap === 1 ? "lot" : "lots"} from ${list.indexOf(q.near) + 1}`;
+    d.append(el("h2", "The districts"),
+      el("p", `The town stands in ${FEW[list.length]?.toLowerCase() || count(list.length)} parts with open land between them. The game keeps one purse for them all, so these counts are the page's own, from the buildings. Roads are the paler squares. A road from one to another would make the two one district.${all.alone.length ? " What is grey stands alone, with nobody in it." : ""}`),
+      parts(r.town, all));
+    const t = table(["", "District", "People", "Shops", "Works", "Services at its centre", "Nearest"], list.map((q, i) => [i + 1, q.name[0].toUpperCase() + q.name.slice(1), count(q.people), count(q.shops), count(q.works), SERVED.filter(([k]) => blocks[q.home].served.has(k)).map(([, n]) => n).join(", ") || "None", gap(q)]), "blocks apart");
+    [...t.tBodies[0].rows].forEach((row, i) => row.cells[0].classList.add("tag", `p${i < COLOURS ? i : "-"}`));
+    d.append(t);
+    out.push(d);
+  }
   for (const o of town) {
     const p = el("section", "", "sheet block leaf"), two = el("div", "", "facts"), side = el("div"), dl = el("dl");
     p.id = `block-${o.name}`;
@@ -167,7 +243,8 @@ export function pages(r, title) {
     const whose = el("span");
     whose.append(named(title), ` in year ${r.year}`);
     foot.append(whose, back);
-    p.append(el("h2", `Block ${o.name}`), el("p", about(o, blocks)), plate(r.town, o.b % 8 * BW, (o.b >> 3) * BH, BW, BH, { class: "plate", "aria-label": `Block ${o.name} as the game draws it. The list below says what stands there.` }), two, foot);
+    const mine = list.length > 1 ? list.filter((q) => q.blocks.includes(o.name)) : [];
+    p.append(el("h2", `Block ${o.name}`), el("p", [about(o, blocks), mine.length ? `Part of ${and(mine.map((q) => `the ${q.name}`))}.` : ""].filter(Boolean).join(" ")), plate(r.town, o.b % 8 * BW, (o.b >> 3) * BH, BW, BH, { class: "plate", "aria-label": `Block ${o.name} as the game draws it. The list below says what stands there.` }), two, foot);
     out.push(p);
   }
   return out;

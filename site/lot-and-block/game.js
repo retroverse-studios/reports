@@ -148,7 +148,7 @@ export function gather(code, m, saved) {
   const set = Array.from({ length: want.parts }, (_, i) => all.find((q) => q.part === i && q.parts === want.parts && q.check === want.check)), missing = set.flatMap((q, i) => (q ? [] : [i + 1]));
   const have = want.parts === 1 ? "The town's code is here" : missing.length ? `Code ${and(set.flatMap((q, i) => (q ? [i + 1] : [])))} of the town's ${want.parts} is here` : `All ${want.parts} of the town's codes are here`;
   if (!first) return { say: `${have}. Now scan the report's code, the one that says POINT YOUR PHONE AT THIS, and the book opens.` };
-  if (missing.length) return { code: first, say: `${have}. Scan code ${and(missing)} as well, and the book opens.` };
+  if (missing.length) return { code: first, say: `${have}. Scan ${missing.length > 1 ? "codes" : "code"} ${and(missing)} as well, and the book opens.` };
   const whole = `${first.split(".")[0]}.${letters([year, want.check, ...set.flatMap((q) => q.data)])}`;
   if (!parse(whole).town) return { code: first, say: "The town's code does not fit this report. Scan the report's code again, and then the town's." };
   m.write({ ...kept, parts: kept.parts.filter((c) => { const q = part(c); return q && (q.chance !== chance || q.year !== year); }) });
