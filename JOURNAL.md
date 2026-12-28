@@ -91,4 +91,6 @@ The best thing in the book came from a number that looked wrong. In the Sunken W
 
 One lesson came out smaller than expected. Hurrying home killed two of the eight, but over a thousand adventures it costs a careful hero almost nothing. The book says that as well.
 
-**Next.** Michael to look at the book before it is published.
+**Published.** Michael asked whether it should have a title page, contents and an introduction with its purpose. It should, and it has them now. Live the same day.
+
+**Next.** The wanted poster for *Last Spur*.
