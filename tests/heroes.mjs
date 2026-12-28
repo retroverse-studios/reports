@@ -37,6 +37,7 @@ for (const [link, t] of all) {
   assert.equal(r.floors.length, t.floors.length, name);
   const told = [...story(r), game.line(r), game.title(r)];
   assert(told.length > 3 && told.every((l) => l && !/undefined|NaN|null|  |\bs\b(?<!'s)/.test(l)), `${name}: ${told.join(" / ")}`);
+  assert(!told.some((l) => /\ban? (\w+)\b.*\ban? \1\b/i.test(l.split(" slept on")[0]) && / slept on/.test(l)), `${name}: the same beast twice: ${told.join(" / ")}`);
   ends[r.state] = (ends[r.state] || 0) + 1; places.add(`${r.state} ${t.dungeon}`);
 }
 let taken = 0, tried = 0;

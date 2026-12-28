@@ -48,7 +48,7 @@ export function story(r) {
     const lay = lying(r).find((v) => v.t === POTION);
     if (lay) out.push(`There was a potion on this floor${lay.dark ? ", in a room you never saw" : ", and you had seen the room it was in"}. It was ${some(steps(f, r.at, lay.at), "step")} away.`);
     const lain = r.got ? [] : f.monsters.filter((m) => dark.includes(m.room));
-    if (lain.length) out.push(`${first(and(lain.map((m) => a(r, m.kind))))} slept on in ${lain.length === 1 ? "a room" : "rooms"} you never entered.`);
+    if (lain.length) out.push(`${first(and([...new Set(lain.map((m) => m.kind))].map((k) => { const n = lain.filter((m) => m.kind === k).length; return n === 1 ? a(r, k) : some(n, beast(r, k)); })))} slept on in ${lain.length === 1 ? "a room" : "rooms"} you never entered.`);
     out.push(r.done.length || r.turns > 30 ? `You lasted ${count(r.turns)} turns in ${place(r)}${r.done.length ? `, and ${count(r.all)} in all` : ""}.` : `It was over in ${some(r.turns, "turn")}.`);
   } else if (r.won) {
     out.push(`The Deep took you ${count(r.turns)} turns, down nine floors and up again. The whole adventure took ${count(r.all)}${r.began ? " since your last password" : ""}.`);
