@@ -42,3 +42,5 @@ Changed the same evening. Each game has a page in its own look with a list of it
 **Next.** Michael to say what he thinks of the book. Then the cartridge makes the town's codes.
 
 **His answer.** The book is meant to be of the player's own town, and he had not seen that it is: the page showed only the simulated ones. He asked for those as one book with chapters, to study and to download from the game's page. Made the same morning as [Ten Towns](https://lot-and-block.retroverse.studio/towns.html), 70 pages, by the same drawing code. Each chapter says how the town was played and what to look for, and those claims were checked against the towns: in the one that mixed everything, 21 of the 22 cottages stand beside a works or a power station.
+
+**The cartridge sends the town.** The same day the cartridge learned to pack its own town, and the player's book is real: scan the report's code, then the one or two after it. The page needed only new words, since the simulated towns had tested the rest.

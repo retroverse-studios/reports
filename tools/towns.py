@@ -149,7 +149,7 @@ def main():
   {made["front"]}
   <p>A program played these towns by the game's own rules, each time with a different habit. No person's game is here. The book gives some answers away, so if you would rather work the game out by playing, come back later.</p>
   <p class="screen"><a class="btn" href="print/lot-and-block-ten-towns.pdf">Download the book (PDF, {at - 1} pages)</a></p>
-  <p class="screen">You can have a book like this of your own town. The Atari shows a code, and <a href="https://reports.retroverse.studio/lot-and-block/">the report page</a> opens it. For now the code brings the charter and the charts. The maps come in the next build.</p>
+  <p class="screen">You can have a book like this of your own town. At the end of the report card the Atari shows a code for the report, and right of it the codes for the map. Scan them, and <a href="https://reports.retroverse.studio/lot-and-block/">the report page</a> makes the book.</p>
 </div></section>
 <section class="lot-and-block"><div class="sheet front"><h2>The towns</h2><ol>{''.join(rows)}</ol><p class="small">Made with the help of generative AI models, under the direction of Michael Borck. <a href="ai-use.html">How AI is used</a>.</p></div></section>
 {made["body"]}

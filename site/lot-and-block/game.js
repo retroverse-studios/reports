@@ -123,7 +123,7 @@ function radar(r) {
 function moreCodes() {
   const p = el("section", "", "sheet more");
   p.append(el("h2", "The town as a book"), el("p", "This report can grow into a book: your whole town from above, a survey map, and a page for every block you have built on, to look through or to print."));
-  const soon = el("p", "The town will come in a code of its own, in the next build of the game. Until then, "), a = el("a", "look through a simulated town's book");
+  const soon = el("p", "On the television, push the stick right from this report's code. The town's own codes come next, one or two for most towns. Scan each of them, in any order, and the book opens here. To see what it looks like, "), a = el("a", "look through a simulated town's");
   a.href = "samples.html";
   soon.append(a, ".");
   p.append(soon);
