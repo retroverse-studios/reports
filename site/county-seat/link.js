@@ -1,4 +1,5 @@
 // What a County Seat link holds. The county-seat repo's game/tools/report.py writes the same letters and says what each bit is.
+import { and } from "../draw.js";
 import ONE from "./edition-1.js";
 const EDITIONS = { 1: ONE };
 const LETTERS = "0123456789ABCDEFGHIJKLMNOPQRSTUV";
@@ -105,4 +106,11 @@ export function town(r, t) {
   const shops = has(SHOP), houses = has(HOUSE), pay = Math.min(4, has(SHOP, true), Math.floor(houses / 3));
   return { people: r.ends[t], lots: r.last.filter((v) => v.town === t + 1).length, houses, shops, works: has(WORKS), pay, off: r.last.filter((v, i) => v.town === t + 1 && off.has(i)).length,
     roads: r.crossroads.filter((i) => built(r.last[i], t)).length, took: r.fights ? r.fights.reduce((n, f) => n + f.took[t], 0) : null, halls: r.halls[t], full: r.full[t], cut: r.cut[t], marks: r.marks[t] };
+}
+
+// What a long game had to leave out to fit in one code, or "" if all of it is here. link.js has the numbers.
+const LEFT = [[1, "the sizes of the buildings"], [2, "what stood on each lot at the turn"], [4, "every other count of the people"], [8, "the board at the turn"], [16, "the story month by month"]];
+export function leftOut(r) {
+  const out = LEFT.filter(([bit]) => r.left & bit && !(bit === 2 && r.left & 8) && !(bit === 4 && r.left & 16)).map(([, words]) => words);
+  return out.length ? `This game was too long for all of it to fit in one code. Left out: ${and(out)}.` : "";
 }

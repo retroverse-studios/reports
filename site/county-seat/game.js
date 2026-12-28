@@ -1,7 +1,7 @@
 // County Seat's report: the county paper, the morning after.
 import { el as make } from "../shell.js";
 import { el, s, text, table, and } from "../draw.js";
-import { parse, key, town, holders, cutOff, W, H, LOTS, WATER, PRIZE, HOUSE, SHOP, WORKS, HALL } from "./link.js";
+import { parse, key, town, holders, leftOut, cutOff, W, H, LOTS, WATER, PRIZE, HOUSE, SHOP, WORKS, HALL } from "./link.js";
 
 const RIVAL = ["an easy rival", "a normal rival", "a hard rival"], KIND = ["house", "shop", "works", "hall"], TOWN = ["yellow", "blue"];
 const cased = (t) => t.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
@@ -206,6 +206,7 @@ function draw(root, r, o) {
   { const d = el("div"); d.append(el("dd", String(r.turn)), el("dt", "the month it turned")); nums.append(d); }
   const under = [place(r), versus(r), r.boom ? "Boom years" : "Lean years"].concat(r.fog ? ["Fog"] : [], [`${r.months} months`]);
   front.append(el("p", paper(r), "mast"), el("p", under.join("  \u00b7  "), "strap"), h1, el("p", why, "deck"), nums, named);
+  if (r.left) front.append(el("p", leftOut(r), "small short"));
   if (stamp) front.insertBefore(el("p", stamp, "stamp"), h1);
   const out = [front];
 

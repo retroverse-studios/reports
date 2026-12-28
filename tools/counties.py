@@ -63,6 +63,7 @@ def play(n, two=None, land=None):
     f = report.facts(report.play(g, who[G.WEST], who[G.EAST]), two, 0 if two else level, fog and not two)
     f["winner"] = {a: 0, b: 1}.get(g.winner, 2)
     link, f["left"] = report.pack(f)
+    f["number"] = n                     # play(number, two, land) is this game again, for tools/county_study.py
     return link, f
 
 
