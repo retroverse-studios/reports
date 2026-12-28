@@ -49,7 +49,7 @@ make test     check the links and the history
 | `tools/worlds.py`, `tools/tales.py` | Fetch the decks of *Many Worlds*, and play its simulated tales |
 | `tools/heroes.py` | Fetches the rules of *Phosphor Deep*, and plays its simulated heroes |
 | `tools/cases.py` | Fetches the books of *Please Go On*, and closes its simulated cases |
-| `tools/asking.py`, `tools/eightcases.py` | How far each case was from closed after every question, and which habits of asking help, by playing thousands more. Then *Eight Cases*, the book about them, for *Please Go On*'s own site |
+| `tools/asking.py`, `tools/eightcases.py` | How far each case was from closed after every question, and which habits of asking help, by playing thousands more. Then [*Eight Cases*](https://please-go-on.retroverse.studio/eight-cases.html), the book about them, a page and a PDF in the `please-go-on` repo |
 | `tools/study.py`, `tools/eight.py` | Find where each simulated hero was won or lost, and make [Eight Heroes](https://phosphor-deep.retroverse.studio/heroes.html), a page and a PDF in the `phosphor-deep` repo |
 | `tools/simulate.py`, `tools/serve.py`, `tools/tiles.py` | The simulated towns, a small server to show the site, and the game's pictures for the page |
 

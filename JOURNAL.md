@@ -109,4 +109,4 @@ A program that understands nothing then asked 5,000 cases by habit alone. Taking
 
 **It scanned.** On 29 December Michael read the cartridge's code from a picture of its screen with a phone, and the case file opened. The cartridge, its manual and a section on the game's page went live the same day. A program also played a whole case in the page's own player, and the code read from there too.
 
-**Next.** Michael reads *Eight Cases*. It goes on the game's page once he is happy with it.
+***Eight Cases* is out.** Michael said to publish it, and it went on the game's page the same day.

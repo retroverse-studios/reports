@@ -133,7 +133,7 @@ def main():
     page = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulated cases</title><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../shell.css"><link rel="stylesheet" href="game.css">
 <body class="page-please-go-on"><header class="top"><div class="wrap"><a class="brand" href="./">Please Go On: your cases</a></div></header>
-<main class="wrap"><h1>Simulated cases</h1><p>A program asked these questions, by the game's own rules. Nobody's real game is here. Open one to read its file, or point a phone's camera at its code.</p><p class="notice">Each of these gives its case away, from the first question to the end. Close the case yourself first.</p>
+<main class="wrap"><h1>Simulated cases</h1><p>A program asked these questions, by the game's own rules. Nobody's real game is here. Open one to read its file, or point a phone's camera at its code.</p><p class="notice">Each of these gives its case away, from the first question to the end. Close the case yourself first.</p><p>The same cases are in a book, <a href="https://please-go-on.retroverse.studio/eight-cases.html">Eight Cases</a>, which shows where each one stood still and what moved it.</p>
 <ul class="samples">{''.join(rows)}</ul></main><footer class="wrap small"><p>Made with the help of generative AI models, under the direction of Michael Borck. <a href="../ai-use.html">How AI was used</a>.</p></footer></body></html>"""
     with open(os.path.join(SITE, "samples.html"), "w") as f:
         f.write(page)
