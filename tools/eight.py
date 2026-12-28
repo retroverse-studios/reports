@@ -269,7 +269,7 @@ main { max-width:1000px; margin:0 auto; padding:1.5rem 1rem 3rem; }
 @media print {
   :root { color-scheme:light; } body { background:#fff; } main { max-width:none; padding:0; } .top, .screen, .spoil summary { display:none !important; } .chapter { margin:0; }
   .phosphor-deep .leaf { break-after:page; break-inside:auto; margin:0; } .phosphor-deep .leaf.end { break-after:auto; } .phosphor-deep .opener .front { width:128mm; margin:0 auto .6rem; } .phosphor-deep .cover .art { margin-top:12mm; } .phosphor-deep h3 { margin-top:.7rem; }
-  .phosphor-deep a { color:inherit; text-decoration:none; } .page-no { display:inline; float:right; } .floors { gap:.6rem; } .floors.many { grid-template-columns:repeat(5, minmax(0,1fr)); } .floors.many span { font-size:1.05rem; } .phosphor-deep .contents { font-size:12pt; } .contents li { padding:.12rem 0; } .contents li a { font-size:1.4rem; } .contents li span { font-size:1.1rem; line-height:1.15; } .phosphor-deep .plans { gap:.5rem 0; grid-template-columns:repeat(2, 42%); justify-content:space-between; } .plans span { font-size:1.1rem; line-height:1.1; } .phosphor-deep #fights { font-size:12pt; } #fights td, #fights th { padding:.16rem .4rem; } #fights .story li { margin:.2rem 0; } .phosphor-deep .moral { margin:.9rem 0; } .phosphor-deep #numbers { font-size:12pt; } #numbers h3 { margin-top:.5rem; } .bars { margin:.2rem 0 .4rem; } .bars li { padding:0; } .bars i { height:11px; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .phosphor-deep a { color:inherit; text-decoration:none; } .page-no { display:inline; float:right; } .floors { gap:.6rem; } .floors.many { grid-template-columns:repeat(5, minmax(0,1fr)); } .floors.many span { font-size:1.05rem; } .contents li { padding:.3rem 0; } .phosphor-deep .plans { gap:.5rem 0; grid-template-columns:repeat(2, 42%); justify-content:space-between; } .plans span { font-size:1.1rem; line-height:1.1; } .phosphor-deep #fights { font-size:12pt; } #fights td, #fights th { padding:.16rem .4rem; } #fights .story li { margin:.2rem 0; } .phosphor-deep .moral { margin:.9rem 0; } .phosphor-deep #numbers { font-size:12pt; } #numbers h3 { margin-top:.5rem; } .bars { margin:.2rem 0 .4rem; } .bars li { padding:0; } .bars i { height:11px; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
 }
 """
 
@@ -332,10 +332,11 @@ def main():
         g.goto(f"http://127.0.0.1:{server.server_address[1]}/phosphor-deep/samples.html")
         g.evaluate("document.body.innerHTML = '<main></main>'")
         made = g.evaluate(DRAW, dict(heroes=heroes, dungeons=dungeons))
-        # the cover, this list, two pages for each hero, two of numbers, one of marks, and a page for each dungeon
-        listed = [(f"hero-{i}", h["title"], line, 1 + 2 * i) for i, (h, line) in enumerate(zip(heroes, made["lines"]), 1)]
-        listed += [("numbers", "What a thousand adventures show", "Resting, waiting, looking about, shards and switches", 19), ("fights", "The fights that matter", "The guardians, the first blow, and where careful heroes fall", 20), ("maps", "The six dungeons", "Every floor drawn whole. This gives everything away", 21)]
-        pages = 21 + len(dungeons)
+        # the cover, this list, two pages for each hero, an introduction before them, two of numbers, one of marks, and a page for each dungeon
+        listed = [(f"hero-{i}", h["title"], line, 2 + 2 * i) for i, (h, line) in enumerate(zip(heroes, made["lines"]), 1)]
+        listed.insert(0, ("introduction", "Introduction", "What this book is for, who the heroes are, and how to read the charts", 3))
+        listed += [("numbers", "What a thousand adventures show", "Resting, waiting, looking about, shards and switches", 20), ("fights", "The fights that matter", "The guardians, the first blow, and where careful heroes fall", 21), ("maps", "The six dungeons", "Every floor drawn whole. This gives everything away", 22)]
+        pages = 22 + len(dungeons)
         rows_ = "".join(f'<li><a href="#{at}">{html.escape(t)}<i class="page-no">{n}</i></a><span>{html.escape(line)}</span></li>' for at, t, line, n in listed)
         marks = "".join(f"<li><b>{html.escape(a)}</b>{b_}</li>" for a, b_ in GUIDE)
         moments = sum(len(h["chance"]) for h in HEROES.values())
@@ -361,15 +362,22 @@ def main():
 {made["front"].replace("<svg ", '<svg class="art" ', 1)}
 <p class="over">Phosphor Deep</p>
 <h1>Eight Heroes</h1>
-<p class="lead">Eight adventures to learn from. Each chapter shows one hero's last dungeon turn by turn, where it was won or lost, and what would have saved them.</p>
-<p>A program played these heroes by the game's own rules, each with a different habit. No person's game is here.</p>
+<p class="lead">Where eight adventures were won or lost, and what would have saved them</p>
+<p>A book to learn from, for players of <i>Phosphor Deep</i> on the Atari 2600. With the odds of the great fights, and maps of the six dungeons.</p>
+<p class="small imprint">RetroVerse Studios, 2026. Made with the help of generative AI models, under the direction of Michael Borck. <a href="https://github.com/retroverse-studios/phosphor-deep/blob/main/AI-USE.md">How AI is used</a>.</p>
 <p class="screen"><a class="btn" href="print/{PDF}">Download the book (PDF, {pages} pages)</a></p>
 <p class="screen">Your own hero can have a page like this. When an adventure ends, push right at the tombstone and scan the code, and <a href="https://reports.retroverse.studio/phosphor-deep/">the report page</a> draws the way they came.</p>
-</div><div class="sheet leaf contents"><h2>The heroes</h2><ol>{rows_}</ol>
+</div><div class="sheet leaf contents"><h2>Contents</h2><ol>{rows_}</ol></div>
+<div class="sheet leaf" id="introduction"><h2>Introduction</h2>
+<p><i>Phosphor Deep</i> gives you one life. When it ends, the tombstone says what killed you. It does not say when you lost, and that is often much earlier: a door opened while you were hurt, a sword left behind three dungeons ago.</p>
+<p>This book is for finding that moment. It follows eight heroes, and asks the same two questions of each: where did it go wrong, or right, and what would have changed it? After a few chapters you may start to see those moments in your own games, while there is still time.</p>
+<h3>Who the heroes are</h3>
+<p>A program played them by the game's own rules, and no person's game is here. Each has a habit. One hardly rests, one runs for home, one goes to the Deep too soon.</p>
+<h3>How to use it</h3>
+<p>Play the game a little first. If you are new, begin with <a href="#hero-5">the fifth hero</a>, who is new too. The second and third belong together: the same dungeon and the same ghouls, with two different ends. The chapters give away a little about the first dungeons. The maps at the end give away all six, so leave them until you want them.</p>
 <h3>How to read the charts</h3>
-<p>The upper line is the hero's hit points. For the lower ones, the program went back to {moments} moments in these eight lives and played on from each one {RUNS} times with new dice. The solid line is how many came out alive playing as that hero always did. The dashed line is how many would have if they had started, at that moment, to rest until well and let monsters come to them. Where the two lines part, the hero could still be saved.</p>
-<p>The chapters give away a little of the first dungeons. The maps at the end give away all of it, so leave them until you want them.</p>
-<p class="small">Made with the help of generative AI models, under the direction of Michael Borck. <a href="https://github.com/retroverse-studios/phosphor-deep/blob/main/AI-USE.md">How AI is used</a>.</p></div></section>
+<p>The upper line is the hero's hit points, from the first turn in their last dungeon to the last. For the lower ones, the program went back to {moments} moments in these eight lives and played on from each one {RUNS} times with new dice. The solid line is how many came out alive playing as that hero always did. The dashed line is how many would have if they had started, at that moment, to rest until well and let monsters come to them. Where the two lines part, the hero could still be saved.</p>
+</div></section>
 {made["body"]}
 {numbers()}
 <details class="spoil" id="maps"><summary>The six dungeons. This gives everything away: open it only if you want to know</summary>
