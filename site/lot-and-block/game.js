@@ -6,7 +6,9 @@ import { cover, pages } from "./book.js";
 import TILES from "./tiles.js";
 
 const LANDS = ["River Bend", "Lakeland", "Forest", "Crossing", "Plains"], LEVELS = ["Easy", "Normal", "Hard"], FOCUS = ["Money", "Learning", "Leisure", "All round"];
-const LETTERS = "ABCDF", LUCK = ["", "a boom year", "a town fair", "a state grant"], CITY = 200, GOAL = 25;
+const LETTERS = "ABCDF", LUCK = ["", "a boom year", "a town fair", "a state grant"], CITY = 200;
+const NUMBERS = { 2: "two", 4: "four", 10: "Ten years", 25: "Twenty-five years", 50: "Fifty years", 99: "Ninety-nine years" };
+const bars = (r) => Math.ceil(r.term.years / r.term.step), short = (r) => r.term.years === 25;     // in 25 years the goal is to be a city
 const land = (r) => (r.land < 5 ? LANDS[r.land] : `Land no. ${String(r.number).padStart(3, "0")}`);
 const rank = (r) => (r.people >= CITY ? "City" : r.people >= 40 ? "Town" : r.people >= 10 ? "Village" : "Camp");
 const dollars = (n) => "$" + count(n), grade = (g) => (g === null || g === undefined ? "-" : LETTERS[g]);
@@ -15,27 +17,29 @@ const title = (r) => `A ${rank(r).toLowerCase()} on ${land(r)}`;
 const ending = (r) => (r.bankrupt ? `bankrupt in year ${r.year}` : r.final === null ? `year ${r.year}, no final grade yet` : `final grade ${LETTERS[r.final]}`);
 
 // ---------------------------------------------------------------- what happened, from the numbers alone
+// In a game of 50 or 99 years a column stands for two years or four, so the words are about those stretches.
 export function story(r) {
-  const y = r.years, out = [], at = (list) => and(list.map((v) => v.year));
+  const { goal, years: end, step } = r.term, one = step === 1, y = r.years, out = [], span = (v) => (v.from >= v.year ? `${v.year}` : `${v.from} to ${v.year}`), at = (list) => and(list.map(span));
+  const word = (list) => (list.length > 1 || !one ? "years" : "year"), of = (n) => `${n} of its ${y.length} ${one ? "years" : `stretches of ${NUMBERS[step]} years`}`;
   if (!y.length) return ["The first year has not ended yet, so there is nothing to tell."];
   const top = y.reduce((a, b) => (b.people > a.people ? b : a));
-  if (r.city) out.push(`It became a city in year ${r.city}` + (r.city < GOAL ? `, ${GOAL - r.city === 1 ? "a year" : `${GOAL - r.city} years`} before the goal.` : "."));
-  else if (r.year < GOAL && !r.bankrupt) out.push(`It has until year ${GOAL} to become a city, and needs ${people(Math.max(1, CITY - r.people))} more.`);
-  else out.push(`It never became a city. That takes ${CITY} people, and the most it had as a year ended was about ${count(top.people)}, in year ${top.year}.`);
+  if (r.city) out.push(`${short(r) ? "It became a city" : `It met its goal of ${people(goal)}`} in year ${r.city}` + (r.city < end ? `, ${end - r.city === 1 ? "a year" : `${end - r.city} years`} before the ${short(r) ? "goal" : "end"}.` : "."));
+  else if (r.year < end && !r.bankrupt) out.push(`It has until year ${end} to ${short(r) ? "become a city" : `reach ${people(goal)}`}, and needs ${people(Math.max(1, goal - r.people))} more.`);
+  else out.push(`${short(r) ? `It never became a city. That takes ${goal} people, and the` : `It never reached its goal of ${people(goal)}. The`} most it had as a year ended was about ${count(top.people)}, in year ${top.year}.`);
   if (r.bankrupt) out.push(`It went bankrupt in year ${r.year}: it could not pay its upkeep two years running.`);
   const loss = y.filter((v) => v.loss);
-  if (loss.length === y.length) out.push(y.length > 1 ? "It lost money every year." : "It lost money in its first year.");
-  else if (loss.length > 6) out.push(`It spent more than its tax brought in for ${loss.length} of its ${y.length} years.`);
-  else if (loss.length) out.push(`It lost money in year${loss.length > 1 ? "s" : ""} ${at(loss)}, and paid its way in the rest.`);
+  if (loss.length === y.length) out.push(y.length > 1 ? (one ? "It lost money every year." : `It lost money in every stretch of ${NUMBERS[step]} years.`) : `It lost money in its first ${one ? "year" : `${NUMBERS[step]} years`}.`);
+  else if (loss.length > 6) out.push(`It spent more than its tax brought in ${one ? "for" : "at some time in"} ${of(loss.length)}.`);
+  else if (loss.length) out.push(`It lost money ${one ? "" : "at some time "}in ${word(loss)} ${at(loss)}, and paid its way in the rest.`);
   let best = null;
-  y.forEach((v, i) => { const up = v.people - (i ? y[i - 1].people : 0); if (!best || up > best.up) best = { up, year: v.year }; });
-  if (best.up > 4) out.push(`Its best year for growth was year ${best.year}, with about ${count(best.up)} more people.`);
+  y.forEach((v, i) => { const up = v.people - (i ? y[i - 1].people : 0); if (!best || up > best.up) best = { up, v }; });
+  if (best.up > 4) out.push(`${one ? "Its best year for growth was year" : "It grew most in years"} ${span(best.v)}, with about ${count(best.up)} more people.`);
   const hot = y.filter((v) => v.fires), bad = hot.filter((v) => v.fires > 2);
   if (!hot.length) out.push("Nothing burned.");
-  else if (hot.at(-1).year <= y.length - 5) out.push(`The last fire was in year ${hot.at(-1).year}.` + (r.stages.at(-1).grades[1] === 0 ? " Safety ended on an A." : ""));
-  else out.push(`There were fires in ${hot.length} of its ${y.length} years` + (bad.length ? `, and three or more in ${bad.length} of them.` : "."));
+  else if (y.indexOf(hot.at(-1)) < y.length - 5) out.push(`The last fire was in ${word(hot.slice(-1))} ${span(hot.at(-1))}.` + (r.stages.at(-1).grades[1] === 0 ? " Safety ended on an A." : ""));
+  else out.push(`There were fires in ${of(hot.length)}` + (bad.length ? `, and three or more in ${bad.length} of them.` : "."));
   const wet = y.filter((v) => v.flood), big = wet.filter((v) => v.flood === 2);
-  if (wet.length) out.push(`The water rose in ${wet.length === 1 ? `year ${at(wet)}` : `${wet.length} years`}` + (big.length ? `, with a big flood in year${big.length > 1 ? "s" : ""} ${at(big)}.` : "."));
+  if (wet.length) out.push(`The water rose in ${wet.length === 1 ? `${word(wet)} ${at(wet)}` : one ? `${wet.length} years` : of(wet.length)}` + (big.length > 7 ? `, with a big flood in ${big.length} of them.` : big.length ? `, with a big flood in ${word(big)} ${at(big)}.` : "."));
   const last = r.stages.at(-1).grades, low = SUBJECTS.filter((_, i) => last[i] !== null && last[i] >= 3);
   if (low.length) out.push(`${and(low)} finished low. ${low.length > 1 ? "Those are" : "That is"} where the next town could do better.`);
   else if (last.every((g) => g === 0)) out.push("All five subjects finished on an A.");
@@ -51,27 +55,27 @@ function street(r) {
   return s("svg", { viewBox: `0 0 ${rows.length * 9 - 1} 9`, class: "street", "aria-hidden": "true", "shape-rendering": "crispEdges" }, s("path", { d }), s("path", { d: `M0 8h${rows.length * 9 - 1}v.5H0z` }));
 }
 
-// ---------------------------------------------------------------- the charts: a column a year
+// ---------------------------------------------------------------- the charts: a column a year, or two or four years
 const TOPS = [100, 200, 400, 600, 1000, 2000, 4000, 6000, 8000, 10000];
 function columns(r, box, o) {
   const W = Math.max(300, Math.min(900, box.clientWidth || 860)), L = 66, R = 8, top = 24, H = o.high, foot = top + H, rows = o.rows, tall = foot + 26 + rows.length * 20;
-  const slot = (W - L - R) / GOAL, bar = Math.min(24, slot - 2), max = TOPS.find((t) => t >= Math.max(...r.years.map(o.get), o.least)), y = (v) => foot - v / max * H, mid = (n) => L + slot * (n - .5);
+  const slot = (W - L - R) / bars(r), bar = Math.min(24, slot - 2), max = TOPS.find((t) => t >= Math.max(...r.years.map(o.get), o.least)), y = (v) => foot - v / max * H, mid = (n) => L + slot * (n - .5), last = r.years.length;
   const g = s("svg", { viewBox: `0 0 ${W} ${tall}`, class: "chart", role: "img", "aria-label": o.label });
   for (const v of [0, max / 2, max]) g.append(s("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), class: v ? "grid" : "base" }), text(L - 8, y(v) + 4, o.show(v), { "text-anchor": "end" }));
-  for (const n of [1, 5, 10, 15, 20, 25]) g.append(text(mid(n), foot + 17, n, { "text-anchor": "middle" }));
-  for (const v of r.years) {
-    const h = Math.max(o.get(v) ? 1.5 : 0, foot - y(o.get(v))), c = Math.min(3, h), x = mid(v.year) - bar / 2;
+  for (let n = 1; n <= bars(r); n++) if (n === 1 || n % 5 === 0 || bars(r) < 11) g.append(text(mid(n), foot + 17, Math.min(n * r.term.step, r.term.years), { "text-anchor": "middle" }));
+  for (const [i, v] of r.years.entries()) {
+    const h = Math.max(o.get(v) ? 1.5 : 0, foot - y(o.get(v))), c = Math.min(3, h), x = mid(i + 1) - bar / 2;
     g.append(s("path", { d: `M${x} ${foot}v${-(h - c)}q0 ${-c} ${c} ${-c}h${bar - 2 * c}q${c} 0 ${c} ${c}v${h - c}z`, class: "bar", "data-year": v.year }));
   }
   if (o.line) g.append(s("line", { x1: L, x2: W - R, y1: y(o.line[0]), y2: y(o.line[0]), class: "goal" }), text(L + 6, y(o.line[0]) - 6, o.line[1], { class: "strong halo" }));
   if (o.flag) {
-    const v = r.years[o.flag - 1];
-    if (v) g.append(text(Math.min(mid(o.flag), W - R - 34), y(o.get(v)) - 8, "City", { "text-anchor": "middle", class: "strong halo" }));
+    const i = r.years.findIndex((v) => v.year >= o.flag);
+    if (i >= 0) g.append(text(Math.min(mid(i + 1), W - R - 34), y(o.get(r.years[i])) - 8, short(r) ? "City" : "Goal", { "text-anchor": "middle", class: "strong halo" }));
   }
   rows.forEach(([name, mark], i) => {
     const at = foot + 38 + i * 20;
     g.append(text(L - 8, at + 4, name, { "text-anchor": "end" }), s("line", { x1: L, x2: W - R, y1: at, y2: at, class: "grid" }));
-    for (const v of r.years) { const m = mark(v); if (m) g.append(m(mid(v.year), at, Math.min(6, slot / 2 - 1))); }
+    for (const [i, v] of r.years.entries()) { const m = mark(v); if (m) g.append(m(mid(i + 1), at, Math.min(6, slot / 2 - 1))); }
   });
   const tip = el("div", "", "tip"), wrap = el("div", "", "plot");      // a year's numbers, under the pointer or a finger
   tip.hidden = true;
@@ -81,8 +85,8 @@ function columns(r, box, o) {
     tip.hidden = !v;
     if (!v) return;
     g.querySelector(`[data-year="${v.year}"]`).classList.add("on");
-    tip.replaceChildren(el("b", `Year ${v.year}`), ...facts(v).map((t) => el("span", t)));
-    tip.style.left = Math.max(0, Math.min(b.width - 170, mid(v.year) * b.width / W + (v.year > 13 ? -180 : 14))) + "px";
+    tip.replaceChildren(el("b", v.from < v.year ? `Years ${v.from} to ${v.year}` : `Year ${v.year}`), ...facts(v).map((t) => el("span", t)));
+    tip.style.left = Math.max(0, Math.min(b.width - 170, mid(n + 1) * b.width / W + (n >= bars(r) / 2 ? -180 : 14))) + "px";
   };
   g.addEventListener("pointermove", over);
   g.addEventListener("pointerdown", over);
@@ -97,9 +101,9 @@ const wave = (n) => (x, y, k) => s("rect", { class: "flood", x: x - k, y: n > 1 
 const gem = (x, y, k) => s("path", { class: "luck", d: `M${x} ${y - k}l${k} ${k}l${-k} ${k}l${-k} ${-k}z` });
 const cross = (x, y, k) => s("path", { class: "lost", d: `M${x - k + 1} ${y - k + 1}l${2 * k - 2} ${2 * k - 2}m0 ${2 - 2 * k}l${2 - 2 * k} ${2 * k - 2}` });
 function charts(root, r) {
-  columns(r, root.querySelector(".people"), { high: 190, get: (v) => v.people, least: CITY + 1, show: count, line: [CITY, "A city: 200 people"], flag: r.city, label: `People at each year's end, years 1 to ${r.years.length}. The table below has the numbers.`,
+  columns(r, root.querySelector(".people"), { high: 190, get: (v) => v.people, least: r.term.goal + 1, show: count, line: [r.term.goal, `${short(r) ? "A city" : "The goal"}: ${people(r.term.goal)}`], flag: r.city, label: `People as years ended, to year ${r.years.at(-1).year}. The table below has the numbers.`,
     rows: [["Fires", (v) => v.fires && flame(v.fires)], ["Floods", (v) => v.flood && wave(v.flood)]] });
-  columns(r, root.querySelector(".money"), { high: 120, get: (v) => v.money, least: 1, show: dollars, label: `Money at each year's end, years 1 to ${r.years.length}. The table below has the numbers.`,
+  columns(r, root.querySelector(".money"), { high: 120, get: (v) => v.money, least: 1, show: dollars, label: `Money as years ended, to year ${r.years.at(-1).year}. The table below has the numbers.`,
     rows: [["Luck", (v) => v.luck && gem], ["Loss", (v) => v.loss && cross]] });
 }
 
@@ -166,13 +170,14 @@ function draw(root, r, o) {
   const seal = el("div", "", "seal");
   seal.append(el("span", r.bankrupt ? "Year" : r.final === null ? "So far" : "Final grade"), el("b", r.bankrupt ? r.year : r.final === null ? grade(r.stages.at(-1)?.grades[0]) : LETTERS[r.final]),
     el("span", r.bankrupt ? "Bankrupt" : r.final === null ? "Money" : FOCUS[r.focus]));
-  const lead = el("p", `Founded on ${r.land < 5 ? "the land called " : ""}${land(r)}, on the ${LEVELS[r.level].toLowerCase()} level. In year ${r.year} it is a ${rank(r).toLowerCase()} of ${people(r.people)}, with ${dollars(r.money)} in hand.`, "lead");
+  const lead = el("p", `Founded on ${r.land < 5 ? "the land called " : ""}${land(r)}, on the ${LEVELS[r.level].toLowerCase()} level${short(r) ? "" : `, for a game of ${r.term.years} years`}. In year ${r.year} it is a ${rank(r).toLowerCase()} of ${people(r.people)}, with ${dollars(r.money)} in hand.`, "lead");
   const list = el("dl");
-  for (const [k, v] of [["Rank", rank(r)], ["People", count(r.people)], ["Money", dollars(r.money)], ["Became a city", r.city ? `Year ${r.city}` : r.year < GOAL && !r.bankrupt ? "Not yet" : "Never"]]) { const d = el("div"); d.append(el("dt", k), el("dd", v)); list.append(d); }
+  for (const [k, v] of [["Rank", rank(r)], ["People", count(r.people)], ["Money", dollars(r.money)], [short(r) ? "Became a city" : `Reached ${count(r.term.goal)} people`, r.city ? `Year ${r.city}` : r.year < r.term.years && !r.bankrupt ? "Not yet" : "Never"]]) { const d = el("div"); d.append(el("dt", k), el("dd", v)); list.append(d); }
   charter.append(el("p", "Lot & Block: town charter", "over"), h, seal, lead, list, street(r));
 
   const years = el("section", "", "sheet years");
-  years.append(el("h2", r.years.length === GOAL ? "Twenty-five years" : r.years.length === 1 ? "One year" : `${r.years.length} years`), el("h3", "People, as each year ended"), el("div", "", "people"), el("h3", "Money, as each year ended"), el("div", "", "money"));
+  const step = r.term.step, last = r.years.at(-1)?.year, ended = step > 1 ? `as every ${step === 2 ? "second" : "fourth"} year ended` : "as each year ended";
+  years.append(el("h2", last === r.term.years ? NUMBERS[last] : last === 1 ? "One year" : `${last} years`), ...(step > 1 ? [el("p", `A column is ${NUMBERS[step]} years. The marks under it are for all of them.`, "small")] : []), el("h3", `People, ${ended}`), el("div", "", "people"), el("h3", `Money, ${ended}`), el("div", "", "money"));
   const more = el("details");
   more.append(el("summary", "The numbers as a table"), el("p", "People and money for each year are rounded a little, to fit in the code on the television.", "small"),
     table(["Year", "People", "Money", "What happened"], r.years.map((v) => [v.year, count(v.people), dollars(v.money), events(v).join(", ")]), "numbers"));
@@ -204,11 +209,11 @@ export default {
   resize: (root, r) => { if (r.years.length) charts(root, r); },
   line: (r) => `${rank(r)} of ${people(r.people)}, ${ending(r)}`,
   sorts: [{ key: "people", label: "Most people", get: (r) => -r.people }, { key: "money", label: "Most money", get: (r) => -r.money },
-    { key: "grade", label: "Best final grade", get: (r) => (r.final === null ? 9 : r.final) }, { key: "city", label: "Soonest a city", get: (r) => r.city || 999 }],
-  filters: [{ key: "land", label: "Land", get: land }, { key: "level", label: "Level", get: (r) => LEVELS[r.level] }, { key: "focus", label: "Focus", get: (r) => FOCUS[r.focus] }],
+    { key: "grade", label: "Best final grade", get: (r) => (r.final === null ? 9 : r.final) }, { key: "city", label: "Soonest to its goal", get: (r) => (r.city ? r.city / r.term.years : 999) }],
+  filters: [{ key: "term", label: "Length", get: (r) => `${r.term.years} years` }, { key: "land", label: "Land", get: land }, { key: "level", label: "Level", get: (r) => LEVELS[r.level] }, { key: "focus", label: "Focus", get: (r) => FOCUS[r.focus] }],
   bests(all) {
     const most = lowest(all, (r) => -r.people), rich = lowest(all, (r) => -r.money), out = [["Most people", count(most.report.people), most.name], ["Most money", dollars(rich.report.money), rich.name]];
-    const cities = all.filter((r) => r.report.city);
+    const cities = all.filter((r) => r.report.city && short(r.report));
     if (cities.length) { const c = lowest(cities, (r) => r.city); out.push(["Soonest a city", `Year ${c.report.city}`, c.name]); }
     return out;
   },

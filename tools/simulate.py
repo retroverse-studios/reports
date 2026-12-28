@@ -3,7 +3,7 @@
     python3 tools/simulate.py          writes site/lot-and-block/samples.html, with a QR code for each
 
 The simulated players of Lot & Block (lot-and-block/grow-test/tools/tune.py)
-play its rules for 25 years. Nothing here is from a real game.
+play its rules for 25 years, or for 10, 50 or 99. Nothing here is from a real game.
 """
 import html
 import json
@@ -131,7 +131,7 @@ COUNTRY = [(6, 8, 9, False), (8, 76, 28, True), (12, 14, 54, False), (15, 80, 57
 tune.PLAYERS["spender"] = dict(services={town.PARK: 0, town.FIRE: 0, town.HEALTH: 0, town.SCHOOL: 0}, reserve=0, pace=4, follow=False)
 
 
-def play(player, level, land, seed, focus):
+def play(player, level, land, seed, focus, term=town.TERM_25):
     """One game -> its report, as report.pack wants it, and its lots."""
     rng = random.Random(seed)
     number = rng.randrange(256) if land == town.L_RANDOM else 0
@@ -141,21 +141,23 @@ def play(player, level, land, seed, focus):
         t = country(level, land, number, seed, COUNTRY)
     else:
         town.world = lambda which=0, _=None: bare(which, town.number_seed(number) if which == town.L_RANDOM else None)
-        tune.game((player, level, land, seed, ()))
+        tune.game((player, level, land, seed, (), [term]))
         town.world = bare
         t = made[-1]
     t.focus = focus
-    final = None if t.bankrupt or t.year < town.GOAL_YEAR else t.final_grade()
-    return dict(chance=rng.randrange(256), land=land, number=number, level=level, focus=focus, bankrupt=int(t.bankrupt), year=t.year, city=t.won,
+    final = None if t.bankrupt or t.year < t.goal_year else t.final_grade()
+    return dict(term=term, chance=rng.randrange(256), land=land, number=number, level=level, focus=focus, bankrupt=int(t.bankrupt), year=t.year, city=t.won,
                 final=final, people=t.pop, money=t.funds, years=t.hist), t.w
 
 
-# what to call it, who plays, level, land, chance, focus
+# what to call it, who plays, level, land, chance, focus, and how long the game is (town.TERMS) if not 25 years
 TOWNS = [("A town that did well", "planner", 1, 0, 3, 0), ("A town of winding streets", "wander", 1, 2, 10, 3), ("Streets by the river", "wander", 1, 0, 13, 3),
          ("A town that struggled", "tax 3", 1, 1, 2, 3), ("A town that went bankrupt", "low at start", 2, 3, 8, 2),
          ("Rich, with no services", "no services", 1, 1, 2, 0), ("A random land", "slow planner", 0, 5, 12, 1), ("Works beside the houses", "careless", 2, 3, 8, 3),
          ("Bankrupt in two years", "spender", 2, 0, 5, 0), ("A forest town", "late power", 1, 2, 7, 3),
-         ("Country towns", "country", 0, 4, 4, 3)]          # (the ten before it are the book of Ten Towns)
+         ("Country towns", "country", 0, 4, 4, 3),           # (the ten before it are the book of Ten Towns)
+         ("Ten years", "planner", 1, 3, 1003, 0, 0), ("Fifty years", "slow planner", 1, 0, 1000, 3, 2), ("Ninety-nine years", "careless", 1, 4, 1004, 0, 3),
+         ("Bankrupt in a long game", "low at start", 2, 0, 2000, 3, 3)]
 
 
 def qr(address, text):
@@ -174,12 +176,12 @@ def qr(address, text):
 
 def main():
     rows, out = [], []
-    for name, player, level, land, seed, focus in TOWNS:
-        r, w = play(player, level, land, seed, focus)
+    for name, player, level, land, seed, focus, *term in TOWNS:
+        r, w = play(player, level, land, seed, focus, *term)
         text = report.pack(r)
         parts, whole = city.codes(w, r["chance"], r["year"]), city.whole(text, w, r["year"])
         out.append(dict(name=name, link=text, codes=parts, whole=whole, report=r, lots=[city.plain(v) for row in w for v in row]))
-        what = f"{LEVELS[level].title()} level, {r['people']} people, " + (f"bankrupt in year {r['year']}" if r["bankrupt"] else f"final grade {town.GRADES[r['final']]}")
+        what = f"{LEVELS[level].title()} level, {town.TERMS[r['term']][0]} years, {r['people']} people, " + (f"bankrupt in year {r['year']}" if r["bankrupt"] else f"final grade {town.GRADES[r['final']]}")
         print(f"{name:<28}{what:<50}{len(text)} letters and {len(parts)} for the town, {len(city.pack(w))} bytes")
         labels = ["The report"] + ["The town"] * (len(parts) == 1) + [f"The town, {i + 1} of {len(parts)}" for i in range(len(parts)) if len(parts) > 1]
         codes = "".join(f"<figure>{qr(SITE, c)}<figcaption>{label}</figcaption></figure>" for c, label in zip([text] + parts, labels))
@@ -187,7 +189,7 @@ def main():
     page = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulated towns</title><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../shell.css"><link rel="stylesheet" href="game.css">
 <body class="page-lot-and-block"><header class="top"><div class="wrap"><a class="brand" href="./">Lot &amp; Block: your towns</a></div></header>
-<main class="wrap"><h1>Simulated towns</h1><p>A program played these games of Lot &amp; Block by the game's own rules. Nobody's real game is here. Open one to see its report and its book. Or do as you would at the television: point a phone's camera at the report's code, and then at the town's. The first ten are <a href="https://lot-and-block.retroverse.studio/towns.html">a book to study</a>, with how each was played. The last has districts: a city with country towns around it.</p>
+<main class="wrap"><h1>Simulated towns</h1><p>A program played these games of Lot &amp; Block by the game's own rules. Nobody's real game is here. Open one to see its report and its book. Or do as you would at the television: point a phone's camera at the report's code, and then at the town's. The first ten are <a href="https://lot-and-block.retroverse.studio/towns.html">a book to study</a>, with how each was played. The eleventh has districts: a city with country towns around it. The last few are games of 10, 50 and 99 years.</p>
 <ul class="samples">{''.join(rows)}</ul></main><footer class="wrap small"><p>Made with the help of generative AI models, under the direction of Michael Borck. <a href="../ai-use.html">How AI was used</a>.</p></footer></body></html>"""
     with open(os.path.join(HERE, "..", "site", "lot-and-block", "samples.html"), "w") as f:
         f.write(page)

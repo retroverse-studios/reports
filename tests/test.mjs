@@ -16,12 +16,15 @@ for (const { name, link, report: t, codes, whole, lots } of all) {
   assert.equal(r.bankrupt, !!t.bankrupt);
   assert.equal(r.years.length, t.years.length);
   const step = (list) => { let s = 1; while (Math.floor(Math.max(...list) / s) > 255) s *= 2; return s; }, sp = step(t.years.map((y) => y.pop)), sm = step(t.years.map((y) => y.funds));
+  const [last, goal, step1] = [[10, 80, 1], [25, 200, 1], [50, 500, 2], [99, 1000, 4]][t.term];
+  assert.deepEqual([r.term.years, r.term.goal, r.term.step], [last, goal, step1], `${name}: how long the game is`);
   t.years.forEach((y, i) => {
     const v = r.years[i];
+    assert.equal(v.year, Math.min(step1 * (i + 1), last, t.year), `${name}: column ${i + 1}'s year`);
     assert(y.pop - v.people >= 0 && y.pop - v.people < sp && y.funds - v.money >= 0 && y.funds - v.money < sm, `${name}: year ${i + 1}`);
     assert.deepEqual([v.fires, v.flood, v.luck, v.loss, v.debt], [Math.min(3, y.fires), y.flood, y.luck, !!y.loss, !!y.debt]);
   });
-  for (const s of r.stages) { const y = t.years[s.year - 1], [park, safety, school, health] = y.subj; assert.deepEqual(s.grades, [y.grade, safety, health, school, park], `${name}: grades of year ${s.year}`); }
+  for (const s of r.stages) { const y = t.years[s.at - 1], [park, safety, school, health] = y.subj; assert.deepEqual(s.grades, [y.grade, safety, health, school, park], `${name}: grades of year ${s.year}`); }
   assert(link.length <= 124 && story(r).length > 2 && game.line(r));
   for (let i = 0; i < link.length; i++) assert.equal(parse(link.slice(0, i)), null, "part of a link is refused");
 }
@@ -46,7 +49,7 @@ for (const { name, link, codes, whole, lots, report } of all) {
     assert(got.slice(0, -1).every((g) => !g.code || g.code === link));
     assert.equal(game.gather(link, m, [whole]).code, whole, "the report scanned again still has its town");
   }
-  if (codes.length > 1) { several++; assert.match(game.gather(codes[1], memory(), [link]).say, codes.length > 2 ? /^Code 2 of the town's 3 is here\. Scan codes 1 and 3 as well/ : /^Code 2 of the town's 2 is here\. Scan code 1 as well/); }
+  if (codes.length > 1) { several++; assert.match(game.gather(codes[1], memory(), [link]).say, codes.length > 3 ? /^Code 2 of the town's \d+ is here\. Scan codes 1, 3,? .*as well/ : codes.length > 2 ? /^Code 2 of the town's 3 is here\. Scan codes 1 and 3 as well/ : /^Code 2 of the town's 2 is here\. Scan code 1 as well/); }
   const other = all.find((a) => a.report.chance !== report.chance), m = memory();
   game.gather(other.link, m, []);
   assert.equal(game.gather(codes[0], m, []).code, undefined, "another town's report does not take it");
@@ -79,7 +82,7 @@ assert(several > 0, "one of the towns needs two codes");
     const t = parse(whole).town, { list, alone } = districts(t), at = [...list, ...alone].flatMap((q) => q.at);
     assert.equal(new Set(at).size, at.length);
     assert.equal(at.length, [...t].filter((k) => (k & 15) > 2).length, `${name}: every lot is in one district`);
-    assert.equal(list.length, name === "Country towns" ? 4 : 1, `${name}: ${list.length} districts`);
+    assert.equal(list.length, ({ "Country towns": 4, "Ten years": 2 })[name] ?? 1, `${name}: ${list.length} districts`);
   }
 }
 
@@ -95,9 +98,15 @@ assert(history.read(box, "t").some((r) => r.name === gone.name));
 assert.deepEqual(await history.merge(box, "t", file.replace(all[1].link, "Aoops"), check, game.id), { added: 0, had: all.length - 1, bad: 1 });
 await assert.rejects(history.merge(box, "t", "{}", check, game.id));
 await assert.rejects(history.merge(box, "t", file, check, "another-game"), "another game's archive is refused");
-const town = (years, more) => ({ ...parse(all[0].link), years, city: 0, stages: [{ year: years.length, grades: [4, null, 4, 0, 0] }], ...more });
-const y = (year, more) => ({ year, people: 5, money: 9, fires: 0, flood: 0, luck: 0, loss: true, debt: false, ...more });
+const town = (years, more) => ({ ...parse(all[0].link), years, city: 0, stages: [{ at: years.length, year: years.length, grades: [4, null, 4, 0, 0] }], ...more });
+const y = (year, more) => ({ year, from: year, people: 5, money: 9, fires: 0, flood: 0, luck: 0, loss: true, debt: false, ...more });
 assert(story(town([y(1), y(2)])).includes("It lost money every year."));
 assert(story(town([y(1), y(2, { loss: false })])).some((t) => t.startsWith("It lost money in year 1, and paid")));
 assert.equal(story(town([])).length, 1);
+// A game of 50 years: a column is two of them.
+const long = parse(all.find((a) => a.report.term === 2).link).term, z = (i, more) => ({ ...y(2 * i, more), from: 2 * i - 1 });
+assert(story(town([z(1), z(2)], { term: long })).includes("It lost money in every stretch of two years."));
+assert(story(town([z(1), z(2, { loss: false })], { term: long })).some((t) => t.startsWith("It lost money at some time in years 1 to 2, and paid")));
+assert(story(town([z(1), z(2, { people: 90 })], { term: long })).includes("It grew most in years 3 to 4, with about 85 more people."));
+assert.deepEqual(new Set(all.map((a) => a.report.term)).size, 4, "a town of every length");
 console.log(`ok: ${all.length} towns read as they were made, lot for lot, their districts too, and the history saves, deletes, archives and loads`);
