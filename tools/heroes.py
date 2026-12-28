@@ -92,7 +92,7 @@ def begun():
         g.world, g.hpmax, g.atk, g.dfn, g.gold = hero
         log.enter(0)
         out.append((report.pack(report.MAP, g, log, [], 0), dict(state=0, dungeon=0, depth=1, world=hero[0], hpmax=hero[1], atk=hero[2], dfn=hero[3], gold=hero[4], hard=False, slow=False,
-            began=True, got=False, guard=False, kills=[0] * 10, potions=0, turns=0, low=log.low, word=password.make(*hero), done=[], floors=[])))
+            began=True, got=False, guard=False, kills=[0] * 10, potions=0, turns=0, low=log.low, word=password.make(*hero), done=[], floors=[], lit=[], seen=[])))
     return out
 
 

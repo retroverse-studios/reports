@@ -21,6 +21,11 @@ const at = (f, [x, y]) => f.room[y][x];
 const things = (f, t) => f.tiles.flatMap((row, y) => row.flatMap((v, x) => (v === t ? [[x, y]] : [])));
 const unseen = (r, f) => [0, 1, 2, 3, 4, 5].filter((n) => !r.lit.includes(n));
 const here = (r) => r.floors[r.depth - 1];
+const passed = (r) => r.floors.map((f, i) => ({ f, ...r.walked[i] })).filter(({ f }) => !r.dead || f.depth !== r.depth);      // the other floors of the place, as they were seen
+// What lay in the rooms never entered there, so it was never taken.
+const missed = (r, f, lit) => [GOLD, POTION, SWORD, ARMOUR].flatMap((t) => things(f, t).filter((p) => !lit.includes(at(f, p))).map((p) => ({ t, at: p })));
+// Whether what lived on a floor was still asleep there: climbing back in with the prize wakes it all.
+const slept = (r, f) => !(r.dead ? r.got && f.depth >= r.depth : true) || f.depth === r.E.dungeons[r.dungeon].floors;
 const again = (r) => r.got && (r.depth < r.deepest);          // climbed back into, so what lived here has woken and moved
 // What still lay there. A thing in a room never entered was not taken; of the gold in the others the report has only how many.
 function lying(r) {
@@ -42,8 +47,8 @@ export function story(r) {
     else out.push(`${r.got ? "The stairs up were" : last ? `${first(prize(r))} was` : "The stairs down were"} ${some(far, "step")} away${seen ? "" : ", in a room you had not found"}.`);
     const lay = lying(r).find((v) => v.t === POTION);
     if (lay) out.push(`There was a potion on this floor${lay.dark ? ", in a room you never saw" : ", and you had seen the room it was in"}. It was ${some(steps(f, r.at, lay.at), "step")} away.`);
-    const slept = r.got ? [] : f.monsters.filter((m) => dark.includes(m.room));
-    if (slept.length) out.push(`${first(and(slept.map((m) => a(r, m.kind))))} slept on in ${slept.length === 1 ? "a room" : "rooms"} you never entered.`);
+    const lain = r.got ? [] : f.monsters.filter((m) => dark.includes(m.room));
+    if (lain.length) out.push(`${first(and(lain.map((m) => a(r, m.kind))))} slept on in ${lain.length === 1 ? "a room" : "rooms"} you never entered.`);
     out.push(r.done.length || r.turns > 30 ? `You lasted ${count(r.turns)} turns in ${place(r)}${r.done.length ? `, and ${count(r.all)} in all` : ""}.` : `It was over in ${some(r.turns, "turn")}.`);
   } else if (r.won) {
     out.push(`The Deep took you ${count(r.turns)} turns, down nine floors and up again. The whole adventure took ${count(r.all)}${r.began ? " since your last password" : ""}.`);
@@ -54,6 +59,11 @@ export function story(r) {
     else out.push("You have only just come back, and have not gone in anywhere yet.");
     out.push(r.shards < 4 ? `${first(some(4 - r.shards, "more shard"))} will open the Phosphor Deep.` : r.shards < 6 ? `The Phosphor Deep is open to you. ${r.shards === 4 ? "Each shard past the fourth holds back some of the dead there." : "The fifth shard holds back some of the dead there, and a sixth would hold back more."}` : "The Phosphor Deep is open to you, and there is nothing left to fetch first.");
   }
+  const others = passed(r), left = others.flatMap(({ f, lit }) => missed(r, f, lit)), n = (t) => left.filter((v) => v.t === t).length;
+  if (left.length) {
+    const what = [...(n(POTION) ? [n(POTION) === 1 ? "a potion" : some(n(POTION), "potion")] : []), ...(n(SWORD) ? [n(SWORD) === 1 ? "a sword" : some(n(SWORD), "sword")] : []), ...(n(ARMOUR) ? [n(ARMOUR) === 1 ? "armour" : `${word(n(ARMOUR))} suits of armour`] : []), ...(n(GOLD) ? [`${n(GOLD) * 10} gold`] : [])];
+    out.push(`${r.dead ? "On the other floors" : `In ${place(r)}`} you left ${and(what)} in rooms you never entered.`);
+  } else if (others.length > 1 && others.every(({ lit }) => lit.length === 6)) out.push(`You looked into every room of ${r.dead ? "the other floors" : place(r)}.`);
   const near = r.done.reduce((m, v) => (!m || v.low < m.low ? v : m), null);
   if (near && (!(r.state === "map") || near !== r.done.at(-1))) out.push(`Your closest call ${r.dead ? "before that " : ""}was in ${place(r, near.dungeon)}, with ${hurt(near.low)} left.`);
   if (r.potions) out.push(`You drank ${some(r.potions, "potion")}${r.began ? " since your last password" : ""}.`);
@@ -92,12 +102,16 @@ function letters(r, cells, cls, extra = {}) {        // cells: [x, y, letter, cl
   return g;
 }
 const GLYPH = { 1: ".", 2: "#", 3: "-", 4: "|", 5: "+", 6: ">", 7: "<" }, THING = { [GOLD]: "$", [POTION]: "!", [SWORD]: ")", [ARMOUR]: "[", [PRIZE]: "*" };
-function fallen(r) {                                 // the floor as the hero knew it, and the rest of it, which a button shows
-  const f = here(r), cells = [], walked = new Set(r.seen.map(String)), known = (x, y) => {
+function knew(f, lit, seen) {                        // had the hero seen the tile at x, y?
+  const walked = new Set(seen.map(String));
+  return (x, y) => {
     const n = f.room[y][x], t = f.tiles[y][x];
-    if (n < 6) return r.lit.includes(n) || (t === DOOR && [[0, 1], [1, 0], [0, -1], [-1, 0]].some(([a, b]) => walked.has(`${x + a},${y + b}`)));
+    if (n < 6) return lit.includes(n) || (t === DOOR && [[0, 1], [1, 0], [0, -1], [-1, 0]].some(([a, b]) => walked.has(`${x + a},${y + b}`)));
     return walked.has(`${x},${y}`);
   };
+}
+function fallen(r) {                                 // the floor as the hero knew it, and the rest of it, which a button shows
+  const f = here(r), cells = [], known = knew(f, r.lit, r.seen);
   const lay = lying(r), over = new Map([[r.at.join(), ["\u2020", "me"]], [r.killerAt.join(), [r.E.monsters[r.killer].letter, "foe"]]]);
   for (const v of lay) if (!over.has(v.at.join())) over.set(v.at.join(), [THING[v.t], v.dark ? "dark thing" : "thing"]);
   if (!r.got) for (const m of f.monsters) if (!r.lit.includes(m.room) && !over.has(`${m.x},${m.y}`)) over.set(`${m.x},${m.y}`, [r.E.monsters[m.kind].letter, "dark beast"]);
@@ -108,9 +122,13 @@ function fallen(r) {                                 // the floor as the hero kn
   }));
   return letters(r, cells, `floor heat${heat(r, r.dungeon, r.depth)}`, { role: "img", "aria-label": `Floor ${r.depth} of ${place(r)}. A cross marks where the hero fell, with ${the(r, r.killer)} beside it.` });
 }
-function plain(r, f) {
-  const cells = [];
-  f.tiles.forEach((row, y) => row.forEach((t, x) => { if (t !== ROCK) cells.push([x, y, t === PRIZE ? "*" : GLYPH[t] || ".", t === STAIRS || t === UP || t === PRIZE ? "thing" : "seen"]); }));
+function plain(r, { f, lit, seen }) {                // another floor of the place, small
+  const cells = [], over = new Map(missed(r, f, lit).map((v) => [v.at.join(), [THING[v.t], "dark thing"]])), known = knew(f, lit, seen);
+  if (slept(r, f)) for (const m of f.monsters) if (!lit.includes(m.room) && !over.has(`${m.x},${m.y}`)) over.set(`${m.x},${m.y}`, [r.E.monsters[m.kind].letter, "dark beast"]);
+  f.tiles.forEach((row, y) => row.forEach((t, x) => {
+    const o = over.get(`${x},${y}`), c = t === PRIZE ? "*" : GLYPH[t] || ".", k = known(x, y);
+    if (o) cells.push([x, y, ...o]); else if (t !== ROCK) cells.push([x, y, c, k ? (t === STAIRS || t === UP || t === PRIZE ? "thing" : "seen") : "dark"]);
+  }));
   return letters(r, cells, `floor heat${heat(r, f.dungeon, f.depth)}`, { "aria-hidden": "true" });
 }
 
@@ -192,10 +210,20 @@ function ground(r) {
   if (hidden) { row.append(b, el("p", r.dungeon === DEEP ? "What you missed, and what was asleep there. The Deep is new every time, so this gives nothing away." : "What you missed, and what was asleep there. This place never changes, so leave it if you would rather find out for yourself.", "small")); box.append(row); }
   return box;
 }
-function deep(r) {
-  const box = el("section", "", "sheet deep"), list = el("ol");
-  r.floors.forEach((f) => { const li = el("li", "", r.dead && f.depth === r.depth ? "end" : ""); li.append(plain(r, f), el("span", `Floor ${f.depth}${r.dead && f.depth === r.depth ? ": you fell here" : f.depth === 8 ? ": the dragon's" : f.depth === 9 ? ": the Phosphor's" : ""}`)); list.append(li); });
-  box.append(el("h2", "Your Deep"), el("p", `The Phosphor Deep is laid out afresh each time somebody goes in. ${r.deepest === 1 ? "This floor was" : `These ${word(r.deepest)} floors were`} yours, and nobody will walk them again.`), list);
+function walked(r) {                                 // every floor of the last place, as it had been seen
+  if (!r.floors.length || (r.dead && r.floors.length === 1)) return null;           // (the one they fell on is drawn already)
+  const box = el("section", "", "sheet walked"), list = el("ol"), b = make("button", { type: "button", className: "btn" }), row = el("div", "", "tools"), made = r.dungeon === DEEP;
+  r.floors.forEach((f, i) => {
+    const end = r.dead && f.depth === r.depth, li = el("li", "", end ? "end" : ""), n = r.walked[i].lit.length, svg = end ? fallen(r) : plain(r, { f, ...r.walked[i] });
+    if (end) { svg.removeAttribute("role"); svg.removeAttribute("aria-label"); svg.setAttribute("aria-hidden", "true"); }
+    li.append(svg, el("span", `Floor ${f.depth}${end ? ": you fell here" : made && f.depth === 8 ? ": the dragon's" : f.depth === r.E.dungeons[r.dungeon].floors ? (made ? ": the Phosphor's" : ": the shard's") : ""}`), el("span", n === 6 ? "Every room seen" : `${first(word(n))} of six rooms seen`));
+    list.append(li);
+  });
+  const show = (on) => { list.classList.toggle("whole", on); b.setAttribute("aria-pressed", on); b.textContent = on ? "Only what you saw" : "Show the whole floors"; };
+  b.onclick = () => show(!list.classList.contains("whole"));
+  show(false);
+  box.append(el("h2", r.dead ? "The way you came" : `Your way through ${place(r)}`), el("p", `${first(place(r))}, as you had seen it when you ${r.dead ? "fell" : "came out"}.${made ? ` The Deep is laid out afresh each time somebody goes in, so ${r.deepest === 1 ? "this floor was" : `these ${word(r.deepest)} floors were`} yours, and nobody will walk them again.` : ""}`), list);
+  if (list.querySelector(".dark")) { row.append(b, el("p", made ? "The rooms you passed by, what lay in them, and what was asleep there." : "The rooms you passed by, what lay in them, and what was asleep there. This place never changes, so leave it if you would rather find out for yourself.", "small")); box.append(row); }
   return box;
 }
 function road(r) {
@@ -242,7 +270,7 @@ function draw(root, r, o) {
   went.append(el("h2", "How it went"), told);
   const more = el("p", "", "again"), link = make("a", { href: "https://phosphor-deep.retroverse.studio/", textContent: "Play Phosphor Deep" });
   more.append(link);
-  root.replaceChildren(...[front, r.state === "map" ? pass(r) : null, went, r.dead ? ground(r) : null, r.dead && r.password ? pass(r) : null, road(r), r.dungeon === DEEP ? deep(r) : null, killed(r), more].filter(Boolean));
+  root.replaceChildren(...[front, r.state === "map" ? pass(r) : null, went, r.dead ? ground(r) : null, walked(r), r.dead && r.password ? pass(r) : null, road(r), killed(r), more].filter(Boolean));
 }
 
 const deepness = (r) => (r.won ? 1000 : 0) + r.shards * 20 + (r.dead ? r.depth : 0);

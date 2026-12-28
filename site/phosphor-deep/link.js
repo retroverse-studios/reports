@@ -89,34 +89,50 @@ function password(world, hp, gear, hi, lo) {      // the last four as the consol
 }
 
 // ---------------------------------------------------------------- the report
+// In the Deep a floor's link has only every other tile of its corridors. One between was seen if a tile beside it was, since the hero sees one step each way.
+function between(f, lit, sent, seen) {
+  const were = new Set(sent.map(String)), are = new Set(seen.map(String));
+  return tilesOf(f, CORR).filter(([x, y]) => {
+    if (were.has(`${x},${y}`)) return are.has(`${x},${y}`);
+    const by = [[x, y - 1], [x - 1, y], [x + 1, y], [x, y + 1]], path = by.filter((p) => were.has(String(p)));
+    return path.length ? path.some((p) => are.has(String(p))) : by.every(([a, b]) => f.tiles[b]?.[a] !== DOOR || lit.includes(f.room[b][a]));
+  });
+}
 const num = (b) => (b >> 4 > 9 || (b & 15) > 9 ? NaN : (b >> 4) * 10 + (b & 15));
 export function parse(link) {               // the report, or null if it is not a whole one
-  if (!/^C[\w-]{42,110}$/.test(link)) return null;
+  if (!/^C[\w-]{42,127}$/.test(link)) return null;
   const bits = [...link.slice(1)].map((c) => SAFE.indexOf(c).toString(2).padStart(6, "0")).join(""), b = bits.match(/.{8}/g).map((v) => parseInt(v, 2)), E = EDITIONS[b[0]];
   if (!E || (CHECK + b.slice(0, -1).reduce((a, v) => a + v, 0) & 255) !== b.at(-1) || /1/.test(bits.slice(b.length * 8)) || b[1] & 1 || b[2] & 3) return null;
-  const state = b[1] >> 6, dead = state === 1, world = b[2] >> 2, dungeon = b[3] >> 4, depth = b[3] & 15, d = E.dungeons[dungeon], many = b[30] >> 4, deepest = b[30] & 15;
+  const state = b[1] >> 6, dead = state === 1, world = b[2] >> 2, dungeon = b[3] >> 4, depth = b[3] & 15, d = E.dungeons[dungeon], many = b[29] >> 4, deepest = b[29] & 15;
   if (!d || state > 2 || !depth || (deepest ? depth > deepest : state || many || !(b[1] & 8)) || deepest > d.floors || (state === 2 && dungeon !== DEEP) || (state === 0 && dungeon === DEEP) || many > 6) return null;
-  const hpmax = num(b[4]), gold = num(b[6]) * 100 + num(b[7]), low = num(b[25]), done = [];
-  let at = 31;
+  const hpmax = num(b[4]), gold = num(b[6]) * 100 + num(b[7]), low = num(b[24]), done = [];
+  let at = 30;
   for (let i = 0; i < many; i++, at += 3) done.push({ dungeon: b[at] >> 5, turns: (b[at] & 31) << 8 | b[at + 1], low: num(b[at + 2]) });
   if (!(hpmax >= 12) || !(gold >= 0) || !(low >= 0) || done.some((v) => v.dungeon >= DEEP || !(world >> v.dungeon & 1) || !(v.low >= 0))) return null;
   const r = { code: link, edition: b[0], E, state: ["map", "dead", "won"][state], dead, won: state === 2, hard: !!(b[1] & 32), slow: !!(b[1] & 16), began: !!(b[1] & 8), got: !!(b[1] & 4), guard: !!(b[1] & 2),
-    world, shards: [...world.toString(2)].filter((v) => v === "1").length, dungeon, depth, deepest, hpmax, atk: b[5] >> 4, dfn: b[5] & 15, gold, low, turns: b[23] << 8 | b[24],
-    kills: b.slice(12, 22), potions: b[22], done, password: null, hero: null };
-  if (b[26]) { r.password = password(world, ...b.slice(26, 30)); r.hero = { hpmax: num(b[26]), atk: b[27] >> 4, dfn: b[27] & 15, gold: num(b[28]) * 100 + num(b[29]) }; }
-  const corr = at, tail = dungeon === DEEP ? deepest * 2 : 0, seeds = b.length - 1 - tail;
+    world, shards: [...world.toString(2)].filter((v) => v === "1").length, dungeon, depth, deepest, hpmax, atk: b[5] >> 4, dfn: b[5] & 15, gold, low, turns: b[22] << 8 | b[23],
+    kills: b.slice(11, 21), potions: b[21], done, password: null, hero: null };
+  if (b[25]) { r.password = password(world, ...b.slice(25, 29)); r.hero = { hpmax: num(b[25]), atk: b[26] >> 4, dfn: b[26] & 15, gold: num(b[27]) * 100 + num(b[28]) }; }
+  const seeds = at;
+  if (dungeon === DEEP) at += 2 * deepest;
   r.floors = Array.from({ length: deepest }, (_, i) => floor(E, dungeon === DEEP ? b[seeds + 2 * i] << 8 | b[seeds + 2 * i + 1] : E.seeds[dungeon * E.most + i], i + 1, dungeon));
   const f = r.floors[depth - 1];
+  let flags = b.slice(at, -1).map((v) => v.toString(2).padStart(8, "0")).join("");
+  const sent = r.floors.map((g) => tilesOf(g, CORR).filter(([x, y]) => dungeon !== DEEP || g.depth === depth || !((x + y) & 1))), need = sent.reduce((n, v) => n + 6 + v.length, 0);
+  if (flags.length !== Math.ceil(need / 8) * 8 || /1/.test(flags.slice(need))) return null;
+  r.walked = r.floors.map((g, i) => {       // each floor as the hero had seen it: the rooms, and the tiles of the corridors
+    const lit = [0, 1, 2, 3, 4, 5].filter((n) => flags[n] === "1"), seen = sent[i].filter((_, n) => flags[6 + n] === "1");
+    flags = flags.slice(6 + sent[i].length);
+    return { lit, seen: between(g, lit, sent[i], seen) };
+  });
   if (dead) {
-    const tiles = tilesOf(f, CORR), flags = b.slice(corr, seeds).map((v) => v.toString(2).padStart(8, "0")).join("");
     r.at = [b[8] >> 3, b[9] >> 4];
     r.killer = b[10] >> 3;
-    if (seeds - corr !== Math.ceil(tiles.length / 8) || !E.monsters[r.killer] || !(f.tiles[r.at[1]]?.[r.at[0]] > ROCK)) return null;
+    if (!E.monsters[r.killer] || !(f.tiles[r.at[1]]?.[r.at[0]] > ROCK)) return null;
     r.killerAt = r.at.map((v, i) => v + SIDES[b[8] & 7][i]);
     r.left = { gold: b[9] >> 2 & 3, potion: b[9] >> 1 & 1, sword: b[9] & 1, armour: b[10] >> 2 & 1 };
-    r.lit = [0, 1, 2, 3, 4, 5].filter((n) => b[11] >> n & 1);
-    r.seen = tiles.filter((_, i) => flags[i] === "1");
-  } else if (seeds !== corr) return null;
+    Object.assign(r, r.walked[depth - 1]);
+  }
   r.all = done.reduce((n, v) => n + v.turns, 0) + (r.state === "map" ? 0 : r.turns);
   return r;
 }
