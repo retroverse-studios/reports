@@ -1,0 +1,52 @@
+/* County Seat's report: a county paper of the 1880s. Yellow is the first town and blue the second, as on the cartridge. */
+.county-seat, .page-county-seat { --yellow:#a87500; --yellowlot:#f2d27a; --blue:#2a5fa8; }
+.county-seat { --sheet:#f7f1e1; --ink:#251f16; --soft:#645a48; --line:#d8cdb2; --red:#b3261e; color:var(--ink); font:500 1.13rem/1.5 Rokkitt, Georgia, serif; }
+.county-seat .sheet { background:var(--sheet); padding:1.6rem 2rem 1.8rem; margin:0 0 1.2rem; }
+.county-seat h1, .county-seat h2, .county-seat h3 { font-family:Rokkitt, Georgia, serif; font-weight:800; line-height:1.08; margin:0 0 .6rem; }
+.county-seat h1 { font-size:clamp(2.2rem, 7.4vw, 4rem); text-align:center; } .county-seat h2 { font-size:clamp(1.6rem, 4.6vw, 2.1rem); border-top:3px double var(--ink); padding-top:.7rem; } .county-seat h3 { font-size:1.25rem; margin-top:1.4rem; }
+.county-seat p { margin:.4rem 0; max-width:42rem; } .county-seat .small, .county-seat figcaption { font-size:.95em; color:var(--soft); }
+.county-seat .mast { font:400 clamp(1.7rem, 5.6vw, 2.9rem)/1.1 'IM Fell English', Georgia, serif; text-align:center; max-width:none; margin:0; }
+.county-seat .strap { text-align:center; max-width:none; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); padding:.25rem 0; margin:.7rem 0 1.4rem; }
+.county-seat .stamp { text-align:center; max-width:none; color:var(--red); font-weight:800; font-size:1.3rem; margin:0; } .county-seat .deck { text-align:center; margin:.2rem auto 1.4rem; font-size:1.2em; text-wrap:balance; }
+.county-seat .nums { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); margin:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); text-align:center; }
+.county-seat .nums div { display:flex; flex-direction:column; padding:.8rem .4rem; border-top:6px solid transparent; } .county-seat .nums .yellow { border-color:var(--yellow); } .county-seat .nums .blue { border-color:var(--blue); }
+.county-seat dd { margin:0; } .county-seat .nums dd { font-weight:800; font-size:clamp(2.2rem, 8vw, 3.4rem); line-height:1; } .county-seat .nums dt { color:var(--soft); order:2; }
+.county-seat .named { max-width:none; margin:1.1rem 0 0; text-align:center; } .county-seat .named input { font:inherit; font-size:1.15em; color:inherit; text-align:center; background:none; border:0; border-bottom:2px dashed var(--soft); width:min(100%, 26rem); min-height:44px; border-radius:0; } .county-seat .named input::placeholder { color:var(--soft); opacity:1; } .county-seat .printed { display:none; }
+
+.county-seat .pair { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:1.8rem; align-items:start; } .county-seat figure { margin:0; } .county-seat figcaption { margin-top:.5rem; }
+.county-seat .turn .pair > div > p:first-child { margin-top:0; font-size:1.18em; }
+.county-seat .key { display:flex; flex-wrap:wrap; gap:.2rem 1.2rem; margin:.5rem 0; } .county-seat .key i { display:inline-block; width:.95em; height:.95em; margin-right:.4em; vertical-align:-.1em; } .county-seat .key i.yellow { background:var(--yellow); } .county-seat .key i.blue { background:var(--blue); } .county-seat .key i.cross { height:5px; vertical-align:.2em; background:var(--ink); } .county-seat .key i.dash { border:2px dashed var(--soft); }
+
+.county-seat svg text { font:500 15px Rokkitt, Georgia, serif; fill:var(--soft); } .county-seat svg text.strong { fill:var(--ink); font-size:16px; }
+.county-seat .board, .county-seat .radar, .county-seat .chart { display:block; width:100%; } .county-seat .chart { touch-action:pan-y; margin-top:.8rem; }
+.county-seat .ground { fill:#eee5cd; } .county-seat .ground.water { fill:#dfe3e2; } .county-seat .wave { fill:none; stroke:#8b9a9f; stroke-width:1.6; } .county-seat .wood { fill:#a9ad8a; }
+.county-seat .lot.yellow { fill:var(--yellowlot); stroke:var(--yellow); stroke-width:1.5; } .county-seat .lot.blue { fill:var(--blue); stroke:var(--blue); stroke-width:1.5; } .county-seat .lot.bare { fill:var(--sheet); stroke-width:2; stroke-dasharray:4 3; }
+.county-seat .pic { fill:#3a2a00; shape-rendering:crispEdges; } .county-seat .lot.blue ~ .pic { fill:#fff; } .county-seat .lot.bare ~ .pic { fill:var(--soft); shape-rendering:auto; }
+.county-seat .cross { fill:var(--ink); } .county-seat .cross.on-blue { fill:#fff; } .county-seat .bare ~ .cross { fill:var(--ink); } .county-seat svg text.num { font-size:13px; font-weight:800; fill:var(--ink); } .county-seat svg text.num.on-blue { fill:#fff; } .county-seat svg .bare ~ text.num { fill:var(--ink); }
+.county-seat .took { fill:none; stroke:#fff; stroke-width:0; outline:0; } .county-seat rect.took { stroke:var(--red); stroke-width:4; }
+
+.county-seat .ring { fill:none; stroke:var(--line); } .county-seat .rim { fill:none; stroke:var(--soft); }
+.county-seat .line { fill:none; stroke-width:2.6; stroke-linejoin:round; } .county-seat .line.yellow { stroke:var(--yellow); } .county-seat .line.blue { stroke:var(--blue); }
+.county-seat .dot { stroke:var(--sheet); stroke-width:1.5; } .county-seat .dot.yellow, .county-seat .span.yellow, .county-seat .mark.yellow { fill:var(--yellow); } .county-seat .dot.blue, .county-seat .span.blue, .county-seat .mark.blue { fill:var(--blue); } .county-seat .span.nobody { fill:#e6dcc3; }
+.county-seat .lost { fill:none; stroke-width:3.5; } .county-seat .lost.yellow { stroke:var(--yellow); } .county-seat .lost.blue { stroke:var(--blue); }
+.county-seat .turnline { stroke:var(--red); stroke-width:1.5; stroke-dasharray:5 4; } .county-seat svg text.turnword { fill:var(--red); font-size:16px; } .county-seat .hair { stroke:var(--ink); stroke-width:1; }
+.county-seat .shape { stroke-width:2.4; fill-opacity:.16; stroke-linejoin:round; } .county-seat .shape.yellow { fill:var(--yellow); stroke:var(--yellow); } .county-seat .shape.blue { fill:var(--blue); stroke:var(--blue); }
+.county-seat .say { min-height:3em; }
+
+.county-seat table { border-collapse:collapse; width:100%; } .county-seat th, .county-seat td { text-align:left; padding:.32rem .5rem .32rem 0; border-bottom:1px solid var(--line); vertical-align:top; font-weight:500; } .county-seat thead th { font-weight:800; border-bottom:2px solid var(--ink); }
+.county-seat .count td, .county-seat .count thead th:not(:first-child), .county-seat .ten td, .county-seat .ten thead th:not(:first-child) { text-align:right; font-variant-numeric:lining-nums tabular-nums; } .county-seat .scroll { overflow-x:auto; }
+.county-seat .look ul { margin:0; padding-left:1.2rem; max-width:42rem; } .county-seat .look li { margin:.45rem 0; }
+.page-county-seat .again a { color:#e8c35a; font-weight:700; }
+@media (max-width:680px) {
+  .county-seat .sheet { padding:1.1rem 1rem 1.3rem; } .county-seat .pair { grid-template-columns:minmax(0,1fr); gap:1rem; } .county-seat .nums dt { font-size:.93em; line-height:1.2; } .county-seat .ten { font-size:.95em; } .county-seat .ten thead th { line-height:1.15; padding-right:.3rem; }
+}
+/* the page round the report */
+.page-county-seat { --ground:#1d1a12; --card:#2a2518; --ink:#f3e6c4; --soft:#c4b48c; --line:#54482c; --go:#e8c35a; --game:#a87500; }
+.page-county-seat .top { background:#14120c; } .page-county-seat .brand, .page-county-seat #history h2, .page-county-seat #intro h1, .page-county-seat main > h1 { font-family:Rokkitt, Georgia, serif; font-weight:800; }
+.page-county-seat .btn:hover:not(:disabled):hover { background:#3b3422; } .page-county-seat .btn.go { color:#1d1700; } .page-county-seat .btn.go:hover:not(:disabled):hover { background:#f6d986; }
+.page-county-seat .notice { color:#20262f; } .page-county-seat .qr { max-width:200px; }
+@media print {
+  .page-county-seat { background:#fff; }
+  .county-seat { --sheet:#fff; font-size:10pt; line-height:1.35; print-color-adjust:exact; -webkit-print-color-adjust:exact; } .county-seat .sheet { padding:.2rem 0; margin-bottom:.9rem; } .county-seat .turn, .county-seat .end, .county-seat .how, .county-seat .went, .county-seat .figures, .county-seat .look { break-inside:avoid; }
+  .county-seat .say, .county-seat .again, .county-seat .named input { display:none; } .county-seat .printed { display:inline; font-size:1.3em; } .county-seat h1 { font-size:30pt; } .county-seat .pair { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); } .county-seat .end .key { font-size:9pt; } .county-seat .look { font-size:9.5pt; } .county-seat .look li { margin:.2rem 0; } .county-seat td, .county-seat th { padding-top:.12rem; padding-bottom:.12rem; } .county-seat .ten { font-size:9pt; line-height:1.2; }
+}

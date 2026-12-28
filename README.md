@@ -4,13 +4,15 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 **The pages:** https://reports.retroverse.studio/
 
-**Status, 2026-12-28:** four games have a page. The first is [*Lot & Block*](https://reports.retroverse.studio/lot-and-block/), with [fifteen towns played by a program](https://reports.retroverse.studio/lot-and-block/samples.html). The cartridge on the game's page makes the report's code, and then codes for the town itself, which the page shows as a book with a page for each block. A town in several parts gets a page of its districts, each with its own colour and count. A game can be 10, 25, 50 or 99 years, and in the long ones a column of the charts is two years or four. What a link holds, byte by byte, is in that repo: `grow-test/tools/report.py` and `city.py`.
+**Status, 2026-12-29:** five games have a page. The first is [*Lot & Block*](https://reports.retroverse.studio/lot-and-block/), with [fifteen towns played by a program](https://reports.retroverse.studio/lot-and-block/samples.html). The cartridge on the game's page makes the report's code, and then codes for the town itself, which the page shows as a book with a page for each block. A town in several parts gets a page of its districts, each with its own colour and count. A game can be 10, 25, 50 or 99 years, and in the long ones a column of the charts is two years or four. What a link holds, byte by byte, is in that repo: `grow-test/tools/report.py` and `city.py`.
 
 [*Many Worlds*](https://reports.retroverse.studio/many-worlds/) has its page too, with [eight tales played by a program](https://reports.retroverse.studio/many-worlds/samples.html). Its cartridge draws the code when a run has ended and the joystick is pushed right. A link there is nine letters: the page has the cartridge's decks and rules, plays the run again from the player's answers, and tells it as a booklet. What the letters hold is in that repo's `tools/report.py`.
 
 [*Phosphor Deep*](https://reports.retroverse.studio/phosphor-deep/) has its page, with [eight heroes played by a program](https://reports.retroverse.studio/phosphor-deep/samples.html). A dead hero gets a gravestone, every floor of the last dungeon as far as they had seen it, and the password to go back with. Its cartridge draws the code when the joystick is pushed right at the tombstone or the win, and on the map for a hero still on the road. What a link holds is in that repo's `tools/report.py`.
 
 [*Please Go On*](https://reports.retroverse.studio/please-go-on/) has its page, with [eight cases closed by a program](https://reports.retroverse.studio/please-go-on/samples.html). A closed case opens as a file in the look of its year: how you asked, against the fewest questions the ending can take, the turning points, and what each witness said at them. Its cartridge draws the code when a case is closed and the joystick is pushed right on the report. What a link holds is in that repo's `tools/report.py`.
+
+[*County Seat*](https://reports.retroverse.studio/county-seat/) has its page, with [eight games played by a program](https://reports.retroverse.studio/county-seat/samples.html). A game opens as the county paper: who was ahead month by month, who held the crossroads, the county at the turn and at the end, and the two towns side by side. The cartridge does not make this code yet. What a link holds is in that repo's `game/tools/report.py`.
 
 ## See it
 
@@ -28,11 +30,13 @@ make asking   work out what those cases can teach
 make eightcases   make them a book for the game's own site
 make study    play on from hundreds of moments in their lives, and thousands of whole adventures
 make eight    make the book of the simulated heroes, Eight Heroes, for the game's own site
+make lands    fetch the lands of County Seat, when that game has a new edition of them
+make counties play the simulated games of County Seat again
 make pages    make the site's page of AI-USE.md again, with the studio's landing kit
 make test     check the links and the history
 ```
 
-`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep` and `please-go-on` repos beside this one, whose rules play the towns, the tales, the heroes and the cases, and `make test` needs Node as well.
+`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep`, `please-go-on` and `county-seat` repos beside this one, whose rules play the towns, the tales, the heroes, the cases and the counties, and `make test` needs Node as well.
 
 ## How it is put together
 
@@ -43,6 +47,7 @@ make test     check the links and the history
 | `site/many-worlds/` | *Many Worlds*' page. `link.js` has the game's rules, and `edition-1.js` its decks: the words, effects and pictures. A link says which edition it was played with, and an edition is never changed, so an old tale reads the same after the decks do |
 | `site/phosphor-deep/` | *Phosphor Deep*'s page. `link.js` makes a floor from its seed as the cartridge does, and `edition-1.js` has the game's tables, its chart and its letters. The same rule holds: an edition is never changed |
 | `site/please-go-on/` | *Please Go On*'s page. `link.js` has the game's conversation engine, and `edition-1.js` its four books, so every reply is worked out again from what the player said. The same rule holds: an edition is never changed |
+| `site/county-seat/` | *County Seat*'s page. `link.js` reads the two towns and the boards, and `edition-1.js` has the game's 255 lands and its pictures. The same rule holds: an edition is never changed |
 | `site/shell.js`, `site/shell.css`, `site/draw.js` | What every game's page shares: open, save, print, sort, archive |
 | `site/history.js` | The saved games, in the browser's own storage. Each game has a list of its own |
 | `tools/towns.py` | Makes [Ten Towns](https://lot-and-block.retroverse.studio/towns.html), a page and a PDF in the `lot-and-block` repo, from the same drawing code |
@@ -50,6 +55,7 @@ make test     check the links and the history
 | `tools/heroes.py` | Fetches the rules of *Phosphor Deep*, and plays its simulated heroes |
 | `tools/cases.py` | Fetches the books of *Please Go On*, and closes its simulated cases |
 | `tools/asking.py`, `tools/eightcases.py` | How far each case was from closed after every question, and which habits of asking help, by playing thousands more. Then [*Eight Cases*](https://please-go-on.retroverse.studio/eight-cases.html), the book about them, a page and a PDF in the `please-go-on` repo |
+| `tools/counties.py` | Fetches the lands of *County Seat*, and plays its simulated games |
 | `tools/study.py`, `tools/eight.py` | Find where each simulated hero was won or lost, and make [Eight Heroes](https://phosphor-deep.retroverse.studio/heroes.html), a page and a PDF in the `phosphor-deep` repo |
 | `tools/simulate.py`, `tools/serve.py`, `tools/tiles.py` | The simulated towns, a small server to show the site, and the game's pictures for the page |
 

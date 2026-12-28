@@ -110,3 +110,15 @@ A program that understands nothing then asked 5,000 cases by habit alone. Taking
 **It scanned.** On 29 December Michael read the cartridge's code from a picture of its screen with a phone, and the case file opened. The cartridge, its manual and a section on the game's page went live the same day. A program also played a whole case in the page's own player, and the code read from there too.
 
 ***Eight Cases* is out.** Michael said to publish it, and it went on the game's page the same day.
+
+## County Seat: the county paper, 29 December 2026
+
+Michael asked which other games might gain from a report, "not trying to add just because we can, but one that might benifit from having a report to analyse at the end". He thought of *County Seat* himself, because its cartridge already replays the turning point. The model agreed, and put *Stake & Claim* after it. *Wake Diver* and *Last Spur* are to be keepsakes only, and *Pick & Mix* a certificate for the winner.
+
+**What did not fit.** The first way of packing a game came to 202 letters on average, and a code has room for 183 after the first. People now go in twos, and the lots taken every ten months. Average money was dropped. If a game is still too long, parts are left out in a fixed order: first the sizes of buildings, then what stood on each lot at the turn, then every other count of people. In 240 simulated games, 139 fitted whole and none lost the board at the turn. The page says what was left out.
+
+**A mistake the test found.** The link's last letter is a check. The first way of working it out missed some wrong letters, those an even number of places along. Another way catches any one wrong letter, and the test now changes a letter in every link.
+
+**A mistake seen on the page.** One simulated game was won in the last month. The headline gave the winner three crossroads and the table gave two, because the page took a crossroads that changed hands in the final month as not yet held. It is right now, and tested.
+
+**Next.** Michael looks at the page. Then the cartridge makes the code.

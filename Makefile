@@ -1,5 +1,5 @@
 PYPY ?= python3
-.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight pages test
+.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -28,10 +28,15 @@ study:          ## what those heroes can teach (PYPY=pypy3 is about ten times fa
 	$(PYPY) tools/study.py many 1000
 eight:          ## the simulated heroes as a book for the game's own site
 	python3 -B tools/eight.py
+lands:          ## the lands of County Seat, from the repo beside this one
+	python3 -B tools/counties.py lands
+counties:       ## play the simulated games of County Seat again
+	python3 -B tools/counties.py
 pages:          ## AI-USE.md as a page of the site
 	node ../landing-kit/pages.mjs
-test: samples tales heroes cases
+test: samples tales heroes cases counties
 	node tests/test.mjs
 	node tests/tales.mjs
 	node tests/heroes.mjs
 	node tests/cases.mjs
+	node tests/counties.mjs
