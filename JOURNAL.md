@@ -93,4 +93,4 @@ One lesson came out smaller than expected. Hurrying home killed two of the eight
 
 **Published.** Michael asked whether it should have a title page, contents and an introduction with its purpose. It should, and it has them now. Live the same day.
 
-**Next.** The wanted poster for *Last Spur*.
+**Next.** A report for *Please Go On*. *Last Spur* waits until the changes to that game are finished.
