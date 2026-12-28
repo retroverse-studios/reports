@@ -8,7 +8,7 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 [*Many Worlds*](https://reports.retroverse.studio/many-worlds/) has its page too, with [eight tales played by a program](https://reports.retroverse.studio/many-worlds/samples.html). Its cartridge draws the code when a run has ended and the joystick is pushed right. A link there is nine letters: the page has the cartridge's decks and rules, plays the run again from the player's answers, and tells it as a booklet. What the letters hold is in that repo's `tools/report.py`.
 
-[*Phosphor Deep*](https://reports.retroverse.studio/phosphor-deep/) has a page to look at, with [eight heroes played by a program](https://reports.retroverse.studio/phosphor-deep/samples.html). A dead hero gets a gravestone, the floor they fell on as far as they had seen it, and the password to go back with. The cartridge does not make the code yet. What a link holds is in that repo's `tools/report.py`.
+[*Phosphor Deep*](https://reports.retroverse.studio/phosphor-deep/) has its page, with [eight heroes played by a program](https://reports.retroverse.studio/phosphor-deep/samples.html). A dead hero gets a gravestone, every floor of the last dungeon as far as they had seen it, and the password to go back with. Its cartridge draws the code when the joystick is pushed right at the tombstone or the win, and on the map for a hero still on the road. What a link holds is in that repo's `tools/report.py`.
 
 ## See it
 

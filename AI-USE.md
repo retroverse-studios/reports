@@ -26,7 +26,7 @@ The fonts: Anton by Vernon Adams, Barlow by Jeremy Tribby, Rokkitt by Vernon Ada
 ## How the work is checked
 
 - Michael checks the work by using it. He does not review the code line by line; the automated checks below do that job.
-- `make test` compares the page's reading of fifteen simulated towns with the games they came from, year by year and lot by lot. The town's codes are given to it in different orders, and each time it must put the same town together. It checks that part of a link is refused, and that saving, deleting and archives work. For *Many Worlds* it plays 3,608 simulated runs again from their links, and compares every card, bar and ending with the game's own rules. For *Phosphor Deep* it reads the links of 424 simulated heroes and compares every number, and each floor letter by letter, with the game the hero came from.
+- `make test` compares the page's reading of fifteen simulated towns with the games they came from, year by year and lot by lot. The town's codes are given to it in different orders, and each time it must put the same town together. It checks that part of a link is refused, and that saving, deleting and archives work. For *Many Worlds* it plays 3,608 simulated runs again from their links, and compares every card, bar and ending with the game's own rules. For *Phosphor Deep* it reads the links of 427 simulated heroes and compares every number, each floor letter by letter, and what had been seen of it, with the game the hero came from.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/reports/issues) or send a pull request.
 

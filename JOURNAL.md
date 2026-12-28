@@ -73,4 +73,12 @@ A program had to play whole adventures to have something to show. The first one 
 
 The test reads 424 links and draws 2,101 floors, letter for letter as the game makes them.
 
-**Next.** Michael to say what he thinks of the page. Then the cartridge makes the code.
+**His answer, and the cartridge.** Michael: "Overall looks great." He also asked whether the simulated heroes could make a book for players to learn from. That comes after the cartridge. Prototype 11 of *Phosphor Deep* makes the code itself. It writes a log in a spare bank of memory as the game goes, and works out the rest when the joystick is pushed right at the tombstone. A test plays seven adventures on the cartridge beside the rules and compares each code square for square.
+
+Playing them side by side found two mistakes. The simulated heroes rested on the stairs, where the real game's button would have taken them down, so they were played again. And the page refused a report opened straight after CONTINUE, because no floor had been walked yet. It now says "You have only just come back".
+
+**The whole way.** Michael: "Okay so we only see the final level where we die, is that correct, is it possible to see the entire path or too hard/too much data". Every step would be too much: an adventure is 240 to 2,700 turns, and a code has room for about 95 bytes. But the cartridge keeps every floor of a dungeon until the next one, with what was seen of it. So the link now says, for each floor, which rooms and corridors had been seen. "Yes, add the earlier floors before we publish I think that will make for more interesting report."
+
+Nine floors of the Deep do not fit, so there the link has only every other tile of a corridor, and the page fills in the ones between. In the test that is wrong for 3 tiles of 3,501. The page now draws the way down, floor by floor, and says what was left behind in rooms nobody looked into. A hero home with a shard gets the floors too.
+
+**Next.** Michael to try the code from Stella. Then the book.
