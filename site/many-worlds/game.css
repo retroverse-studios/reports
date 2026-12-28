@@ -1,0 +1,62 @@
+/* Many Worlds' own look: the black box and the coloured stripe of its web page, and paper to print on. */
+.many-worlds, .page-many-worlds { --sheet:#f7f2e6; --ink:#0f0f16; --soft:#5c5750; --line:#d5ccb8; --red:#b32720; --win:#1f6b3a; --head:Anton, Impact, 'Arial Narrow Bold', sans-serif; --cond:'Barlow Condensed', 'Arial Narrow', sans-serif; }
+.many-worlds { color:var(--ink); }
+.many-worlds .sheet { background:var(--sheet); padding:0 1.8rem 1.6rem; margin:0 0 1.2rem; }
+.many-worlds .sheet::before { content:""; display:block; height:10px; margin:0 -1.8rem 1.6rem; background:linear-gradient(90deg, #c8362f 0 20%, #e0702e 0 40%, #f2e24a 0 60%, #6fd26f 0 80%, #5b9be8 0); }
+.many-worlds .cover::before { margin:0 !important; }
+.many-worlds h1, .many-worlds h2 { font:400 clamp(1.9rem, 6vw, 3rem)/1.08 var(--head); text-transform:uppercase; margin:0 0 .7rem; }
+.many-worlds h2 { font-size:clamp(1.5rem, 4.5vw, 2rem); } .many-worlds h3 { font:700 1.35rem/1.2 var(--cond); margin:1.3rem 0 .2rem; }
+.many-worlds .small { font-size:.93rem; color:var(--soft); margin:.2rem 0; }
+.many-worlds .printed { display:none; }
+
+.many-worlds .cover { padding:0; }
+.many-worlds .cover img { display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; object-position:50% 30%; }
+.many-worlds .words { padding:1.2rem 1.8rem 1.6rem; }
+.many-worlds .over { margin:0 0 .3rem; font:700 1.25rem/1.2 var(--cond); color:var(--soft); }
+.many-worlds h1 input { font:inherit; text-transform:inherit; color:inherit; background:none; border:0; border-bottom:2px dashed var(--line); width:100%; padding:0 0 .1em; border-radius:0; text-overflow:ellipsis; }
+.many-worlds h1 input::placeholder { color:var(--soft); opacity:.8; }
+.many-worlds .stamp { display:inline-block; margin:.2rem 0 .7rem; padding:.3rem .8rem; font:400 1.5rem/1.2 var(--head); text-transform:uppercase; background:var(--red); color:#fff; } .many-worlds .stamp.won { background:var(--win); }
+.many-worlds .lead { margin:0; font-size:1.12rem; }
+
+.many-worlds .story { margin:0; padding-left:1.2rem; } .many-worlds .story li { margin:.35rem 0; }
+.many-worlds .chart { display:block; width:100%; touch-action:pan-y; margin-top:.5rem; }
+.many-worlds svg text { font:400 14px Barlow, sans-serif; fill:var(--soft); } .many-worlds svg text.strong { font-weight:700; fill:var(--ink); }
+.many-worlds .edge { fill:#e9e0cb; } .many-worlds .base { stroke:#b9ae97; stroke-width:1; }
+.many-worlds .line { fill:none; stroke-width:2; stroke-linejoin:round; } .many-worlds .dot { stroke:var(--sheet); stroke-width:1.5; } .many-worlds .out { fill:none; stroke:var(--red); stroke-width:2.5; } .many-worlds .hair { stroke:var(--ink); stroke-width:1; }
+.many-worlds .say { margin:.3rem 0; font-variant-numeric:tabular-nums; min-height:1.6em; }
+.many-worlds summary { cursor:pointer; min-height:32px; font-weight:700; }
+.many-worlds table { border-collapse:collapse; width:100%; } .many-worlds th, .many-worlds td { text-align:left; padding:.3rem .6rem .3rem 0; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
+
+.many-worlds .tale ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1.8rem 1.8rem; }
+.many-worlds .pic { display:block; width:100%; shape-rendering:crispEdges; } .many-worlds .night { fill:#000; }
+.many-worlds .no { margin:.6rem 0 .1rem; font:700 1.15rem/1.25 var(--cond); } .many-worlds .no span { display:block; font:400 .95rem/1.35 Barlow, sans-serif; color:var(--soft); }
+.many-worlds .ask { margin:.2rem 0 .6rem; font-weight:600; line-height:1.4; }
+.many-worlds .answers { list-style:none; margin:0; padding:0; display:grid; gap:.4rem; }
+.many-worlds .answers li { padding:.45rem .7rem; border:1px solid var(--line); display:grid; grid-template-columns:1fr auto; gap:0 .8rem; align-items:baseline; color:var(--soft); }
+.many-worlds .answers b { font-weight:600; } .many-worlds .answers .mine { border:2px solid var(--ink); background:#fff; color:var(--ink); } .many-worlds .answers .mine b { font-weight:700; }
+.many-worlds .mark { font-size:.88rem; }
+.many-worlds .moves { grid-column:1 / -1; margin:.15rem 0 0; display:flex; flex-wrap:wrap; gap:.1rem .9rem; color:var(--ink); font-size:.96rem; }
+.many-worlds .icon { width:1.05rem; height:.88rem; vertical-align:-.05rem; margin-right:.25rem; } .many-worlds .other .moves { display:none; } .many-worlds .both .other .moves { display:flex; }
+
+.many-worlds .end .stamp { margin:1.1rem 0 .3rem; } .many-worlds .last { margin:.4rem 0 0; font:700 clamp(1.4rem, 4vw, 1.9rem)/1.3 var(--cond); max-width:34rem; }
+.page-many-worlds .again a { color:#f2e24a; font-weight:700; }
+@media (max-width:640px) {
+  .many-worlds .sheet { padding:0 1rem 1.2rem; } .many-worlds .sheet::before { margin:0 -1rem 1.2rem; } .many-worlds .cover { padding:0; } .many-worlds .words { padding:1rem 1rem 1.2rem; }
+  .many-worlds .tale ol { grid-template-columns:minmax(0,1fr); }
+}
+/* the page round the report */
+.page-many-worlds { --ground:#0b0b10; --card:#1b1b25; --ink:#f4eee0; --soft:#b3ad9f; --line:#34343f; --go:#f2e24a; --game:#e0702e; }
+.page-many-worlds .top { background:#15151d; } .page-many-worlds .brand, .page-many-worlds #history h2, .page-many-worlds #intro h1, .page-many-worlds main > h1 { font-family:Anton, Impact, sans-serif; font-weight:400; text-transform:uppercase; }
+.page-many-worlds .btn:hover:not(:disabled):hover { background:#2a2a37; } .page-many-worlds .btn.go { color:#0b0b10; } .page-many-worlds .btn.go:hover:not(:disabled):hover { background:#ffef6a; }
+.page-many-worlds .notice { color:#20262f; }
+.page-many-worlds .many-worlds { --ink:#0f0f16; --soft:#5c5750; --line:#d5ccb8; } .page-many-worlds .sheet .btn { background:#fff; color:#0f0f16; } .page-many-worlds .sheet .btn:hover:not(:disabled):hover { background:#efe7d4; }
+.page-many-worlds .qr { max-width:190px; }
+@media print {
+  .page-many-worlds { background:#fff; }
+  .many-worlds { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .many-worlds .sheet { background:#fff; padding:0; } .many-worlds .sheet::before { margin:0 0 .8rem; }
+  .many-worlds .went, .many-worlds .tale { break-before:page; } .many-worlds .card, .many-worlds .end { break-inside:avoid; }
+  .many-worlds h1 input, .many-worlds details, .many-worlds .say, .many-worlds .again { display:none; } .many-worlds .printed { display:inline; }
+  .many-worlds .tale ol { grid-template-columns:repeat(2, minmax(0,1fr)); gap:.9rem 1.6rem; } .many-worlds .tale { zoom:.8; } .many-worlds .tale h2 { margin-bottom:.4rem; }
+  .many-worlds .card .pic { width:86%; } .many-worlds .no { margin-top:.3rem; } .many-worlds .ask { margin-bottom:.3rem; } .many-worlds .answers { gap:.25rem; } .many-worlds .answers li { padding:.25rem .6rem; } .many-worlds .end { margin-top:1.4rem; }
+}

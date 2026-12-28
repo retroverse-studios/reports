@@ -1,4 +1,4 @@
-// The small tools the report and the book are drawn with.
+// The small tools the reports and the book are drawn with, for every game.
 export function el(tag, text, cls) {
   const e = document.createElement(tag);
   if (text) e.textContent = text;

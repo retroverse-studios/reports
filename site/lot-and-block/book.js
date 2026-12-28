@@ -2,7 +2,7 @@
 import TILES, { ROADS } from "./tiles.js";
 import { W, H, BW, BH, TREES, WATER } from "./land.js";
 import { ROAD, HOUSE, SHOP, WORKS, POWER, PARK, SAFETY, LEVEE, SCHOOL, HEALTH } from "./city.js";
-import { el, s, text, table, count, and } from "./draw.js";
+import { el, s, text, table, count, and } from "../draw.js";
 
 const NAMES = {                             // each building: its picture, and what one and more of them are called
   [HOUSE]: [["house0", "House lot, still empty", "House lots, still empty"], ["house1", "Cottage", "Cottages"], ["house", "House", "Houses"], ["house3", "Tall house", "Tall houses"]],

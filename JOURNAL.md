@@ -48,3 +48,13 @@ Changed the same evening. Each game has a page in its own look with a list of it
 **Districts.** Michael imagined a middle with roads out to country towns, and asked whether the parts could be told apart. The game has one purse and one count, so the page works the parts out from the map: lots that touch, or are no more than two apart, are one district, and a road makes two of them one. The rule is his: a road is what joins them. An eleventh simulated town, a city with country towns round it, was made to look at. Of forty games played that way 29 went bankrupt, most with only the middle built, so that says more about the program that played than about the idea. Five colours were picked by a program that checks them for colour-blind readers, and every district has its number on the map too.
 
 **Games of 10, 25, 50 and 99 years.** Michael asked for short and long games of *Lot & Block*, and chose the lengths. The code has room for 25 columns, so a column of the charts is two years in a game of 50 and four in one of 99. The page says so, and its story of the town talks of stretches of years and not of years. Two spare bits in the report hold the length. They were 0 in every report made before, and 0 means 25 years, so the old links read as they did: the first eleven simulated towns came out with the same letters. Four more towns were played to look at, one of each new length and one that went bankrupt on the way to year 99.
+
+**Many Worlds.** Michael: "Let's start on the Many Worlds report page." It went the same way as *Lot & Block*: the page first, with simulated runs, and the cartridge after.
+
+A run is decided by the world, its tale (a number from 0 to 255), the difficulty and the answers, so those are all the link carries: six bytes, nine letters. The page has the decks and the rules and plays the run again. The code is 29 squares across, where *Lot & Block*'s is 45.
+
+The catch is that a changed deck would tell an old link another way. So a link also says which edition of the decks it was played with. The page keeps every edition, and a release of the game stops if its decks have changed and the edition has not.
+
+The plan had left open whether to show the answers not taken. The page shows both answers, since the player saw both on the television, but not what the other one would have done. A button shows that, with a word that it gives some of the world away.
+
+The test plays 3,608 runs again and finds every card, bar and ending as the game's own rules have them. Among them are all 66 endings and all 145 cards.

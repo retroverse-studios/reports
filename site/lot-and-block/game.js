@@ -1,7 +1,7 @@
 // Lot & Block's report: the town's charter, its years as charts, its grades as a radar plot, and what happened.
 import { parse, key, letters, SUBJECTS } from "./link.js";
 import { part } from "./city.js";
-import { el, s, text, table, count, and } from "./draw.js";
+import { el, s, text, table, count, and } from "../draw.js";
 import { cover, pages } from "./book.js";
 import TILES from "./tiles.js";
 
