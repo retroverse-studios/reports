@@ -8,6 +8,7 @@ Some people in the Atari 2600 scene would rather not use or support work made wi
 - **The book.** Worked out how to pack a whole town into a code or two, and laid out the book: the cover, the survey map and a page for each block, with the lines that say what a block is like.
 - **The tale.** Worked out how to send a whole run of *Many Worlds* in nine letters, and laid out its booklet: the cover, the four bars as charts, and each card with the answer given.
 - **The gravestone.** Worked out how to send a *Phosphor Deep* hero in one code, and laid out the page: the stone, the floor they fell on, the road and the tally of what they killed. The words cut into the stone were written by a model.
+- **The case file.** Worked out how to send a closed case of *Please Go On* in one code by keeping only the questions that changed something, how to tell which of them the case needed, and the five measures of its radar plot. Laid out the page in the look of each book's year.
 - **The heroes' book.** Planned and wrote *Eight Heroes*, and the study behind it: a program that plays on from moments in the simulated heroes' lives, to see where each was won or lost.
 - **Code.** Wrote the page, the simulator and the small server. The saved list grew from the one in our *NUMERON for the Atari 2600*, which was also written with generative AI models.
 - **Words.** Wrote the page's text and the lines that say how a town went. The page picks those lines by the report's numbers.
@@ -16,18 +17,18 @@ Some people in the Atari 2600 scene would rather not use or support work made wi
 
 ## What Michael Borck did
 
-The idea of reports from the games is his: a certificate for a town, plots of its years, a radar plot, a printout, and the town as a book with a page for each block. So is the gravestone for *Phosphor Deep*. So is a history kept in each player's own browser, to sort, filter, print and archive. He asked whether the simulated heroes could make a book for players to learn from, and that became *Eight Heroes*. He asked for simulated towns first, and for a page of its own for each game.
+The idea of reports from the games is his: a certificate for a town, plots of its years, a radar plot, a printout, and the town as a book with a page for each block. So is the gravestone for *Phosphor Deep*. So is a history kept in each player's own browser, to sort, filter, print and archive. For *Please Go On* he asked for turning points and important questions, a score against the fewest questions needed, and the radar plot. He asked whether the simulated heroes could make a book for players to learn from, and that became *Eight Heroes*. He asked for simulated towns first, and for a page of its own for each game.
 
 He is a long-time watcher of the 2600 scene who makes things with AI. He is not an expert.
 
 ## What AI did not make
 
-The fonts: Anton by Vernon Adams, Barlow by Jeremy Tribby, Rokkitt by Vernon Adams, Courier Prime by Alan Dague-Greene for Quote-Unquote Apps, Press Start 2P by CodeMan38, and VT323 by Peter Hull. Python, Node, and the QR code standard.
+The fonts: Anton by Vernon Adams, Barlow by Jeremy Tribby, Rokkitt by Vernon Adams, Courier Prime by Alan Dague-Greene for Quote-Unquote Apps, Press Start 2P by CodeMan38, VT323 by Peter Hull, IM Fell English by Igino Marini, and Petit Formal Script by Pablo Impallari, Brenda Gallo and Rodrigo Fuenzalida. Python, Node, and the QR code standard.
 
 ## How the work is checked
 
 - Michael checks the work by using it. He does not review the code line by line; the automated checks below do that job.
-- `make test` compares the page's reading of fifteen simulated towns with the games they came from, year by year and lot by lot. The town's codes are given to it in different orders, and each time it must put the same town together. It checks that part of a link is refused, and that saving, deleting and archives work. For *Many Worlds* it plays 3,608 simulated runs again from their links, and compares every card, bar and ending with the game's own rules. For *Phosphor Deep* it reads the links of 427 simulated heroes and compares every number, each floor letter by letter, and what had been seen of it, with the game the hero came from.
+- `make test` compares the page's reading of fifteen simulated towns with the games they came from, year by year and lot by lot. The town's codes are given to it in different orders, and each time it must put the same town together. It checks that part of a link is refused, and that saving, deleting and archives work. For *Many Worlds* it plays 3,608 simulated runs again from their links, and compares every card, bar and ending with the game's own rules. For *Phosphor Deep* it reads the links of 427 simulated heroes and compares every number, each floor letter by letter, and what had been seen of it, with the game the hero came from. For *Please Go On* it plays 1,625 simulated cases again and compares every reply at a turning point, letter for letter, and the words, facts, trust and ending with the game's own engine.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/reports/issues) or send a pull request.
 

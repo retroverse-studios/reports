@@ -93,4 +93,12 @@ One lesson came out smaller than expected. Hurrying home killed two of the eight
 
 **Published.** Michael asked whether it should have a title page, contents and an introduction with its purpose. It should, and it has them now. Live the same day.
 
-**Next.** A report for *Please Go On*. *Last Spur* waits until the changes to that game are finished.
+## Please Go On: the case file, 28 December 2026
+
+*Last Spur* waits until the changes to that game are finished, so *Please Go On* is next. Michael asked what a turning point is in that game, and which questions are the important ones. The engine can answer both. A turning point is a question after which something is different: a new word, more or less trust, something admitted. An important one is a question the case could not have closed without, and the page finds those by playing the case again with each one left out.
+
+That also settled the size. A whole conversation is far too long for a code. The questions that change nothing can go, and the page still works out every reply that mattered, letter for letter.
+
+He then asked for a score against the fewest questions needed, for charts and a radar plot, and for a short report in the game with the code for the long one. The game's solver gave the fewest as 9 or 10. A simulated player did it in 8, by putting two jobs in one question: a word that calms a witness beside the word they are being asked about. The solver never tried that. It does now, and the fewest is 8 or 9.
+
+**Next.** Michael looks at the simulated cases. Then the cartridge: a log of the turning points, the short report on the television, and the code.

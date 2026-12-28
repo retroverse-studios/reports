@@ -1,5 +1,5 @@
 PYPY ?= python3
-.PHONY: show samples towns worlds tales deeps heroes study eight pages test
+.PHONY: show samples towns worlds tales deeps heroes books cases study eight pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -14,6 +14,10 @@ deeps:          ## the rules of Phosphor Deep, from the repo beside this one
 	python3 -B tools/heroes.py rules
 heroes:         ## play the simulated heroes of Phosphor Deep again
 	python3 -B tools/heroes.py
+books:          ## the books of Please Go On, from the repo beside this one
+	python3 -B tools/cases.py books
+cases:          ## close the simulated cases of Please Go On again
+	python3 -B tools/cases.py
 study:          ## what those heroes can teach (PYPY=pypy3 is about ten times faster)
 	$(PYPY) tools/study.py heroes
 	$(PYPY) tools/study.py others
@@ -22,7 +26,8 @@ eight:          ## the simulated heroes as a book for the game's own site
 	python3 -B tools/eight.py
 pages:          ## AI-USE.md as a page of the site
 	node ../landing-kit/pages.mjs
-test: samples tales heroes
+test: samples tales heroes cases
 	node tests/test.mjs
 	node tests/tales.mjs
 	node tests/heroes.mjs
+	node tests/cases.mjs
