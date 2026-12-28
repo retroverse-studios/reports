@@ -62,3 +62,15 @@ The test plays 3,608 runs again and finds every card, bar and ending as the game
 **His answer, and the cartridge.** Michael: "Reports look good. Yes, start on the cartridge making the code." Build 0.5 of *Many Worlds* does it the same day. It keeps the answers in two bytes, and pushing right at an ending draws the code. The code was small enough to be drawn as the Fortune Machines draw theirs, with squares as big as the screen allows, so the way of making it came from *HEXON*. The test plays two runs of each world and compares the code at each ending with the one this repo's tool makes, square for square.
 
 **He tried it.** "That works. I am impressed that the big squares QR code had enough data." It has enough because the code does not carry the tale, only the nine letters needed to play it again. Published the same day.
+
+**Phosphor Deep.** Michael: "Let's do Phosphor Deep." He had just finished the game's colours. The plan had said a gravestone, with how deep and what killed you. The page came first again, with simulated heroes, and the cartridge will follow.
+
+A dungeon is drawn from seeds, so a link can carry the seeds, and the page makes the floors again as the cartridge does. So the page can show the floor where the hero fell, only as far as they had seen it. A button shows the rest: the potion in the next room, and what was asleep there. The six dungeons on the road never change, so the button warns about those. The Phosphor Deep is new every time, so its floors are drawn as a keepsake, since nobody will walk them again.
+
+The link is 48 to 96 letters, too many for the big squares, so this one uses the fine code of *Lot & Block*. A password holds the hero but not the adventure, so a report after CONTINUE says "since your last password".
+
+A program had to play whole adventures to have something to show. The first one walked into the same sleeping zombie every time. It learned to leave rooms alone when what sleeps there would likely kill it. Then the rested heroes never died on the way back up, so some of them now hurry home, and those make the sadder stones.
+
+The test reads 424 links and draws 2,101 floors, letter for letter as the game makes them.
+
+**Next.** Michael to say what he thinks of the page. Then the cartridge makes the code.

@@ -4,9 +4,11 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 **The pages:** https://reports.retroverse.studio/
 
-**Status, 2026-12-28:** two games have a page. The first is [*Lot & Block*](https://reports.retroverse.studio/lot-and-block/), with [fifteen towns played by a program](https://reports.retroverse.studio/lot-and-block/samples.html). The cartridge on the game's page makes the report's code, and then codes for the town itself, which the page shows as a book with a page for each block. A town in several parts gets a page of its districts, each with its own colour and count. A game can be 10, 25, 50 or 99 years, and in the long ones a column of the charts is two years or four. What a link holds, byte by byte, is in that repo: `grow-test/tools/report.py` and `city.py`.
+**Status, 2026-12-28:** three games have a page. The first is [*Lot & Block*](https://reports.retroverse.studio/lot-and-block/), with [fifteen towns played by a program](https://reports.retroverse.studio/lot-and-block/samples.html). The cartridge on the game's page makes the report's code, and then codes for the town itself, which the page shows as a book with a page for each block. A town in several parts gets a page of its districts, each with its own colour and count. A game can be 10, 25, 50 or 99 years, and in the long ones a column of the charts is two years or four. What a link holds, byte by byte, is in that repo: `grow-test/tools/report.py` and `city.py`.
 
 [*Many Worlds*](https://reports.retroverse.studio/many-worlds/) has its page too, with [eight tales played by a program](https://reports.retroverse.studio/many-worlds/samples.html). Its cartridge draws the code when a run has ended and the joystick is pushed right. A link there is nine letters: the page has the cartridge's decks and rules, plays the run again from the player's answers, and tells it as a booklet. What the letters hold is in that repo's `tools/report.py`.
+
+[*Phosphor Deep*](https://reports.retroverse.studio/phosphor-deep/) has a page to look at, with [eight heroes played by a program](https://reports.retroverse.studio/phosphor-deep/samples.html). A dead hero gets a gravestone, the floor they fell on as far as they had seen it, and the password to go back with. The cartridge does not make the code yet. What a link holds is in that repo's `tools/report.py`.
 
 ## See it
 
@@ -16,11 +18,13 @@ make samples  play the simulated towns again
 make towns    make the book of the simulated towns, Ten Towns, for the game's own site
 make worlds   fetch the decks of Many Worlds, when that game has a new edition of them
 make tales    play the simulated tales of Many Worlds again
+make deeps    fetch the rules of Phosphor Deep, when that game has a new edition of them
+make heroes   play the simulated heroes of Phosphor Deep again
 make pages    make the site's page of AI-USE.md again, with the studio's landing kit
 make test     check the links and the history
 ```
 
-`make show` needs only Python. The rest need the `lot-and-block` and `many-worlds` repos beside this one, whose rules play the towns and the tales, and `make test` needs Node as well.
+`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds` and `phosphor-deep` repos beside this one, whose rules play the towns, the tales and the heroes, and `make test` needs Node as well.
 
 ## How it is put together
 
@@ -29,10 +33,12 @@ make test     check the links and the history
 | `site/index.html` | The front door. The codes on the television open this short address, and the first letter after the `#` says which game's page to go on to |
 | `site/lot-and-block/` | *Lot & Block*'s page: what its link holds, its charts, its words and its look. `land.js` draws the bare land from its number, `city.js` unpacks the town, and `book.js` makes the book |
 | `site/many-worlds/` | *Many Worlds*' page. `link.js` has the game's rules, and `edition-1.js` its decks: the words, effects and pictures. A link says which edition it was played with, and an edition is never changed, so an old tale reads the same after the decks do |
+| `site/phosphor-deep/` | *Phosphor Deep*'s page. `link.js` makes a floor from its seed as the cartridge does, and `edition-1.js` has the game's tables, its chart and its letters. The same rule holds: an edition is never changed |
 | `site/shell.js`, `site/shell.css`, `site/draw.js` | What every game's page shares: open, save, print, sort, archive |
 | `site/history.js` | The saved games, in the browser's own storage. Each game has a list of its own |
 | `tools/towns.py` | Makes [Ten Towns](https://lot-and-block.retroverse.studio/towns.html), a page and a PDF in the `lot-and-block` repo, from the same drawing code |
 | `tools/worlds.py`, `tools/tales.py` | Fetch the decks of *Many Worlds*, and play its simulated tales |
+| `tools/heroes.py` | Fetches the rules of *Phosphor Deep*, and plays its simulated heroes |
 | `tools/simulate.py`, `tools/serve.py`, `tools/tiles.py` | The simulated towns, a small server to show the site, and the game's pictures for the page |
 
 One short address for every cartridge leaves the most room in the code, and a fix to the shared part reaches every game.

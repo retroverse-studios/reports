@@ -1,4 +1,4 @@
-.PHONY: show samples towns worlds tales pages test
+.PHONY: show samples towns worlds tales deeps heroes pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -9,8 +9,13 @@ worlds:         ## the decks of Many Worlds, from the repo beside this one
 	python3 -B tools/worlds.py
 tales:          ## play the simulated tales of Many Worlds again
 	python3 -B tools/tales.py
+deeps:          ## the rules of Phosphor Deep, from the repo beside this one
+	python3 -B tools/heroes.py rules
+heroes:         ## play the simulated heroes of Phosphor Deep again
+	python3 -B tools/heroes.py
 pages:          ## AI-USE.md as a page of the site
 	node ../landing-kit/pages.mjs
-test: samples tales
+test: samples tales heroes
 	node tests/test.mjs
 	node tests/tales.mjs
+	node tests/heroes.mjs

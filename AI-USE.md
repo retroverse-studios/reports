@@ -7,25 +7,26 @@ Some people in the Atari 2600 scene would rather not use or support work made wi
 - **Design.** Proposed one short address for all the games. Laid out the report and what a link holds.
 - **The book.** Worked out how to pack a whole town into a code or two, and laid out the book: the cover, the survey map and a page for each block, with the lines that say what a block is like.
 - **The tale.** Worked out how to send a whole run of *Many Worlds* in nine letters, and laid out its booklet: the cover, the four bars as charts, and each card with the answer given.
+- **The gravestone.** Worked out how to send a *Phosphor Deep* hero in one code, and laid out the page: the stone, the floor they fell on, the road and the tally of what they killed. The words cut into the stone were written by a model.
 - **Code.** Wrote the page, the simulator and the small server. The saved list grew from the one in our *NUMERON for the Atari 2600*, which was also written with generative AI models.
 - **Words.** Wrote the page's text and the lines that say how a town went. The page picks those lines by the report's numbers.
-- **Look.** Chose the page's layout and colours. The building pictures are *Lot & Block*'s own, which a model drew as shapes in a script. The card pictures are *Many Worlds*' own, made the same way, and the paintings on its covers came from a generative image model on Michael's own machine.
+- **Look.** Chose the page's layout and colours. The building pictures are *Lot & Block*'s own, which a model drew as shapes in a script. The card pictures are *Many Worlds*' own, made the same way, and the paintings on its covers came from a generative image model on Michael's own machine. *Phosphor Deep*'s letters and chart are the game's own, and the scene with the stone is drawn by a script a model wrote.
 - **Tests.** Wrote the checks described below.
 
 ## What Michael Borck did
 
-The idea of reports from the games is his: a certificate for a town, plots of its years, a radar plot, a printout, and the town as a book with a page for each block. So is a history kept in each player's own browser, to sort, filter, print and archive. He asked for simulated towns first, and for a page of its own for each game.
+The idea of reports from the games is his: a certificate for a town, plots of its years, a radar plot, a printout, and the town as a book with a page for each block. So is the gravestone for *Phosphor Deep*. So is a history kept in each player's own browser, to sort, filter, print and archive. He asked for simulated towns first, and for a page of its own for each game.
 
 He is a long-time watcher of the 2600 scene who makes things with AI. He is not an expert.
 
 ## What AI did not make
 
-The fonts: Anton by Vernon Adams, Barlow by Jeremy Tribby, Rokkitt by Vernon Adams, and Courier Prime by Alan Dague-Greene for Quote-Unquote Apps. Python, Node, and the QR code standard.
+The fonts: Anton by Vernon Adams, Barlow by Jeremy Tribby, Rokkitt by Vernon Adams, Courier Prime by Alan Dague-Greene for Quote-Unquote Apps, Press Start 2P by CodeMan38, and VT323 by Peter Hull. Python, Node, and the QR code standard.
 
 ## How the work is checked
 
 - Michael checks the work by using it. He does not review the code line by line; the automated checks below do that job.
-- `make test` compares the page's reading of fifteen simulated towns with the games they came from, year by year and lot by lot. The town's codes are given to it in different orders, and each time it must put the same town together. It checks that part of a link is refused, and that saving, deleting and archives work. For *Many Worlds* it plays 3,608 simulated runs again from their links, and compares every card, bar and ending with the game's own rules.
+- `make test` compares the page's reading of fifteen simulated towns with the games they came from, year by year and lot by lot. The town's codes are given to it in different orders, and each time it must put the same town together. It checks that part of a link is refused, and that saving, deleting and archives work. For *Many Worlds* it plays 3,608 simulated runs again from their links, and compares every card, bar and ending with the game's own rules. For *Phosphor Deep* it reads the links of 424 simulated heroes and compares every number, and each floor letter by letter, with the game the hero came from.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/reports/issues) or send a pull request.
 

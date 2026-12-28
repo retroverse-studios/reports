@@ -1,0 +1,57 @@
+/* Phosphor Deep's own look: the terminal of its web page, glowing on black, and black on white to print. */
+.phosphor-deep, .page-phosphor-deep { --green:#6fd26f; --amber:#e0b252; --red:#e8685a; --white:#f3f6f0; --body:#c4d4c6; --dim:#8fa594; --night:#050805; --sheet:#0b120d; --line:#24352a; --head:'Press Start 2P', monospace; --term:'VT323', 'Courier New', monospace; }
+.phosphor-deep { color:var(--body); font:400 1.42rem/1.35 var(--term); }
+.phosphor-deep .sheet { background:var(--sheet); border:1px solid var(--line); padding:1.6rem 1.8rem; margin:0 0 1.2rem; }
+.phosphor-deep h2 { font:400 1.05rem/1.6 var(--head); color:var(--amber); margin:0 0 1rem; }
+.phosphor-deep p { margin:0 0 .7rem; max-width:46rem; } .phosphor-deep .small { font-size:1.2rem; color:var(--dim); margin:0; flex:1 1 16rem; }
+.phosphor-deep .printed { display:none; }
+
+/* the front: every size goes by the picture's height, so the words stay on the stone */
+.phosphor-deep .front { position:relative; aspect-ratio:112 / 76; overflow:hidden; margin:0 0 1.2rem; container-type:size; border:1px solid var(--line); background:#05070a; }
+.phosphor-deep .front svg { position:absolute; inset:0; width:100%; height:100%; shape-rendering:crispEdges; }
+.phosphor-deep .face { position:absolute; left:50%; top:16cqh; transform:translateX(-50%); width:64cqh; height:62cqh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.5cqh; text-align:center; color:#18201a; }
+.phosphor-deep .face p { margin:0; font-size:5.5cqh; line-height:1.05; max-width:none; }
+.phosphor-deep .face .over { font:400 2.9cqh/1.4 var(--head); text-transform:uppercase; } .phosphor-deep .face .by { font-size:6.6cqh; }
+.phosphor-deep .face .stat { font-size:5cqh; white-space:pre; } .phosphor-deep .face .last { font-size:5.2cqh; border-top:.5cqh solid currentColor; padding-top:1.4cqh; }
+.phosphor-deep .face h1 { margin:0; width:100%; font:400 4.4cqh/1.4 var(--head); }
+.phosphor-deep h1 input { font:inherit; color:inherit; background:none; border:0; border-bottom:.4cqh dashed rgba(0,0,0,.45); width:100%; text-align:center; padding:0 0 .8cqh; border-radius:0; text-overflow:ellipsis; } .phosphor-deep h1 input::placeholder { color:#18201a; opacity:.72; }
+.phosphor-deep .map .face { color:#fff2dc; top:12cqh; } .phosphor-deep .map h1 input::placeholder { color:#fff2dc; opacity:.85; } .phosphor-deep .map h1 input { border-color:rgba(255,255,255,.5); }
+
+.phosphor-deep .story { margin:0; padding:0; list-style:none; } .phosphor-deep .story li { position:relative; margin:.45rem 0; padding-left:1.4rem; max-width:48rem; } .phosphor-deep .story li::before { content:">"; position:absolute; left:0; color:var(--amber); }
+.phosphor-deep .pass { border-color:var(--amber); } .phosphor-deep .code { font:400 clamp(1.3rem, 6vw, 2.4rem)/1.4 var(--head); color:var(--white); letter-spacing:.06em; margin:.2rem 0 .9rem; }
+
+.phosphor-deep .floor, .phosphor-deep .chart { display:block; width:100%; height:auto; background:var(--night); border:1px solid var(--line); shape-rendering:crispEdges; }
+.phosphor-deep .heat0 { --glow:var(--green); } .phosphor-deep .heat1 { --glow:var(--amber); } .phosphor-deep .heat2 { --glow:var(--red); } .phosphor-deep .heat3 { --glow:var(--red); }
+.phosphor-deep .seen { fill:var(--glow); } .phosphor-deep .thing { fill:var(--white); } .phosphor-deep .me { fill:#fff; } .phosphor-deep .foe { fill:#ffef6a; }
+.phosphor-deep .dark { display:none; fill:var(--glow); opacity:.42; } .phosphor-deep .dark.thing, .phosphor-deep .dark.beast { fill:var(--white); opacity:.75; } .phosphor-deep .whole .dark { display:inline; }
+.phosphor-deep .ground .tools { margin:1rem 0 0; align-items:center; }
+.phosphor-deep .land0 { fill:var(--green); } .phosphor-deep .land1 { fill:var(--amber); } .phosphor-deep .land2 { fill:var(--red); } .phosphor-deep .flag { fill:var(--white); }
+
+.phosphor-deep .legs { list-style:none; margin:1.2rem 0 0; padding:0; display:grid; gap:.8rem; }
+.phosphor-deep .legs li { display:grid; grid-template-columns:minmax(0,1fr) 6.6rem; gap:.1rem 1rem; align-items:center; }
+.phosphor-deep .legs b { font-weight:400; color:var(--white); font-size:1.55rem; grid-column:1; } .phosphor-deep .legs span { grid-column:1; grid-row:2; color:var(--dim); } .phosphor-deep .legs i { display:block; height:10px; background:var(--glow); grid-column:1; grid-row:3; } .phosphor-deep .legs em { grid-column:2; grid-row:3; font-style:normal; white-space:nowrap; line-height:1; }
+.phosphor-deep .deep ol { list-style:none; margin:1rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1rem; } .phosphor-deep .deep li span { display:block; font-size:1.2rem; color:var(--dim); margin-top:.2rem; } .phosphor-deep .deep .end span { color:var(--white); } .phosphor-deep .deep .end .floor { border-color:var(--white); }
+.phosphor-deep .killed ul { list-style:none; margin:.6rem 0 0; padding:0; } .phosphor-deep .killed li { display:grid; grid-template-columns:8.5rem 3.5rem minmax(0,1fr); gap:.2rem .8rem; padding:.35rem 0; border-top:1px solid var(--line); }
+.phosphor-deep .killed b { font-weight:400; color:var(--white); } .phosphor-deep .killed em { font-style:normal; text-align:right; } .phosphor-deep .tally { color:var(--green); overflow-wrap:anywhere; line-height:1.1; padding-top:.15rem; }
+.phosphor-deep .again a { color:var(--amber); }
+@media (max-width:640px) {
+  .phosphor-deep .front { aspect-ratio:66 / 76; } .phosphor-deep .sheet { padding:1.2rem 1rem; } .phosphor-deep .deep ol { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .phosphor-deep .killed li { grid-template-columns:minmax(0,1fr) auto; } .phosphor-deep .tally { grid-column:1 / -1; }
+}
+@media (max-width:640px) { .page-phosphor-deep .brand { font-size:.62rem; } .page-phosphor-deep .top nav a { font-size:1.2rem; white-space:nowrap; } }
+/* the page round the report */
+.page-phosphor-deep { --ground:#060a07; --card:#0f1812; --ink:#dbe7dd; --soft:#9db3a2; --line:#24352a; --go:#e0b252; --game:#6fd26f; font:400 1.42rem/1.35 var(--term); }
+.page-phosphor-deep .top { background:#0b120d; border-bottom:1px solid var(--line); } .page-phosphor-deep .brand { font:400 .85rem/1.5 var(--head); color:var(--green); }
+.page-phosphor-deep #history h2, .page-phosphor-deep #intro h1, .page-phosphor-deep main > h1 { font:400 1.2rem/1.6 var(--head); color:var(--amber); }
+.page-phosphor-deep .btn, .page-phosphor-deep select { font:400 1.3rem/1.1 var(--term); border-radius:0; } .page-phosphor-deep .btn:hover:not(:disabled):hover { background:#1a2a1f; } .page-phosphor-deep .btn.go { color:#060a07; } .page-phosphor-deep .btn.go:hover:not(:disabled):hover { background:#f5cd78; }
+.page-phosphor-deep .notice { background:#1d1808; border-color:var(--amber); color:var(--amber); border-radius:0; } .page-phosphor-deep .bests div, .page-phosphor-deep .samples li, .page-phosphor-deep #list li { border-radius:0; } .page-phosphor-deep .bests b { font:400 1.9rem/1.2 var(--term); color:var(--white); }
+.page-phosphor-deep .small, .page-phosphor-deep .bests span, .page-phosphor-deep #list span, .page-phosphor-deep .filters label { font-size:1.2rem; }
+@media print {
+  .page-phosphor-deep { background:#fff; }
+  .phosphor-deep { --green:#1f6b30; --amber:#8a5a00; --red:#a3271b; --white:#000; --body:#111; --dim:#444; --night:#fff; --sheet:#fff; --line:#bbb; font-size:13pt; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .phosphor-deep .sheet { border:0; padding:0; margin:0 0 1.1rem; break-inside:avoid; } .phosphor-deep .front { aspect-ratio:112 / 76; }
+  .phosphor-deep h1 input, .phosphor-deep .ground .tools, .phosphor-deep .again { display:none; } .phosphor-deep .printed { display:inline; }
+  .phosphor-deep .me { fill:#000; } .phosphor-deep .foe { fill:#a3271b; } .phosphor-deep .whole .dark { opacity:.55; }
+  .phosphor-deep .deep ol { grid-template-columns:repeat(3, 31%); gap:.8rem 3%; } .phosphor-deep .legs { grid-template-columns:1fr 1fr; gap:.5rem 2rem; } .phosphor-deep .legs li { break-inside:avoid; grid-template-columns:minmax(0,1fr) 5.6rem; }
+  .phosphor-deep .ground .floor { width:80%; } .phosphor-deep .road .chart { width:80%; }
+}
