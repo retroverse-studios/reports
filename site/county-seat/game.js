@@ -92,7 +92,7 @@ export function notes(r) {                  // what is worth another look: [how 
 
 // ---------------------------------------------------------------- the pictures
 const block = (rows, x, y, w, h, cls) => s("path", { class: cls, d: rows.flatMap((v, j) => [0, 1, 2].filter((i) => (v >> i) & 1).map((i) => `M${x + i * w} ${y + j * h}h${w}v${h}h-${w}z`)).join("") });
-function board(r, lots, took, words) {
+export function board(r, lots, took, words) {
   const A = 46, B = 42, g = s("svg", { viewBox: `0 0 ${W * A} ${H * B}`, class: "board", role: "img", "aria-label": words }), off = lots.some((v) => v.kind === null) ? new Set() : cutOff(lots);
   for (let i = 0; i < LOTS; i++) {
     const x = (i % W) * A, y = Math.floor(i / W) * B, v = lots[i], land = r.land[i], cell = s("g", { transform: `translate(${x} ${y})` }), names = [];

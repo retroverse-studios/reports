@@ -32,6 +32,8 @@ make study    play on from hundreds of moments in their lives, and thousands of 
 make eight    make the book of the simulated heroes, Eight Heroes, for the game's own site
 make lands    fetch the lands of County Seat, when that game has a new edition of them
 make counties play the simulated games of County Seat again
+make countystudy  work out what those games can teach
+make eightcounties   make them a book, as a draft in build/
 make pages    make the site's page of AI-USE.md again, with the studio's landing kit
 make test     check the links and the history
 ```
@@ -56,6 +58,7 @@ make test     check the links and the history
 | `tools/cases.py` | Fetches the books of *Please Go On*, and closes its simulated cases |
 | `tools/asking.py`, `tools/eightcases.py` | How far each case was from closed after every question, and which habits of asking help, by playing thousands more. Then [*Eight Cases*](https://please-go-on.retroverse.studio/eight-cases.html), the book about them, a page and a PDF in the `please-go-on` repo |
 | `tools/counties.py` | Fetches the lands of *County Seat*, and plays its simulated games |
+| `tools/county_study.py`, `tools/county_words.py`, `tools/eightcounties.py` | Each town's chance of winning through each simulated game, what one change would have done, and what each habit is worth, by playing thousands more. Then *Eight Counties*, the book about them, which is not published yet |
 | `tools/study.py`, `tools/eight.py` | Find where each simulated hero was won or lost, and make [Eight Heroes](https://phosphor-deep.retroverse.studio/heroes.html), a page and a PDF in the `phosphor-deep` repo |
 | `tools/simulate.py`, `tools/serve.py`, `tools/tiles.py` | The simulated towns, a small server to show the site, and the game's pictures for the page |
 

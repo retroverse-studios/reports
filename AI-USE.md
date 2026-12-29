@@ -11,6 +11,7 @@ Some people in the Atari 2600 scene would rather not use or support work made wi
 - **The case file.** Worked out how to send a closed case of *Please Go On* in one code by keeping only the questions that changed something, how to tell which of them the case needed, and the five measures of its radar plot. Laid out the page in the look of each book's year.
 - **The county paper.** Worked out how to send a game of *County Seat* in one code, and what to leave out when a long one does not fit. Laid out the page: the lead month by month, the board at the turn, the six measures of its radar plot, and the lines on what is worth another look.
 - **The study book of cases.** Wrote *Eight Cases*, and the programs that measure what it says: how many sentences each case was from closed after every question, and 5,000 more cases asked by habit alone.
+- **The study book of counties.** Wrote *Eight Counties*, which is not published yet, and the programs that measure what it says: each town's chance of winning every ten months, what one change would have done, and what each habit is worth.
 - **The heroes' book.** Planned and wrote *Eight Heroes*, and the study behind it: a program that plays on from moments in the simulated heroes' lives, to see where each was won or lost.
 - **Code.** Wrote the page, the simulator and the small server. The saved list grew from the one in our *NUMERON for the Atari 2600*, which was also written with generative AI models.
 - **Words.** Wrote the page's text and the lines that say how a town went. The page picks those lines by the report's numbers.
@@ -19,7 +20,7 @@ Some people in the Atari 2600 scene would rather not use or support work made wi
 
 ## What Michael Borck did
 
-The idea of reports from the games is his: a certificate for a town, plots of its years, a radar plot, a printout, and the town as a book with a page for each block. So is the gravestone for *Phosphor Deep*. So is a history kept in each player's own browser, to sort, filter, print and archive. For *Please Go On* he asked for turning points and important questions, a score against the fewest questions needed, and the radar plot. For *County Seat* he saw that the game already kept its turning point, and wanted a report to analyse afterwards. He asked whether the simulated heroes could make a book for players to learn from, and that became *Eight Heroes*. He asked for simulated towns first, and for a page of its own for each game.
+The idea of reports from the games is his: a certificate for a town, plots of its years, a radar plot, a printout, and the town as a book with a page for each block. So is the gravestone for *Phosphor Deep*. So is a history kept in each player's own browser, to sort, filter, print and archive. For *Please Go On* he asked for turning points and important questions, a score against the fewest questions needed, and the radar plot. For *County Seat* he saw that the game already kept its turning point, and wanted a report to analyse afterwards. He asked whether the simulated heroes could make a book for players to learn from, and that became *Eight Heroes*. He asked for the same from *County Seat*, as a book of tactics and strategy. He asked for simulated towns first, and for a page of its own for each game.
 
 He is a long-time watcher of the 2600 scene who makes things with AI. He is not an expert.
 

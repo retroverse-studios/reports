@@ -121,4 +121,16 @@ Michael asked which other games might gain from a report, "not trying to add jus
 
 **A mistake seen on the page.** One simulated game was won in the last month. The headline gave the winner three crossroads and the table gave two, because the page took a crossroads that changed hands in the final month as not yet held. It is right now, and tested.
 
-**Next.** Michael looks at the page. Then the cartridge makes the code.
+**What a long game leaves out.** Michael is happy for a long game to lose detail "so long as that is mentioned somewhere". The page said so for the buildings but not for the rarer cases. Now the front page of a report lists whatever was left out, and the test checks that it does.
+
+**Eight Counties.** Michael asked for the eight games as "a tactical and strategic study reference". The question for each chapter is when the game was really won. A program goes back to every tenth month and lets the same two players finish it 100 times. In all eight the game was as good as won before the lead changed for the last time, in one of them 115 months before.
+
+Some first guesses were wrong, and measuring showed it:
+
+- In the first game blue had shut itself out of an empty corner with two shops. That looked like the reason it lost. Opened up, it still won only 2 games in 100. The reason was yellow's open land: with water there instead, yellow went from winning every time to never.
+- Turning idle shops and works into houses looked like a good habit. Done all game it won 30 games in 100. Left to the last ten months it won 61, one of the best habits tried.
+- The poor player with $99 looked as if it should have bought works. That hardly helped. A quicker hand did.
+
+The strongest result is one the manual gives a single paragraph: a player who never rallies wins 18 in 100. The book checks each claim against the games when it is built, and that stopped four loose sentences.
+
+**Next.** Michael looks at the book. Then the cartridge makes the code.
