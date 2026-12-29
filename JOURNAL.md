@@ -133,4 +133,4 @@ Some first guesses were wrong, and measuring showed it:
 
 The strongest result is one the manual gives a single paragraph: a player who never rallies wins 18 in 100. The book checks each claim against the games when it is built, and that stopped four loose sentences.
 
-**Next.** Michael looks at the book. Then the cartridge makes the code.
+**Published.** "Yes happy with book and report page." *Eight Counties* went on the game's page the same day. The cartridge's code is next.
