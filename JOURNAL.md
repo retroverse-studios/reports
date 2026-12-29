@@ -133,4 +133,10 @@ Some first guesses were wrong, and measuring showed it:
 
 The strongest result is one the manual gives a single paragraph: a player who never rallies wins 18 in 100. The book checks each claim against the games when it is built, and that stopped four loose sentences.
 
-**Published.** "Yes happy with book and report page." *Eight Counties* went on the game's page the same day. The cartridge's code is next.
+**Published.** "Yes happy with book and report page." *Eight Counties* went on the game's page the same day. The cartridge's code came next.
+
+**The County Seat cartridge makes the code.** It comes after the turn's page and before the game shown again, one more press of fire. Still 32K. Two slices of code came from *Please Go On*. The packing is new, because here a report can be too long: the console writes it, counts the letters, and begins again with more left out until it fits. It takes about five seconds.
+
+Three mistakes, all found by comparing with the Python version: a letter's number over 128 taken for a negative one, squares written to the wrong bank of RAM, and a piece of work that could run past its time. Five whole games and 60 made-up endings then agreed in every square. A code drawn by a second emulator was read by a QR reader and opened the right game here.
+
+**Next.** Michael tries it with his phone. Then the ROM goes on the game's page, and the manual says how, and that a long game loses detail.
