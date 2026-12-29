@@ -11,3 +11,5 @@
 @font-face { font-family:'VT323'; font-weight:400; font-display:swap; src:url(vt323-400-latin.woff2) format('woff2'); }
 @font-face { font-family:'IM Fell English'; font-weight:400; font-display:swap; src:url(imfellenglish-400-latin.woff2) format('woff2'); }
 @font-face { font-family:'Petit Formal Script'; font-weight:400; font-display:swap; src:url(petitformalscript-400-latin.woff2) format('woff2'); }
+@font-face { font-family:'Spectral'; font-weight:400; font-display:swap; src:url(spectral-400-latin.woff2) format('woff2'); }
+@font-face { font-family:'Spectral'; font-weight:700; font-display:swap; src:url(spectral-700-latin.woff2) format('woff2'); }

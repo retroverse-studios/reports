@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="shell.css">
 <script>
 // The code on the television opens this short address. The first letter after the # says which game it is from.
-const GAMES = { A: "lot-and-block", B: "many-worlds", C: "phosphor-deep", D: "please-go-on", E: "county-seat" }, code = location.hash.slice(1);
+const GAMES = { A: "lot-and-block", B: "many-worlds", C: "phosphor-deep", D: "please-go-on", E: "county-seat", F: "stake-and-claim" }, code = location.hash.slice(1);
 if (/^[A-Z][\w.-]{7,}$/.test(code) && Object.hasOwn(GAMES, code[0])) location.replace(GAMES[code[0]] + "/#" + code);
 </script>
 </head>

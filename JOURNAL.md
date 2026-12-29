@@ -143,4 +143,12 @@ Three mistakes, all found by comparing with the Python version: a letter's numbe
 
 **Tried and published.** Michael scanned a code with his phone and it opened the report. The ROM went on the game's page the same day. The manual says how to get the report, how to concede, and that a long game loses detail.
 
-**Next.** *Stake & Claim*, the same way: the page first, with simulated games, and the cartridge after.
+**Stake & Claim, every move.** The same way again: the page first, with simulated games, and the cartridge after. The idea on the list was "the same as County Seat, and a page of history".
+
+*County Seat* runs in real time, so its report is samples. *Stake & Claim* takes turns, one action each and 40 at most, and that changes what a code can hold. A turn is what was done and to which square: 241 choices, so one byte. A look round is six bits more. The worry was the longest game. No square beside one looked at can be looked at again, so on 48 squares there is room for only 12 looks each, and the longest game there could ever be is 176 letters of the 183 there is room for. So nothing is left out, and the page plays the game again.
+
+That gave a map to step through or let run, with a choice of the whole land or what each side had seen at the time. The words come from the rules, not from guesses. In one simulated game the rival came to stand beside the home on turn 17 and took it on turn 18. The page says that in between there was an answer: the square could have been taken back for 12 gold, there were 48, and the turn went on a claim at the other end of the land. In another, the losing player could have taken the rival's home eleven turns before losing their own.
+
+**A fault it found in the cartridge.** The cartridge's report card says NEVER IDLE to a player who ended three turns with nothing done and the store to pay for something. It does not ask whether there was anything to do. In 248 simulated games it gave that tip 125 times, and 43 of those players had fewer than three turns they could have used. The page's own notes ask. The cartridge's card should too.
+
+**Next.** Michael to say what he thinks of the page. Then the cartridge makes the code.
