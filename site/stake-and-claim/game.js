@@ -79,7 +79,7 @@ export function turnStory(r) {
     out.push(`After that it was a matter of gold. The home cost ${price} on turn ${end.turn}, and ${who(r, w)} had ${end.before.gold[w]}.${near ? ` Each square beside it that was still ${its} put 3 on the price, and there ${near === 1 ? "was one" : `were ${near}`}.` : ` No square beside it was ${its} by then, or the price would have been higher.`}`);
     const theirs = r.steps.map((x, i) => ({ x, i })).filter(({ x }) => x.p === l), during = theirs.filter(({ i }) => i > t.at);
     const back = during.filter(({ x }) => by(x).length === 1 && x.at !== by(x)[0] && r.X.can(x.before, l, ATTACK, by(x)[0])).at(-1);
-    if (back) { const x = back.x, i = by(x)[0]; out.push(`There was an answer. On turn ${x.turn} ${rival} could have taken ${square(i)} back: it cost ${r.X.attackCost(x.before, l, i)} gold, and ${rival} had ${x.before.gold[l]}. ${Who(r, l)} ${told(r, x, 2)} instead.`); }
+    if (back) { const x = back.x, i = by(x)[0]; out.push(`There was something to try. On turn ${x.turn} ${rival} could have taken ${square(i)} back: it cost ${r.X.attackCost(x.before, l, i)} gold, and ${rival} had ${x.before.gold[l]}. ${Who(r, l)} ${told(r, x, 2)} instead.`); }
     if (!(v.lost === FORT)) {
       const could = theirs.filter(({ x }) => x.what !== 4 && !beside[home].some((i) => x.before.own[i] === l + 1 && x.before.up[i] === FORT) && beside[home].some((i) => r.X.can(x.before, l, 4, i))).at(-1);
       if (could) out.push(`A home cannot be taken while a fort of its own stands beside it. ${Who(r, l)} could last have built one on turn ${could.x.turn}, and ${told(r, could.x, 2)} instead.`);

@@ -151,4 +151,22 @@ That gave a map to step through or let run, with a choice of the whole land or w
 
 **A fault it found in the cartridge.** The cartridge's report card says NEVER IDLE to a player who ended three turns with nothing done and the store to pay for something. It does not ask whether there was anything to do. In 248 simulated games it gave that tip 125 times, and 42 of those players had fewer than three turns they could have used. The page's own notes ask. The cartridge's card should too.
 
-**Next.** Michael to say what he thinks of the page. Then the cartridge makes the code.
+**"That looks great."** Michael's word on the page, and with it two requests: the eight games as a book of tactics and strategy, and the cartridge to make the code.
+
+**The cartridge.** *Stake & Claim* had half its 32K empty, so nothing had to grow but the fixed part, which had 15 bytes left. Six copies of one ending became one, and that paid for the rest. The console keeps two bytes for each turn, what was looked at and what was done, and the report is those bytes and nothing worked out. The code's screen, the message and the correction came over from *County Seat*. After a game there is the same menu: report card, QR code, new game.
+
+The NEVER IDLE fault is put right in the same build. When a turn ends with nothing done, the rules are asked whether anything could have been, a few squares a frame. The page uses the same rule.
+
+Twelve whole games and 36 that nobody would play agreed with the Python in every letter and square. One test kept failing on every second game, and that was a real fault: RESET did nothing on the menu, nor had it ever on the settings page. It goes to the title now.
+
+**The book: *Eight Realms*.** The same method as *Eight Counties*: finish each game hundreds of times from every turn, then change one thing. *Stake & Claim* plays fast in Python, so there could be more of everything. What it turned up:
+
+- The page's advice on the first game was wrong. It said there was an answer, to take a square back for 12 gold. Tried 200 times, it never once saved the game. The page now says there was something to try. What did win, every time, was to walk to the other home first.
+- In the game settled by the stores, the losing side built a mine with its last move. There were 59 things it could have done. The 48 that built something lost, and the 11 others, doing nothing among them, won.
+- One fort on the square across the corner from a home guards both squares beside it. In one lost game it took red from 0 chances in 100 to 95.
+- Forts all along the border are the worst habit of all, at 9 wins in 100. Mines before farms is the best single one, at 62.
+- In a one-player game the second player is the cartridge's own rival, so telling it to play in another style did nothing at all. The first results for blue that said "no change" were that mistake.
+
+The check that holds the words to the games stopped the book twice, over an income and a count of empty squares.
+
+**Next.** Michael to look at the book and scan a code from the cartridge.

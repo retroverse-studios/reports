@@ -62,17 +62,29 @@ def person(g, style, slips, rnd):
     return best
 
 
-def play(n, level=None, trace=False):
-    """Game number n: (link, its facts). play(n, level) is the same game again."""
+def begin(n, level=None):
+    """Game number n, before its first move: the game, its players and their dice, and what it is."""
     rnd = random.Random(n)
     level = rnd.randrange(4) if level is None else level
     land, clear = rnd.randrange(len(NAMES)), rnd.random() < .2
     g, dice = report.start(level, land, clear), rival.Dice(n & 255 or 1, (n * 37 + 11) & 255)
     who = {p: (rnd.choice(("plain", "shrewd", "sharp", "sharp", "rusher", "turtle", "careless")), rnd.choice((0, .1, .3, .6))) for p in (1, 2)}
+    return g, who, rnd, dice, level, land, clear
+
+
+def move(g, who, rnd, dice, level):
+    """The move the player whose turn it is makes."""
+    p = g.player
+    return rival.choose(g, level, dice) if p == 2 and level else person(g, *who[p], rnd)
+
+
+def play(n, level=None, trace=False):
+    """Game number n: (link, its facts). play(n, level) is the same game again."""
+    g, who, rnd, dice, level, land, clear = begin(n, level)
     squares, states, missed, idled = [], [], [0, 0], [0, 0]
     while g.winner is None:
         p, (hx, hy) = g.player, g.homes[3 - g.player]
-        m = rival.choose(g, level, dice) if p == 2 and level else person(g, *who[p], rnd)
+        m = move(g, who, rnd, dice, level)
         missed[p - 1] += m[0] not in (M.EXPLORE, M.ATTACK) and (M.ATTACK, hx, hy) in g.moves_at(p, hx, hy)
         idled[p - 1] += m[0] == M.PASS and any(k[0] not in (M.EXPLORE, M.PASS) for k in g.moves(p))
         g.play(m)

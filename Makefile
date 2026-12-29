@@ -1,5 +1,5 @@
 PYPY ?= python3
-.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms pages test
+.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -42,6 +42,13 @@ rules:          ## the lands and rules of Stake & Claim, from the repo beside th
 	python3 -B tools/realms.py lands
 realms:         ## play the simulated games of Stake & Claim again
 	python3 -B tools/realms.py
+realmstudy:     ## what those games can teach, about ten minutes on a quiet computer
+	python3 -B tools/realm_study.py chances 200
+	python3 -B tools/realm_study.py changes 400
+	python3 -B tools/realm_study.py habits 6
+	python3 -B tools/realm_study.py rivals 6
+eightrealms:    ## the simulated games as a book, a draft in build/ (add publish to the command for the game's own site)
+	python3 -B tools/eightrealms.py
 pages:          ## AI-USE.md as a page of the site
 	node ../landing-kit/pages.mjs
 test: samples tales heroes cases counties realms

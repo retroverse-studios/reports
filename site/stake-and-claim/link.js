@@ -79,7 +79,7 @@ export function parse(code) {
           g.up[i] = what - 1;
           if (what === 2) { st.farm++; st.farmRich += land[i] === PLAIN; } else if (what === 3) { st.mine++; st.mineRich += land[i] === HILL; } else st.fort++;
         }
-      } else if (g.food[p] >= X.claimCost(g, p) || g.gold[p] >= X.buildCost(g, p, 2)) { st.idle++; step.idle = true; }
+      } else if (g.own.some((_, i) => [1, 2, 3, 4, 5].some((k) => X.can(g, p, k, i)))) { st.idle++; step.idle = true; }   // there was something to do
       if (step.what === GAVE) { winner = 1 - p; how = "gave"; }
       if (winner === null) {
         if (step.look !== null) st.look++; else if (g.seen[p].some((x) => !x)) st.miss++;

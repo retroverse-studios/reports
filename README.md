@@ -38,6 +38,8 @@ make countystudy  work out what those games can teach
 make rules    fetch the lands and rules of Stake & Claim, when that game has a new edition of them
 make realms   play the simulated games of Stake & Claim again
 make eightcounties   make them a book, as a draft in build/
+make realmstudy   work out what the games of Stake & Claim can teach
+make eightrealms  make them a book, as a draft in build/
 make pages    make the site's page of AI-USE.md again, with the studio's landing kit
 make test     check the links and the history
 ```
@@ -64,6 +66,7 @@ make test     check the links and the history
 | `tools/asking.py`, `tools/eightcases.py` | How far each case was from closed after every question, and which habits of asking help, by playing thousands more. Then [*Eight Cases*](https://please-go-on.retroverse.studio/eight-cases.html), the book about them, a page and a PDF in the `please-go-on` repo |
 | `tools/counties.py` | Fetches the lands of *County Seat*, and plays its simulated games |
 | `tools/county_study.py`, `tools/county_words.py`, `tools/eightcounties.py` | Each town's chance of winning through each simulated game, what one change would have done, and what each habit is worth, by playing thousands more. Then [*Eight Counties*](https://county-seat.retroverse.studio/eight-counties.html), the book about them, a page and a PDF in the `county-seat` repo |
+| `tools/realm_study.py`, `tools/realm_words.py`, `tools/eightrealms.py` | The same for *Stake & Claim*, with the habits played against the cartridge's own rival too. The book is *Eight Realms* |
 | `tools/realms.py` | Fetches the lands and rules of *Stake & Claim*, and plays its simulated games |
 | `tools/study.py`, `tools/eight.py` | Find where each simulated hero was won or lost, and make [Eight Heroes](https://phosphor-deep.retroverse.studio/heroes.html), a page and a PDF in the `phosphor-deep` repo |
 | `tools/simulate.py`, `tools/serve.py`, `tools/tiles.py` | The simulated towns, a small server to show the site, and the game's pictures for the page |
