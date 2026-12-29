@@ -3,13 +3,17 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { parse, key, town, holders, leftOut } from "../site/county-seat/link.js";
 
+const OLD = [["E41N4NG7520000H13SUQCQL6V1J3GH2717KLQ4ASF12713H751O001O1OTRPUF1SUF7O6CTUMU6SPQ1CB0007G19A8264C0980C0024E801G008G60001005182032L00T0O4DA0O05PQ061I91G1CK13710P5AEE3I0G6J", 120, 0], ["E40GGPCBGMB11G0C6OUGNA4SAS4QJOPGEA71ESSAJ6AA02804713IS00AJHJ5J6CPJ5PPPRIMDO55579UC900UFG18HPHJOG008274120I0034001PQ003007648O00JOG41I0FA30KJMDSG089Q28A01K00TS0303M9603P11K1CO5VVVUSG1", 150, 0]];
+// Two links from before a link said who conceded: they must open for good.
+for (const [link, months, winner] of OLD) { const r = parse(link); assert(r && r.edition === 1 && r.gave === 0 && r.months === months && r.winner === winner, link); }
+
 const { samples, more } = JSON.parse(readFileSync(new URL("../build/counties.json", import.meta.url)));
 const all = [...samples, ...more], left = {}, close = (a, b, by, name) => a.forEach((v, i) => assert(Math.abs(v - b[i]) <= by, `${name}: ${a} for ${b}`));
 for (const [link, f] of all) {
   const r = parse(link), name = `land ${f.land} ${link}`, end = f.samples.at(-1);
   assert(r, name);
   left[f.left] = (left[f.left] || 0) + 1;
-  assert.deepEqual([r.number, r.two, r.level, r.boom, r.fog, r.months, r.leads, r.turn, r.went, r.who], [f.land, f.two, f.level, f.boom, f.fog, f.month, Math.min(63, f.leads), f.turn, f.went, f.who], name);
+  assert.deepEqual([r.number, r.two, r.level, r.boom, r.fog, r.gave, r.months, r.leads, r.turn, r.went, r.who], [f.land, f.two, f.level, f.boom, f.fog, f.gave, f.month, Math.min(63, f.leads), f.turn, f.went, f.who], name);
   assert.deepEqual([r.full, r.cut, r.marks], [f.full, f.cut.map((v) => Math.min(127, v)), f.marks.map((v) => Math.min(255, v))], name);
   assert.deepEqual(r.land, f.terrain, name);
   assert.deepEqual(r.ends, end.people, name);
@@ -39,4 +43,5 @@ for (const [link, f] of all) {
   assert(parse(link.slice(0, k) + other + link.slice(k + 1)) === null, `a wrong letter: ${name}`);
 }
 assert.equal(new Set(all.map(([l]) => key(parse(l)))).size, all.length);
+assert(all.some(([, f]) => f.gave === 1) && all.some(([, f]) => f.gave === 2));
 console.log(`${all.length} games of County Seat read back. Left out:`, left);

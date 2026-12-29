@@ -19,6 +19,7 @@ const title = (r) => `${place(r)}: ${r.winner === 2 ? "a draw" : r.two ? `${who(
 export function reason(r) {
   if (r.winner === 2) return ["", "Both towns ended with as many people."];
   const a = town(r, r.winner), b = town(r, 1 - r.winner), they = Who(r, r.winner), up = a.people - b.people;
+  if (r.gave) return ["Conceded", `${Who(r, r.gave - 1)} conceded in month ${r.months}, with ${some(b.people, "person", "people")} to ${a.people}.`];
   if (r.byHall) return ["Won by hall", `${they} took the last hall in month ${r.months}, and with no hall a town is finished.`];
   if (a.roads > b.roads && 4 * (a.roads - b.roads) >= up) return ["Won by roads", `${they} won by ${some(up, "person", "people")}. Each crossroads counts for 4, and ${they.toLowerCase() === "you" ? "you" : they} held ${a.roads} to ${b.roads}.`];
   if (a.took !== null && a.took >= b.took + r.E.fight) return ["Won by land", `${they} took ${a.took} lots along the border and lost ${b.took}.`];
@@ -57,7 +58,7 @@ const near = (r, month) => r.people && r.people.find((p) => p.month === month);
 export function turnStory(r) {
   const out = [], them = Who(r, r.who), last = r.turn === r.months, t = r.then;
   if (!r.went) out.push(`The lead never changed hands. ${them} pulled away most in the five months to month ${r.turn}.`);
-  else if (last && !r.byHall) out.push(`${them} went ahead in month ${r.turn}, the very last.`);
+  else if (last && !r.byHall && !r.gave) out.push(`${them} went ahead in month ${r.turn}, the very last.`);
   else out.push(`In month ${r.turn} ${who(r, r.who)} went ahead, and ${who(r, 1 - r.who)} never got the lead back.${r.leads > 1 ? ` It had changed hands ${r.leads === 2 ? "once" : `${r.leads - 1} times`} before that.` : ""}`);
   if (!t) return out;
   const a = near(r, t.from), b = near(r, t.month), roads = r.changes.filter((c) => c.road !== undefined && c.month > t.from && c.month <= t.month), halls = r.changes.filter((c) => c.hall && c.month > t.from && c.month <= t.month);
@@ -263,7 +264,7 @@ export default {
   id: "county-seat", name: "County Seat", yours: "Your games",
   parse, key, title, draw,
   resize: course,
-  line: (r) => `${r.ends[0]} people to ${r.ends[1]}, ${against(r).toLowerCase()}, turned in month ${r.turn}${r.byHall ? ", ended by a hall" : ""}`,
+  line: (r) => `${r.ends[0]} people to ${r.ends[1]}, ${against(r).toLowerCase()}, turned in month ${r.turn}${r.gave ? ", conceded" : r.byHall ? ", ended by a hall" : ""}`,
   sorts: [{ key: "people", label: "Most people", get: (r) => -Math.max(...(r.two ? r.ends : [r.ends[0]])) }, { key: "close", label: "Closest", get: (r) => Math.abs(r.ends[0] - r.ends[1]) }, { key: "late", label: "Latest turn", get: (r) => -r.turn / r.months }],
   filters: [{ key: "land", label: "Land", get: place }, { key: "against", label: "Against", get: against }],
   bests(all) {

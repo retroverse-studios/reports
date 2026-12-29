@@ -1,7 +1,7 @@
 // What a County Seat link holds. The county-seat repo's game/tools/report.py writes the same letters and says what each bit is.
 import { and } from "../draw.js";
 import ONE from "./edition-1.js";
-const EDITIONS = { 1: ONE };
+const EDITIONS = { 1: ONE, 2: ONE };     // the same lands and rules. A link of edition 2 says who conceded, too
 const LETTERS = "0123456789ABCDEFGHIJKLMNOPQRSTUV";
 export const W = 10, H = 8, LOTS = W * H, WATER = 2, PRIZE = 3, HOUSE = 0, SHOP = 1, WORKS = 2, HALL = 3;
 const SIZES = 1, KINDS = 2, TENS = 4, TURN = 8, REST = 16;
@@ -49,8 +49,8 @@ export function parse(code) {
     const b = reader(v.map((x) => x.toString(2).padStart(5, "0")).join("")), edition = b.n(3), E = EDITIONS[edition];
     if (!E) return null;
     const r = { code, edition, E, left: b.n(5) }, two = (k) => [b.n(k), b.n(k)], times = [];
-    Object.assign(r, { number: b.n(8), two: !!b.n(1), level: b.n(2), boom: !!b.n(1), fog: !!b.n(1), months: b.n(8), leads: b.n(6), turn: b.n(8), went: !!b.n(1), who: b.n(1), full: two(8), cut: two(7), marks: two(8) });
-    if (!r.number || !r.months) return null;
+    Object.assign(r, { number: b.n(8), two: !!b.n(1), level: b.n(2), boom: !!b.n(1), fog: !!b.n(1), gave: edition > 1 ? b.n(2) : 0, months: b.n(8), leads: b.n(6), turn: b.n(8), went: !!b.n(1), who: b.n(1), full: two(8), cut: two(7), marks: two(8) });
+    if (!r.number || !r.months || r.gave > 2) return null;
     const [letters, ...homes] = E.lands[r.number - 1];
     r.land = [...letters].map(Number);
     r.homes = homes;
@@ -88,8 +88,8 @@ export function parse(code) {
     r.ends = r.people ? r.people.at(-1).people : [0, 1].map((t) => count(r, r.last, t));
     r.halls = [1, 2].map((t) => r.last.filter((x) => x.town === t && x.kind === HALL).length);
     const gone = r.halls.map((h) => !h);
-    r.byHall = gone[0] || gone[1];
-    r.winner = gone[0] !== gone[1] ? (gone[0] ? 1 : 0) : r.ends[0] > r.ends[1] ? 0 : r.ends[1] > r.ends[0] ? 1 : 2;
+    r.byHall = !r.gave && (gone[0] || gone[1]);
+    r.winner = r.gave ? 2 - r.gave : gone[0] !== gone[1] ? (gone[0] ? 1 : 0) : r.ends[0] > r.ends[1] ? 0 : r.ends[1] > r.ends[0] ? 1 : 2;
     return r;
   } catch { return null; }
 }

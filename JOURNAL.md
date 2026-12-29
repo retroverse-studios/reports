@@ -139,4 +139,6 @@ The strongest result is one the manual gives a single paragraph: a player who ne
 
 Three mistakes, all found by comparing with the Python version: a letter's number over 128 taken for a negative one, squares written to the wrong bank of RAM, and a piece of work that could run past its time. Five whole games and 60 made-up endings then agreed in every square. A code drawn by a second emulator was read by a QR reader and opened the right game here.
 
+**Giving up.** Michael found that a game he could not win had no way out that kept the report, and those are the games most worth a look. A player can now concede: hold fire and pull down for a second, and the cartridge stops and asks, his idea, so it is never by accident. The report says who conceded. That is two bits more, so its links are edition 2, and links from before open as they did. After a game there is now a menu for the card, the turn, the replay and the code, also his idea, in place of one screen after another.
+
 **Next.** Michael tries it with his phone. Then the ROM goes on the game's page, and the manual says how, and that a long game loses detail.

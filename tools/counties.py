@@ -41,8 +41,9 @@ def lands():
     if report.fingerprint(data) != report.EDITIONS[report.EDITION]:
         sys.exit("the lands or the rules have changed since their edition: see county-seat/game/tools/report.py")
     data["pictures"] = {name: [[colour.nib(r) for r in shape.split()] for shape in colour.SHAPES[k]] for name, k in (("house", 0), ("shop", 1), ("works", 2), ("hall", 3))}
-    path = os.path.join(SITE, f"edition-{report.EDITION}.js")
-    text = f"// Edition {report.EDITION} of the lands of County Seat. Written by tools/counties.py. Games played on it need it, so it never changes.\nexport default " + json.dumps(data, separators=(",", ":")) + ";\n"
+    number = min(n for n, p in report.EDITIONS.items() if p == report.EDITIONS[report.EDITION])      # editions may share their lands
+    path = os.path.join(SITE, f"edition-{number}.js")
+    text = f"// Edition {number} of the lands of County Seat. Written by tools/counties.py. Games played on it need it, so it never changes.\nexport default " + json.dumps(data, separators=(",", ":")) + ";\n"
     if os.path.exists(path) and open(path).read() != text:
         sys.exit(f"{path} is another set of lands. An edition never changes: give the new ones a number of their own")
     with open(path, "w") as f:
@@ -50,7 +51,7 @@ def lands():
     print(f"edition {report.EDITION}: {len(text)} bytes")
 
 
-def play(n, two=None, land=None):
+def play(n, two=None, land=None, concedes=False):
     """Game number n: (link, its facts)."""
     rnd = random.Random(n)
     two = rnd.random() < .3 if two is None else two
@@ -60,7 +61,7 @@ def play(n, two=None, land=None):
     a, b = gen.sides(g)
     who = {a: make(rnd.choice(PLANS), n, rnd.choice(LEVELS)),
            b: make(rnd.choice(PLANS), n + 1, rnd.choice(LEVELS)) if two else CartRival(rnd.choice(PLANS), n, LEVELS[level])}
-    f = report.facts(report.play(g, who[G.WEST], who[G.EAST]), two, 0 if two else level, fog and not two)
+    f = report.facts(report.play(g, who[G.WEST], who[G.EAST], (rnd.randrange(1, 140), rnd.choice((a, b))) if concedes else None), two, 0 if two else level, fog and not two)
     f["winner"] = {a: 0, b: 1}.get(g.winner, 2)
     link, f["left"] = report.pack(f)
     f["number"] = n                     # play(number, two, land) is this game again, for tools/county_study.py
@@ -90,6 +91,11 @@ def sample(n):
     raise LookupError(f"no such game: {SAMPLES[n][0]}")
 
 
+def another(n):
+    """For the test: every sixth is conceded."""
+    return play(n, concedes=n % 6 == 5)
+
+
 def code(link):
     """The link's QR code as an SVG: the address, then # as an octet, then capitals and digits."""
     q.SITE = SHORT.upper()
@@ -101,7 +107,7 @@ def code(link):
 
 def main():
     with multiprocessing.get_context("fork").Pool(max(2, min(6, (os.cpu_count() or 2) - 2))) as pool:
-        looked, many = pool.map_async(sample, range(len(SAMPLES)), 1), pool.map_async(play, range(240), 8)
+        looked, many = pool.map_async(sample, range(len(SAMPLES)), 1), pool.map_async(another, range(240), 8)
         told, more = [(s[0], h) for s, h in zip(SAMPLES, looked.get())], many.get()
     rows, names = [], {n: name.title() for name, n in gen.NAMED}
     for name, (link, f) in told:
