@@ -149,6 +149,6 @@ Three mistakes, all found by comparing with the Python version: a letter's numbe
 
 That gave a map to step through or let run, with a choice of the whole land or what each side had seen at the time. The words come from the rules, not from guesses. In one simulated game the rival came to stand beside the home on turn 17 and took it on turn 18. The page says that in between there was an answer: the square could have been taken back for 12 gold, there were 48, and the turn went on a claim at the other end of the land. In another, the losing player could have taken the rival's home eleven turns before losing their own.
 
-**A fault it found in the cartridge.** The cartridge's report card says NEVER IDLE to a player who ended three turns with nothing done and the store to pay for something. It does not ask whether there was anything to do. In 248 simulated games it gave that tip 125 times, and 43 of those players had fewer than three turns they could have used. The page's own notes ask. The cartridge's card should too.
+**A fault it found in the cartridge.** The cartridge's report card says NEVER IDLE to a player who ended three turns with nothing done and the store to pay for something. It does not ask whether there was anything to do. In 248 simulated games it gave that tip 125 times, and 42 of those players had fewer than three turns they could have used. The page's own notes ask. The cartridge's card should too.
 
 **Next.** Michael to say what he thinks of the page. Then the cartridge makes the code.
