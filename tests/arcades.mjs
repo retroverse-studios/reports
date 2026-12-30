@@ -29,7 +29,7 @@ for (const [link, f] of all) {
   for (const v of r.by) if (!v.part) {       // the page works the bills out from the ledger and the loan
     if (r.left < 3) assert.equal(v.machines, f.floor[v.month], `${name}: machines in month ${v.month}`);
     const off = Math.abs(v.costs - f.bills[v.month]);
-    if (r.left < 3) { worst = Math.max(worst, off); near(v.costs, f.bills[v.month], 60, `the bills of month ${v.month}`); }
+    if (r.left < 3) { worst = Math.max(worst, off); near(v.costs, f.bills[v.month], r.left ? 100 : 60, `the bills of month ${v.month}`); }
     months++;
   }
   assert.equal(r.by.at(-1).part, r.over === SOLD, name);

@@ -68,7 +68,7 @@ function crowd(r, box) {
   f.g.append(s("line", { x1: f.L, x2: f.W - f.R, y1: f.foot, y2: f.foot, class: "base" }));
   r.R.demand.forEach((v, m) => f.g.append(s("rect", { x: f.x(m + .5) - bar / 2, y: y(v), width: bar, height: f.foot - y(v), class: "about" })));
   for (const v of r.by) f.g.append(s("rect", { x: f.x(v.month + .5) - bar / 2, y: y(v.drew), width: bar, height: f.foot - y(v.drew), class: "drew" }));
-  hover(box, f, r, (v) => [`Machines' pull: ${v.pull}`, v.pull >= FULL_HOUSE ? "Enough for every child" : `Could draw ${Math.round(v.drew / v.crowd * 100)} in 100`]);
+  hover(box, f, r, (v) => [`Pull above ${r.R.over}, in all: ${v.draw}`, v.draw >= FULL_HOUSE ? "Enough for every child" : `Could draw ${Math.round(v.drew / v.crowd * 100)} in 100`]);
 }
 function books(r, box) {
   const pts = [{ month: -1, cash: r.R.levels[r.level][0], debt: r.R.debt }, ...r.books.filter((b) => b.month < r.months - 1), { month: r.months - 1, cash: r.cash, debt: r.debt }], limit = r.R.levels[r.level][1];
@@ -134,8 +134,8 @@ function money(r) {
 export function notes(r) {
   const good = [], look = [], { R } = r, limit = R.levels[r.level][1], M = r.machines, best = M.length && most(M, (m) => m.made), peak = R.demand.indexOf(Math.max(...R.demand)), worst = (get) => most(r.years.map((v, y) => ({ v: get(v), y })), (o) => o.v);
   if (best && best.made > 0) good.push(`The best machine was the ${kind(r, best)} bought in ${when(best.month)}. It cost ${dollars(best.cost)} and took about ${dollars(best.took)}.`);
-  const early = r.by.find((v) => v.pull >= FULL_HOUSE);
-  if (early) good.push(`From ${when(early.month)} the machines had pull enough for every child there was. That takes ${FULL_HOUSE} in all, the pull of six or seven good machines.`);
+  const early = r.by.find((v) => v.draw >= FULL_HOUSE);
+  if (early) good.push(`From ${when(early.month)} the machines had pull enough for every child there was. That takes ${FULL_HOUSE}, counting only each machine's pull above ${R.over}: about five new ones.`);
   if (r.name >= R.good) good.push("Children spoke well of the place. By the end its name was as good as it gets.");
   if (r.over === SOLD && r.months > 14 && r.months < 27) good.push("It was sold before the thin months of 1983, when the crowd falls to a tenth of its peak.");
   if (!r.short) good.push("The till paid every month's bills in full.");
@@ -144,19 +144,19 @@ export function notes(r) {
 
   const value = r.worth + r.debt - r.cash;                     // what the machines and the coins in them would fetch
   if (r.over === CLOSED) look.push(`It closed ${dollars(r.debt - limit)} over the bank's limit, with machines and coins worth ${dollars(value)} still on the floor.` + (value > r.debt - limit ? " Selling a machine or two before the month ended would have bought more time." : ""));
-  if (r.months > peak && r.by[peak].pull < FULL_HOUSE * .75) look.push(`When the crowd was at its biggest, in ${when(peak)}, the machines' pull came to ${r.by[peak].pull}. It takes ${FULL_HOUSE} to draw everyone, so about ${Math.round(100 - r.by[peak].drew / r.by[peak].crowd * 100)} children in 100 never came in.`);
+  if (r.months > peak && r.by[peak].draw < FULL_HOUSE * .75) look.push(`When the crowd was at its biggest, in ${when(peak)}, the machines' pull above ${R.over} came to ${r.by[peak].draw}. It takes ${FULL_HOUSE} to draw everyone, so about ${Math.round(100 - r.by[peak].drew / r.by[peak].crowd * 100)} children in 100 never came in.`);
   const full = worst((v) => v.full), broken = worst((v) => v.broken), went = worst((v) => v.went);
   if (full.v >= .06) look.push(`In ${1981 + full.y} a machine stood with a full box ${inTen(full.v)}. A full box takes no more coins, so walk the rows and empty them before they fill.`);
   if (broken.v >= .09) look.push(`In ${1981 + broken.y} a machine stood broken ${inTen(broken.v)}. Every repair brings a machine back a little worse, so an old one breaks more and more often. That is the time to sell it.`);
   if (r.short > 2) look.push(`The till could not pay all the bills in ${r.short} of ${r.months} months, the first of them ${when(r.first - 1)}. What it cannot pay goes on the loan, and the loan costs about $15 a month for every $1,000.`);
   const dear = M.filter((m) => m.dear && pull(R, m.kind, m.sold ?? r.months - 1) < 9), idle = dear.filter((m) => pull(R, m.kind, m.month) < 5);
-  if (idle.length > 2) look.push(`${idle.length} machines with a pull of 4 or less were at 50c. A child counts a 50c machine as four less pull, so nobody plays those at all.`);
-  else if (dear.length > 2) look.push(`${dear.length} machines were at 50c with little pull left. A child counts a 50c machine as four less pull, so a weak one stands empty at that price.`);
+  if (idle.length > 2) look.push(`${idle.length} machines with a pull of 4 or less were at 50c. A child counts a 50c machine as four less pull, so nobody plays those at all, and they bring nobody in.`);
+  else if (dear.length > 2) look.push(`${dear.length} machines were at 50c with little pull left. A child counts a 50c machine as four less pull, so a weak one stands empty at that price and brings fewer children in.`);
   const late = M.filter((m) => m.month >= 24 && m.made < 0);
   if (late.length) look.push(`${late.length === 1 ? `The ${kind(r, late[0])} bought in ${when(late[0].month)}` : `${late.length} machines bought in 1983`} never paid for ${late.length === 1 ? "itself" : "themselves"}: ${dollars(sum(late, (m) => m.cost))} spent, about ${dollars(sum(late, (m) => m.took))} taken. The crowd was already going.`);
   const flat = M.filter((m) => m.month < 24 && m.made < 0 && !dear.includes(m));
   if (flat.length === 1) look.push(`The ${kind(r, flat[0])} bought in ${when(flat[0].month)} lost money.`);
-  else if (flat.length && flat.length <= 3) look.push(`${flat.length} machines bought before 1983 lost money: ${and(flat.slice(0, 3).map((m) => `${kind(r, m)}, ${brief(m.month)}`))}.`);
+  else if (flat.length && flat.length <= 3) look.push(`${flat.length} machines bought before 1983 lost money: ${and([...new Set(flat.map((m) => `${kind(r, m)}, ${brief(m.month)}`))].map((w) => { const n = flat.filter((m) => `${kind(r, m)}, ${brief(m.month)}` === w).length; return n > 1 ? `${w} (${n} of them)` : w; }))}.`);
   else if (flat.length) look.push(`${flat.length} machines bought before 1983 lost money. With more machines than children to play them, each one takes less.`);
   if (went.v >= 20) look.push(`${went.v > 124 ? "More than 120" : `About ${went.v}`} children went home in ${1981 + went.y} with half their money or more unspent. Each one costs the arcade some of its name, and a poor name brings fewer children.`);
   if (!look.length) look.push("Little to put right. Try the next level up.");
@@ -178,11 +178,11 @@ function draw(root, r, o) {
 
   const months = el("section", "", "sheet months"), more = el("details");
   months.append(el("h2", r.months === 36 ? "Three years of takings" : `${many(r.months, "month")} of takings`), keys(["took", "Emptied from the coin boxes"], ["bills", "Rent, power and interest"]), el("div", "", "takings"),
-    el("h3", "The crowd"), el("p", "The town's children come and then go, whatever you do. The dark part is how many your machines had the pull to draw."), keys(["about", "Children about"], ["drew", "Your machines could draw"]), el("div", "", "crowd"),
+    el("h3", "The crowd"), el("p", "The town's children come and then go, whatever you do. The dark part is how many your machines had the pull to draw. Only pull above 3 counts for that, so old machines bring in few."), keys(["about", "Children about"], ["drew", "Your machines could draw"]), el("div", "", "crowd"),
     el("h3", "The till and the loan"), keys(["cash", "Cash in the till"], ["debt", "Money owed"]), el("div", "", "books"));
   const at = new Map([...r.books, ...(r.over === SOLD ? [] : [{ month: r.months - 1, cash: r.cash, debt: r.debt }])].map((b) => [b.month, b]));
   const scroll = el("div", "", "scroll");
-  scroll.append(table(["Month", "Took", "Bills", "Cash", "Owed", "Machines", "Pull"], r.by.map((v) => [brief(v.month), dollars(v.took), v.part ? "" : dollars(v.costs), at.has(v.month) ? dollars(at.get(v.month).cash) : "", at.has(v.month) ? dollars(at.get(v.month).debt) : "", v.machines, v.pull]), "numbers"));
+  scroll.append(table(["Month", "Took", "Bills", "Cash", "Owed", "Machines", "Pull above 3"], r.by.map((v) => [brief(v.month), dollars(v.took), v.part ? "" : dollars(v.costs), at.has(v.month) ? dollars(at.get(v.month).cash) : "", at.has(v.month) ? dollars(at.get(v.month).debt) : "", v.machines, v.draw]), "numbers"));
   more.append(el("summary", "The numbers as a table"), el("p", `Takings are to the nearest $100, debt to the nearest $300 and cash to the nearest $${r.wide ? 600 : 300}, to fit in the code on the television.`, "small"), scroll);
   months.append(more);
   if (leftOut(r)) months.append(el("p", leftOut(r), "small"));

@@ -4,9 +4,9 @@
     python3 tools/arcades.py           writes site/arcade/samples.html, with a QR code for each
 
 Arcade is the first game of Keepers. Its rules are the keepers repo's own
-(games/01-arcade/sims), and so is the player: one that shops only for the
-place it stands under, as the cartridge has it. Here it also dawdles, and has
-habits. The games are looked for, so that the page has a closed arcade, a sold
+(games/01-arcade/sims), and so are the players: the plans that were made to
+look for a trick that beats the game. They shop only for the place they stand
+under, as the cartridge has it, and now and then they stand about. The games are looked for, so that the page has a closed arcade, a sold
 one and so on. Nothing here is from a real game. build/arcades.json has the same
 games and some more, for tests/arcades.mjs.
 
@@ -26,7 +26,7 @@ for path in (("lot-and-block", "qr-test", "tools"), ("keepers", "games", "01-arc
     sys.path.insert(0, os.path.join(HERE, "..", "..", *path))
 import report                       # noqa: E402
 import qr as q                      # noqa: E402    Lot & Block's fine code
-import bots                         # noqa: E402
+import plans                        # noqa: E402    the players
 from report import A                # noqa: E402    the model
 
 SHORT = "https://reports.retroverse.studio/"
@@ -46,35 +46,9 @@ def rules():
     print(f"edition {report.EDITION}: {len(text)} bytes")
 
 
-class Person(bots.Shopper):
-    """The repo's player, who also stands about now and then, and may charge one price for everything."""
-
-    def __init__(self, seed, dawdle=.1, price=None, sell_at=None, **k):
-        super().__init__(**k)
-        self.rnd, self.dawdle, self.price, self.sell_at, self.rest = random.Random(seed), dawdle, price, sell_at, 0
-
-    def act(self, g):
-        if self.rest:
-            self.rest -= 1
-            return A.NONE, False
-        if not g.busy and self.rnd.random() < self.dawdle:
-            self.rest = self.rnd.randint(3, 20)
-            return A.NONE, False
-        return super().act(g)
-
-    def ops(self, g):
-        out = super().ops(g)
-        if self.price and out != [("sellup",)]:
-            out = [o for o in out if o[0] != "price"]
-            slot = g.row * A.COLS + g.col
-            m = g.slots[slot] if not g.busy and 0 <= g.col < A.COLS else None
-            if m and not m.user and m.price != self.price:
-                out = [("price",)] + [o for o in out if o[0] != "work"]
-        return out
-
-
-def play(seed, level, who):
-    g, p = report.Recorded(seed, level=level), Person(seed, **who)
+def play(seed, level, who, sell_at=None):
+    g, p = report.Recorded(seed, level=level), plans.Plan(seed=seed, **who)
+    p.sell_at = sell_at
     while not g.over:
         ops = p.ops(g)
         if ops:
@@ -87,21 +61,22 @@ def play(seed, level, who):
 
 full = lambda f: max(100 * y[2] // max(1, y[0]) for y in f["years"])                             # noqa: E731
 lasers = lambda f: sum(m["kind"] == 7 for m in f["ledger"])                                      # noqa: E731
-SAMPLES = [                                 # name, level, how it is played, what we look for
-    ("Through the crash", 1, dict(stop_buying=21, dawdle=0), lambda f: f["over"] == 2 and f["rank"] >= 3),
-    ("Weeks from the end", 1, dict(stop_buying=26, dawdle=.06), lambda f: f["over"] == 1 and f["months"] in (33, 34, 35)),
-    ("Too much, too soon", 1, dict(stop_buying=99, max_debt=7500, dawdle=.04), lambda f: f["over"] == 1 and 6 <= f["months"] <= 10),
-    ("The boxes were full", 0, dict(stop_buying=23, box_at=32, dawdle=.1), lambda f: f["over"] == 2 and full(f) >= 16 and 0 <= f["worth"] < 5000),
-    ("No loan, few machines", 1, dict(stop_buying=23, max_debt=0, dawdle=.04), lambda f: f["months"] >= 20 and len(f["ledger"]) <= 7),
-    ("Buying into the crash", 0, dict(stop_buying=99, max_debt=6500, dawdle=.02), lambda f: lasers(f) >= 2 and f["over"] == 2 and f["worth"] < 2500),
-    ("Sold at the top", 1, dict(stop_buying=15, max_debt=5500, dawdle=.03, sell_at=19), lambda f: f["over"] == 3 and f["rank"] >= 2),
-    ("Fifty cents a play", 0, dict(stop_buying=23, max_debt=5000, dawdle=.03, price=2), lambda f: f["rep"] < 200 and f["months"] >= 12)]
+GOOD = dict(enough=16, least=10, swap=True)     # keeps up with the hits: buys till the crowd is full, and swaps weak machines for strong
+SAMPLES = [                                 # name, level, how it is played, when it is sold, what we look for
+    ("Keeping up with the hits", 1, dict(GOOD, debt=7500), None, lambda f: f["over"] == 2 and f["rank"] == 4),
+    ("Weeks from the end", 2, dict(GOOD, stop=30, dawdle=.06), None, lambda f: f["over"] == 1 and f["months"] in (33, 34, 35)),
+    ("Too much, too soon", 1, dict(debt=7900), None, lambda f: f["over"] == 1 and 4 <= f["months"] <= 11),
+    ("The boxes were full", 0, dict(GOOD, box_at=32, dawdle=.1), None, lambda f: f["over"] == 2 and full(f) >= 14 and 0 <= f["worth"] < 5000),
+    ("Nothing but Silverballs", 1, dict(only=[0]), None, lambda f: f["worth"] < 0 and f["months"] >= 30),
+    ("Buying into the crash", 1, dict(GOOD, stop=99), None, lambda f: lasers(f) >= 1 and f["over"] == 2 and f["worth"] < 2500),
+    ("Sold at the top", 1, dict(GOOD), 20, lambda f: f["over"] == 3 and f["rank"] >= 2),
+    ("Fifty cents a play", 0, dict(GOOD, price=50), None, lambda f: f["over"] == 1 and f["months"] >= 8)]
 
 
 def sample(n):
-    _, level, who, want = SAMPLES[n]
+    _, level, who, sell_at, want = SAMPLES[n]
     for k in range(1, 120):
-        link, f = play(1000 * (n + 1) + k, level, who)
+        link, f = play(1000 * (n + 1) + k, level, who, sell_at)
         if want(f):
             return link, f, 1000 * (n + 1) + k
     raise LookupError(f"no such game: {SAMPLES[n][0]}")
@@ -109,8 +84,8 @@ def sample(n):
 
 def another(n):
     r = random.Random(n)
-    return play(n, r.randrange(3), dict(stop_buying=r.choice((12, 20, 23, 28, 99)), max_debt=r.choice((0, 3000, 4500, 6000, 7500)), box_at=r.choice((8, 16, 16, 24, 32)),
-                                        dawdle=r.choice((0, .05, .1, .2)), price=r.choice((None, None, None, 1, 2)), sell_at=r.choice((None, None, None, r.randrange(1, 36)))))
+    return play(n, r.randrange(3), dict(stop=r.choice((12, 20, 23, 28, 99)), debt=r.choice((0, 3000, 4500, 6000, 7500)), box_at=r.choice((8, 16, 16, 24, 32)), enough=r.choice((12, 16, 99)), least=r.choice((0, 8, 12)),
+                dawdle=r.choice((0, .05, .1, .2)), price=r.choice(("smart", "smart", 25, 50, 107)), swap=r.random() < .6, only=r.choice((None, None, None, [0], [0, 1, 2]))), r.choice((None, None, None, r.randrange(1, 36))))
 
 
 def code(link):

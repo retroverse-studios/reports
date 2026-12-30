@@ -42,8 +42,9 @@ export function pull(R, kind, month) {
 }
 export const cost = (R, kind, month) => floor(floor(R.kinds[kind][2] * pull(R, kind, month) / R.kinds[kind][3]) / 20) * 20;
 export const resale = (R, kind, month) => floor(cost(R, kind, month) / 2);
-export const FULL_HOUSE = 56;                // the pull it takes, all machines together, to draw every child there is
-const draws = (total) => Math.min(16, 2 + floor(total / 4)) / 16;
+export const draw = (R, m, month) => Math.max(0, pull(R, m.kind, month) - (m.dear ? R.dear : 0) - R.over);      // what a machine adds to the crowd that comes in
+export const FULL_HOUSE = 28;                // what all the machines must add up to, to draw every child there is
+const draws = (R, total) => Math.min(16, 2 + floor(total / R.per)) / 16;
 
 function sums(r) {
   const { R } = r, end = r.months - 1, there = (m, month) => m.month <= month && (m.sold === null || m.sold > month);
@@ -59,8 +60,8 @@ function sums(r) {
     return b.month === a.month ? a.debt : a.debt + (b.debt - a.debt) * (month - a.month) / (b.month - a.month);
   };
   const by = r.takings.map((took, month) => {
-    const here = r.machines.filter((m) => there(m, month)), total = here.reduce((t, m) => t + pull(R, m.kind, month), 0), part = r.over === SOLD && month === end;
-    return { month, took, part, machines: here.length, pull: total, crowd: R.demand[month], drew: R.demand[month] * draws(total), costs: part ? 0 : rents[floor(month / 12)] + R.power * here.length + Math.round(debtAt(month) * .0155 / 10) * 10 };
+    const here = r.machines.filter((m) => there(m, month)), total = here.reduce((t, m) => t + draw(R, m, month), 0), part = r.over === SOLD && month === end;
+    return { month, took, part, machines: here.length, draw: total, crowd: R.demand[month], drew: R.demand[month] * draws(R, total), costs: part ? 0 : rents[floor(month / 12)] + R.power * here.length + Math.round(debtAt(month) * .0155 / 10) * 10 };
   });
   return { by, total: r.takings.reduce((a, b) => a + b, 0) };
 }
