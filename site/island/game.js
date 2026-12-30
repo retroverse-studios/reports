@@ -91,7 +91,7 @@ function deck(r) {
 }
 
 // ---------------------------------------------------------------- the settlement, a small map for each year
-function squares(box, fill, label, w = 96) {   // five rows of six; fill(sq) gives [class, words] or nothing
+export function squares(box, fill, label, w = 96) {   // five rows of six; fill(sq) gives [class, words] or nothing
   const cw = w / COLS, ch = cw * .92, g = s("svg", { viewBox: `-1 -1 ${w + 2} ${ch * ROWS + 2}`, class: "mini", role: "img", "aria-label": label });
   g.append(s("rect", { x: 0, y: 0, width: w, height: ch * ROWS, class: "ground" }), ...[0, COLS - 1].map((c) => s("rect", { x: c * cw, y: 0, width: cw, height: ch * ROWS, class: "strand" })));
   for (let sq = 0; sq < SQUARES; sq++) { const f = fill(sq), x = sq % COLS * cw, y = Math.floor(sq / COLS) * ch; g.append(s("rect", { x: x + .7, y: y + .7, width: cw - 1.4, height: ch - 1.4, class: f ? f[0] : "bare" })); if (f?.[1]) g.append(text(x + cw / 2, y + ch / 2 + cw * .22, f[1], { "text-anchor": "middle", class: f[2] || "on", style: `font-size:${cw * .6}px` })); }
@@ -143,7 +143,7 @@ function changes(r, season) {                // what was built, hired, pulled do
   return out;
 }
 const pointsOf = (r) => ({ people: [{ season: -1, v: r.R.people }, ...r.peoples, { season: r.seasons - 1, v: r.people }], food: [{ season: -1, v: r.R.food }, ...r.foods, { season: r.seasons - 1, v: r.food }], mood: [{ season: -1, v: r.R.mood }, ...r.moods, { season: r.seasons - 1, v: r.mood }] });
-function decade(r, box) {
+export function decade(r, box) {
   const small = (box.clientWidth || 860) < 560, P = small ? 96 : 118, gap = 34, strip = 24, H = 3 * P + 3 * gap + strip, f = frame(box, H, "People, food and mood, season by season, with the rate of tax under them. The table below has the numbers.", { left: small ? 40 : 52, top: 58 }), { g } = f, p = pointsOf(r);
   if (r.seasons > LEAN) g.append(text(f.x(LEAN) + 5, f.T + 8, small ? "Lean years" : "The dry and stormy years", { class: "ital" }));
   const panel = (i, head, max, steps) => { const top = f.T + 18 + i * (P + gap), y = (v) => top + P - v / max * P; steps.forEach((v) => g.append(s("line", { x1: f.L, x2: f.W - f.R, y1: y(v), y2: y(v), class: v ? "grid" : "base" }), text(f.L - 6, y(v) + 5, count(v), { "text-anchor": "end" }))); g.append(text(f.L + 5, top - 5, head, { class: "strong halo" })); return y; };
