@@ -295,3 +295,15 @@ Three of the manual's tips do not hold as they are written:
 ## 2026-12-30: Paddock makes its own code
 
 The cartridge moved to type 3E for the memory, and ends with REPORT CODE and PLAY AGAIN, as Arcade does. Michael scanned the code and the report opened. The cartridge and *Eight Parks* went on the game's page, and Paddock joined the list on the front page here. A whole ten-year game, played on the cartridge by a program, gave the 174 letters `report.py` said it should.
+
+## 2026-12-30: Long Haul's voyages
+
+Michael asked for suggestions for *Long Haul*, and a voyage report was the last of seven; he said to do them all. The report shows the route and where the profit came from.
+
+The cartridge had kept neither, so it now has a ledger in spare memory: a stop for every quadrant, with what was made there, and eleven accounts. Nothing in it is told what a thing cost. It looks at the credits, sees that they changed, and is told only what for.
+
+A long voyage does not fit in one code. Quadrants that were only passed through are left out first, and then the stops that made least, and the page says how many are missing and draws those lines dashed. The accounts are always of the whole voyage. Of a hundred voyages that finished the story, 58 lost nothing but quadrants passed through, or nothing at all.
+
+The names are not in the link. The page makes the galaxy again from its seed, by the same shift register the cartridge has. The captains that fly the simulated voyages are careful and never lost a ship, so two careless ones were written: one that fights every raider and never mends the hull, and one that forgets the fuel.
+
+The page went live the same day, with the cartridge that makes the code.

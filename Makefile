@@ -1,6 +1,6 @@
 PYPY ?= python3
 PY ?= python3
-.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields linerules lines linestudy pages test
+.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields linerules lines linestudy voyagerules voyages pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -86,9 +86,13 @@ fieldstudy:     ## what those games can teach, about ten minutes with PyPy (make
 	$(PY) -B tools/field_study.py habits
 eightfields:    ## the simulated games as a guide, a draft in build/ (add publish to the command for the game's own site)
 	python3 -B tools/eightfields.py
+voyagerules:    ## the galaxy of Long Haul, from the repo beside this one
+	python3 -B tools/voyages.py rules
+voyages:        ## fly the simulated voyages of Long Haul again (make voyages PY=pypy3 takes five seconds, and python3 some minutes)
+	$(PY) -B tools/voyages.py
 pages:          ## AI-USE.md as a page of the site
 	node ../landing-kit/pages.mjs
-test: samples tales heroes cases counties realms arcades parks fields lines
+test: samples tales heroes cases counties realms arcades parks fields lines voyages
 	node tests/test.mjs
 	node tests/tales.mjs
 	node tests/heroes.mjs
@@ -99,3 +103,4 @@ test: samples tales heroes cases counties realms arcades parks fields lines
 	node tests/parks.mjs
 	node tests/fields.mjs
 	node tests/lines.mjs
+	node tests/voyages.mjs

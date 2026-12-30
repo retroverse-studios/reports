@@ -24,6 +24,8 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 *Airfield*, the sixth game of *Keepers*, has [a page](https://reports.retroverse.studio/airfield/) with [eight fields kept by a program](https://reports.retroverse.studio/airfield/samples.html). The cartridge does not make the code yet. A game opens as the field from the air, with its name in white letters on the grass, and then what was built season by season over the takings and the bills. Below are the planes that landed and the ones that flew on, where the money came from and went, what each place, hangar, runway and the hand brought in, and a logbook in words. What a link holds is in the `keepers` repo, in `games/06-airfield/tools/report.py`.
 
+*Long Haul* has [a page](https://reports.retroverse.studio/long-haul/) with [eight voyages flown by programs](https://reports.retroverse.studio/long-haul/samples.html). The cartridge keeps a ledger as the ship goes, and makes the code from the bridge, and when a voyage ends. A voyage opens as a navigator's chart with the route on it, which can be flown again stop by stop, and then the ship's books: what each good made after its cost, the jobs, the fuel, the repairs and the upgrades. The link has the seed of the galaxy, and the page works out the names of the worlds from it. What a link holds is in that repo's `rom/tools/report.py`.
+
 ## See it
 
 ```
@@ -63,11 +65,13 @@ make eightfields  make them a guide, in build/ to look at (`python3 -B tools/eig
 make eightcounties   make them a book, as a draft in build/
 make realmstudy   work out what the games of Stake & Claim can teach
 make eightrealms  make them a book, as a draft in build/
+make voyagerules  fetch the galaxy of Long Haul, when that game has a new edition of it
+make voyages  fly the simulated voyages of Long Haul again, five seconds with PyPy (`make voyages PY=pypy3`)
 make pages    make the site's page of AI-USE.md again, with the studio's landing kit
 make test     check the links and the history
 ```
 
-`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep`, `please-go-on`, `county-seat`, `stake-and-claim` and `keepers` repos beside this one, whose rules play the towns, the tales, the heroes, the cases, the counties, the realms, the arcades, the parks, the airfields and the railways, and `make test` needs Node as well.
+`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep`, `please-go-on`, `county-seat`, `stake-and-claim`, `long-haul` and `keepers` repos beside this one, whose rules play the towns, the tales, the heroes, the cases, the counties, the realms, the arcades, the parks, the airfields, the railways and the voyages, and `make test` needs Node as well.
 
 ## How it is put together
 
@@ -84,6 +88,7 @@ make test     check the links and the history
 | `site/paddock/` | *Paddock*'s page. `link.js` works out what stood in each pen in every season, what the park was worth and what each animal brought in. `edition-1.js` has the rules, and `animals.js` the animals as the cartridge draws them |
 | `site/junction/` | *Junction*'s page. `link.js` works out what the line was worth, what each season cost and what each track earned. `edition-1.js` has the rules, and `engines.js` the engines as the cartridge draws them |
 | `site/airfield/` | *Airfield*'s page. `link.js` works out what stood on the field in every season, what it was worth and what each building brought in. `edition-1.js` has the rules, and `planes.js` the planes as the cartridge draws them |
+| `site/long-haul/` | *Long Haul*'s page. `link.js` makes the galaxy's names again from the seed, `count.js` adds up the books, and `edition-1.js` has the syllables and the written worlds. The same rule holds: an edition never changes |
 | `site/shell.js`, `site/shell.css`, `site/draw.js` | What every game's page shares: open, save, print, sort, archive |
 | `site/history.js` | The saved games, in the browser's own storage. Each game has a list of its own |
 | `tools/towns.py` | Makes [Ten Towns](https://lot-and-block.retroverse.studio/towns.html), a page and a PDF in the `lot-and-block` repo, from the same drawing code |
@@ -99,6 +104,7 @@ make test     check the links and the history
 | `tools/parks.py` | Fetches the rules and the animals of *Paddock*, and plays its simulated games |
 | `tools/arcade_study.py`, `tools/arcade_words.py`, `tools/eightarcades.py` | The same for *Arcade*: how each simulated game was heading in every month, what one change would have done, and what 53 habits are worth. Then [*Eight Arcades*](https://keepers.retroverse.studio/arcade/eight-arcades.html), the strategy guide, a page and a PDF in the `keepers` repo |
 | `tools/park_study.py`, `tools/park_words.py`, `tools/eightparks.py` | The same for *Paddock*, season by season, with 52 habits. It makes [*Eight Parks*](https://keepers.retroverse.studio/paddock/eight-parks.html), the strategy guide, a page and a PDF in the `keepers` repo |
+| `tools/voyages.py` | Fetches the galaxy of *Long Haul*, and flies its simulated voyages |
 | `tools/lines.py`, `tools/line_study.py` | *Junction*'s simulated games, and what 46 habits are worth, one at a time |
 | `tools/field_study.py`, `tools/field_words.py`, `tools/eightfields.py` | The same for *Airfield*, with 55 habits. It makes *Eight Fields*, the strategy guide |
 | `tools/study.py`, `tools/eight.py` | Find where each simulated hero was won or lost, and make [Eight Heroes](https://phosphor-deep.retroverse.studio/heroes.html), a page and a PDF in the `phosphor-deep` repo |
