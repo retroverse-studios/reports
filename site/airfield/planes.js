@@ -1,0 +1,2 @@
+// The planes from above, as the cartridge draws them. Written by tools/fields.py.
+export default [["........","........","...XX...","...XX...",".XXXXXX.","XXXXXXXX",".XXXXXX.","...XX...","...XX...","...XX...","..XXXX..","..XXXX..","........"],["........","...XX...","...XX...",".X.XX.X.","XXXXXXXX","XXXXXXXX",".X.XX.X.","...XX...","...XX...","...XX...",".XXXXXX.","..XXXX..","........"],["...XX...","..XXXX..","..XXXX..","..XXXX..",".XXXXXX.","XXXXXXXX","XXXXXXXX","X.XXXX.X","..XXXX..","..XXXX..",".XXXXXX.","XXXXXXXX","...XX..."]];

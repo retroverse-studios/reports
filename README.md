@@ -20,6 +20,8 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 *Paddock*, the third game of *Keepers*, has [a page](https://reports.retroverse.studio/paddock/) with [eight parks kept by a program](https://reports.retroverse.studio/paddock/samples.html). The cartridge does not make the code yet. A game opens as a county park's poster, and then the five pens one above the other with ten years along them: which animal stood in each, its fence, and when one got out. Below are the takings against the bills, what each animal brought in, and a day book in words. What a link holds is in the `keepers` repo, in `games/03-paddock/tools/report.py`.
 
+*Airfield*, the sixth game of *Keepers*, has [a page](https://reports.retroverse.studio/airfield/) with [eight fields kept by a program](https://reports.retroverse.studio/airfield/samples.html). The cartridge does not make the code yet. A game opens as the field from the air, with its name in white letters on the grass, and then what was built season by season over the takings and the bills. Below are the planes that landed and the ones that flew on, where the money came from and went, what each place, hangar, runway and the hand brought in, and a logbook in words. What a link holds is in the `keepers` repo, in `games/06-airfield/tools/report.py`.
+
 ## See it
 
 ```
@@ -49,6 +51,8 @@ make arcadestudy  work out what the games of Arcade can teach, about half an hou
 make eightarcades  make them a guide, in build/ to look at (`python3 -B tools/eightarcades.py publish` puts it in keepers)
 make parkrules  fetch the rules and the animals of Paddock, when that game has a new edition of them
 make parks    play the simulated games of Paddock again
+make fieldrules  fetch the rules and the planes of Airfield, when that game has a new edition of them
+make fields   play the simulated games of Airfield again
 make eightcounties   make them a book, as a draft in build/
 make realmstudy   work out what the games of Stake & Claim can teach
 make eightrealms  make them a book, as a draft in build/
@@ -56,7 +60,7 @@ make pages    make the site's page of AI-USE.md again, with the studio's landing
 make test     check the links and the history
 ```
 
-`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep`, `please-go-on`, `county-seat`, `stake-and-claim` and `keepers` repos beside this one, whose rules play the towns, the tales, the heroes, the cases, the counties, the realms, the arcades and the parks, and `make test` needs Node as well.
+`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep`, `please-go-on`, `county-seat`, `stake-and-claim` and `keepers` repos beside this one, whose rules play the towns, the tales, the heroes, the cases, the counties, the realms, the arcades, the parks and the airfields, and `make test` needs Node as well.
 
 ## How it is put together
 
@@ -71,6 +75,7 @@ make test     check the links and the history
 | `site/stake-and-claim/` | *Stake & Claim*'s page. `link.js` has the game's rules and plays the game again from its moves, and `edition-1.js` has the 32 lands, the prices and the pictures. The same rule holds: an edition is never changed |
 | `site/arcade/` | *Arcade*'s page. `link.js` works out what each machine cost and how strongly it pulled, and `edition-1.js` has the machines, the crowd and the rents. The same rule holds: an edition is never changed |
 | `site/paddock/` | *Paddock*'s page. `link.js` works out what stood in each pen in every season, what the park was worth and what each animal brought in. `edition-1.js` has the rules, and `animals.js` the animals as the cartridge draws them |
+| `site/airfield/` | *Airfield*'s page. `link.js` works out what stood on the field in every season, what it was worth and what each building brought in. `edition-1.js` has the rules, and `planes.js` the planes as the cartridge draws them |
 | `site/shell.js`, `site/shell.css`, `site/draw.js` | What every game's page shares: open, save, print, sort, archive |
 | `site/history.js` | The saved games, in the browser's own storage. Each game has a list of its own |
 | `tools/towns.py` | Makes [Ten Towns](https://lot-and-block.retroverse.studio/towns.html), a page and a PDF in the `lot-and-block` repo, from the same drawing code |

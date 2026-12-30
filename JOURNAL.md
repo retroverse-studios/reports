@@ -219,3 +219,31 @@ Michael scanned it and the report opened. The cartridge, the manual and *Eight A
 - It said to sell the stegosaur to make room for the tyrannosaur. The triceratops is the one to sell. It draws a little less, and it costs more to feed and to look after. On hard that takes the middle game from $45,930 to $64,655.
 
 The biggest mistake in the book is not one that any of the eight parks made: a ticket one dollar over the fair price closes every park, on every level.
+
+## 2026-12-30: Airfield, the sixth of Keepers
+
+The same steps as *Paddock*: a page with simulated games first, for Michael to look at, before any change to the cartridge.
+
+**What a link holds.** Everything built and when, the seasons a hand worked, each season's takings, and each year's planes: landed, left without what they came for, and flown on for want of a place or because of the grass. The sums for the whole game are exact, so the page can say to the dollar where the money came from and went. The interest is not sent. It is what is left when everything else is known, and it came out right in all 104 test games. A whole game of forty seasons is about 180 letters of the 184 there are.
+
+**What a parking place is worth.** A plane parks at the first free place from the left, so what the sixth place took is money that would have flown on without it. The page shows that for each place and each hangar.
+
+**A fault the test caught.** The game's players built through a side door that the notes did not see, so the first links said nothing was built. The check that read them back agreed with itself, because both sides were wrong in the same way. The page's test did not agree. Both now compare what was built with what stands on the field at the end.
+
+**The advice was tested before it was written.** Forty or sixty games on each level, one habit changed at a time. On normal, with six places, a tank, a paved runway and two hangars, the middle game was worth $46,170. The differences:
+
+| Changed | Easy | Normal | Hard |
+| --- | --- | --- | --- |
+| No hand | -$49,085 | -$41,165 | -$30,575 |
+| Only the first small tank | -$51,740 | closed in 23 of 40 | closed in 33 of 40 |
+| Never makes the runway longer | -$29,465 | -$23,025 | -$14,815 |
+| Four places and no more | -$22,690 | -$19,025 | -$17,045 |
+| Never paves | -$11,695 | -$9,190 | -$4,850 |
+| A hangar over all six places | -$5,240 | -$8,165 | -$9,720 |
+| Orders parts only when there are none | -$8,000 | -$5,080 | -$5,895 |
+| Stops building at the start of 1950 | -$3,825 | -$5,365 | -$5,220 |
+| Keeps the hand in winter | -$5,235 | -$4,720 | -$3,570 |
+| Orders fuel at half a tank, not three-quarters | -$3,590 | -$4,580 | -$2,675 |
+| Takes no new loan | -$3,740 | -$4,825 | -$3,405 |
+
+So the page does not repeat every tip in the manual.
