@@ -1,6 +1,6 @@
 PYPY ?= python3
 PY ?= python3
-.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields linerules lines linestudy voyagerules voyages pages test
+.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields linerules lines linestudy linecourse eightlines roadrules roads roadstudy voyagerules voyages pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -76,6 +76,18 @@ lines:          ## play the simulated games of Junction again (make lines PY=pyp
 	$(PY) -B tools/lines.py
 linestudy:      ## what one habit at a time is worth in Junction, about five minutes with PyPy (make linestudy PY=pypy3)
 	$(PY) -B tools/line_study.py 100
+linecourse:     ## what the eight simulated games of Junction can teach, about a quarter of an hour with PyPy (make linecourse PY=pypy3)
+	$(PY) -B tools/line_course.py changes
+	$(PY) -B tools/line_course.py chances
+	$(PY) -B tools/line_course.py habits
+eightlines:     ## the simulated games as a guide, a draft in build/ (add publish to the command for the game's own site)
+	python3 -B tools/eightlines.py
+roadrules:      ## the rules of Roadside and its buildings, from the keepers repo beside this one
+	python3 -B tools/roads.py rules
+roads:          ## play the simulated games of Roadside again (make roads PY=pypy3 is about ten times faster)
+	$(PY) -B tools/roads.py
+roadstudy:      ## what one habit at a time is worth in Roadside, about a quarter of an hour with PyPy (make roadstudy PY=pypy3)
+	$(PY) -B tools/road_study.py 100
 arcaderules:    ## the rules of Arcade, from the keepers repo beside this one
 	python3 -B tools/arcades.py rules
 arcades:        ## play the simulated games of Arcade again
@@ -92,7 +104,7 @@ voyages:        ## fly the simulated voyages of Long Haul again (make voyages PY
 	$(PY) -B tools/voyages.py
 pages:          ## AI-USE.md as a page of the site
 	node ../landing-kit/pages.mjs
-test: samples tales heroes cases counties realms arcades parks fields lines voyages
+test: samples tales heroes cases counties realms arcades parks fields lines roads voyages
 	node tests/test.mjs
 	node tests/tales.mjs
 	node tests/heroes.mjs
@@ -103,4 +115,5 @@ test: samples tales heroes cases counties realms arcades parks fields lines voya
 	node tests/parks.mjs
 	node tests/fields.mjs
 	node tests/lines.mjs
+	node tests/roads.mjs
 	node tests/voyages.mjs

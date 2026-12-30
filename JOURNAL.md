@@ -275,7 +275,7 @@ The same steps again: a page with simulated games first, for Michael to look at,
 | Everything sold in the town | -$51,790 | closed in 87 of 100 | closed in all |
 | Coal split between the farm and the port | -$21,530 | -$23,230 | -$21,040 |
 | Tank engines first | -$24,430 | -$48,310 | closed in all |
-| Stands about for a tenth of the time | -$6,630 | -$14,460 | -$23,270 |
+| Stands still for a third of the time, not an eighth | -$6,630 | -$14,460 | -$23,270 |
 | Never services | -$12,760 | -$15,500 | -$22,100 |
 | Never repays the loan | -$8,790 | -$7,180 | closed in 94 of 100 |
 | No Heavy engine | -$15,810 | -$12,050 | -$4,310 |
@@ -292,6 +292,16 @@ Three of the manual's tips do not hold as they are written:
 - It says to repay before buying in the slump. On normal that loses $2,850. On easy and hard it makes little difference.
 - It says 1894 is the worst time to buy a Heavy. On easy and normal, buying nothing until 1895 loses $3,020 and $2,160. On hard it gains $2,970, so there the tip is right.
 
+**The guide: *Eight Lines*, a draft.** Michael said the reports look great, and the guide was made the same way as *Eight Fields*. The study plays the habits again, five more of them, 100 games of each on each level, and finishes the eight games from every season. What it found:
+
+- The line that closed had $5,810 in the till one season before the slump. It never paid any of the loan back. Paying it back from the spring of 1893 is enough: 97 games in 100 are then still running, where 2 were.
+- The rule for the loan is the same on every level: stay $2,000 under the bank's limit. At $1,000 under it on hard, 49 in 100 close.
+- Money kept in the till is worse than money paid off the loan. Keeping $2,000 back costs $9,920 on normal.
+- Building with tank engines is settled in the first year. Changing to Goods engines from 1891 hardly helps, because the loan is used up.
+- An engine serviced when it is under 60 never broke down, in 300 games.
+
+Two things in the study were wrong at first. One change to the first line altered three habits at once, and so looked worse than it was. And the slow player was said to stand about for a tenth of the time. That was the chance of a rest, and measured on the clock it is a third of the time, where the good player rests for an eighth. The table above now says so.
+
 ## 2026-12-30: Paddock makes its own code
 
 The cartridge moved to type 3E for the memory, and ends with REPORT CODE and PLAY AGAIN, as Arcade does. Michael scanned the code and the report opened. The cartridge and *Eight Parks* went on the game's page, and Paddock joined the list on the front page here. A whole ten-year game, played on the cartridge by a program, gave the 174 letters `report.py` said it should.
@@ -307,3 +317,46 @@ A long voyage does not fit in one code. Quadrants that were only passed through 
 The names are not in the link. The page makes the galaxy again from its seed, by the same shift register the cartridge has. The captains that fly the simulated voyages are careful and never lost a ship, so two careless ones were written: one that fights every raider and never mends the hull, and one that forgets the fuel.
 
 The page went live the same day, with the cartridge that makes the code.
+
+## 2026-12-30: Roadside, the fourth of Keepers
+
+The same steps: a page with simulated games first, for Michael to look at, before any change to the cartridge.
+
+**What a link holds.** Every building there was: its kind, the season it went up, the season it came down if it did, the cars it served, how many were on a second stop, how many gave up waiting, and the seasons its hand was paid for. Then the billboards, the exit sign, the takings of each season, and the till, the loan and the town's name as each year ended. The sums for the whole game are exact, and the interest is what is left when all the rest is known. A full street over ten years is about 180 letters of the 184 there are, with nothing left out. A town that is built and pulled down over and over leaves more out, in three steps, and the page says so.
+
+**The notes are kept apart.** In Airfield the players built through a door the notes did not watch, and in Junction a name in the notes was also a name in the players' referee. Here the notes are one object of their own, and the test holds the street the notes add up to against what stands on the game's own lots. The model has one new hook, for a car that gives up. Games played with it and without it are the same.
+
+**The look.** A large-letter postcard, with the town's name in the letters and its own buildings along the bottom. A new font, Pacifico, does the script.
+
+**The advice was tested before it was written.** A hundred games on each level, one habit changed at a time, by `tools/road_study.py`. The good player fills the street by the end of 1954 with all six kinds, hires from the third building and never borrows above $7,000. Its middle town was worth $108,540 on easy, $88,570 on normal and $63,830 on hard, with the till let hold any sum, and none closed. The differences:
+
+| Changed | Easy | Normal | Hard |
+| --- | --- | --- | --- |
+| Five buildings | -$51,790 | -$39,160 | -$28,230 |
+| Eight buildings | -$48,710 | -$39,440 | -$31,050 |
+| Borrows no more than the $3,000 it began with | -$33,620 | -$61,390 | -$58,350 |
+| Borrows up to $9,000 | +$8,030 | +$6,940 | closed in 78 of 100 |
+| Keeps nothing in the till when it builds | closed in 52 of 100 | closed in 50 | closed in 99 |
+| Hires from the fifth building | -$4,050 | -$14,180 | -$13,030 |
+| Hires from the sixth | closed in 84 | closed in 99 | closed in 99 |
+| No hand at the garage | -$39,570 | -$31,570 | -$20,880 |
+| No diner | -$63,670 | -$62,840 | closed in 95 |
+| No motel | -$23,100 | -$20,220 | -$23,750 |
+| No garage | -$330 | +$1,510 | +$630 |
+| No drive-in | -$6,120 | -$3,680 | -$4,140 |
+| Like beside like | -$14,530 | -$13,290 | -$12,310 |
+| Restocks only when it is empty | -$33,910 | -$31,920 | -$30,430 |
+| Restocks at three left | -$630 | -$1,030 | -$250 |
+| No exit sign | -$40,290 | -$38,820 | -$34,500 |
+| The exit sign in spring 1957, not 1955 | -$680 | +$150 | +$200 |
+| Three billboards | -$4,180 | -$4,010 | -$3,820 |
+| Every hand let go in 1957 | -$54,510 | -$38,870 | -$27,040 |
+| Sold at the end of 1956 | -$33,850 | -$17,860 | -$6,480 |
+| Stands about for a third of the time | -$9,800 | -$9,250 | -$5,880 |
+
+Four things in the manual do not hold as they are written:
+
+- It says a hand at a quiet building costs more than he takes after the bypass. In a full street with the exit sign that loses money: at curios $22,780, $7,230 and $1,790, at the drive-in $15,260, $4,530 and $1,400. Only the garage on hard gained, $1,550. It is right for a town with no exit sign on normal and hard, where doing without hands at the curios, the garage and the drive-in gained $6,420 and $8,350, and for a town of five buildings at its motel and garage, by $1,250 to $1,980.
+- It says to build in spring. Waiting for spring made no difference to a player who otherwise builds as soon as he can pay. Building only in summer lost $20,740, $17,900 and $11,250.
+- It says to have some of every kind. The garage and the curios made no difference if gas stations stood there. The diners and the motels are the ones that count.
+- It says the exit sign keeps about half the traffic that would be lost. By the rules it keeps about a third, which leaves the road about twice as busy as it would be.
