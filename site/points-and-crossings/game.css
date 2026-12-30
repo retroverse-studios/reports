@@ -1,0 +1,46 @@
+/* Points & Crossings' report: black, as a television is behind the picture, with the cartridge's own colours. On paper, black on white. */
+.points-and-crossings, .page-points-and-crossings { --yellow:#fcfc54; --gold:#e8b83a; --red:#ff6b5e; }
+.points-and-crossings { --sheet:#141414; --ink:#ececec; --soft:#b4b4b4; --line:#3c3c3c; color:var(--ink); font:400 1.05rem/1.55 Barlow, system-ui, sans-serif; }
+.points-and-crossings .sheet { background:var(--sheet); padding:1.5rem 1.8rem 1.7rem; margin:0 0 1rem; }
+.points-and-crossings h1, .points-and-crossings h2, .points-and-crossings h3 { font-family:'Barlow Condensed', sans-serif; font-weight:700; line-height:1.1; margin:0 0 .6rem; }
+.points-and-crossings h2 { font-size:1.9rem; } .points-and-crossings h3 { font-size:1.3rem; margin:1.1rem 0 .3rem; }
+.points-and-crossings p { margin:.4rem 0; max-width:44rem; } .points-and-crossings .small { font-size:.93rem; color:var(--soft); }
+.points-and-crossings .mast { font:700 1.3rem/1 'Barlow Condensed', sans-serif; color:var(--yellow); margin-bottom:.9rem; }
+.points-and-crossings h1 input { font:700 clamp(1.8rem, 6vw, 3rem)/1.1 'Barlow Condensed', sans-serif; color:inherit; background:none; border:0; border-bottom:2px dashed var(--line); border-radius:0; padding:.1rem 0; width:min(100%, 34rem); }
+.points-and-crossings h1 input::placeholder { color:var(--soft); opacity:1; } .points-and-crossings .printed { display:none; }
+.points-and-crossings .far { display:flex; align-items:baseline; gap:.8rem; margin:1.2rem 0 0; font-family:'Barlow Condensed', sans-serif; font-weight:700; line-height:.9; color:var(--yellow); }
+.points-and-crossings .far b { font-size:clamp(5rem, 20vw, 9rem); font-variant-numeric:tabular-nums; } .points-and-crossings .far span { font-size:2rem; }
+.points-and-crossings .stamp { font:700 1.7rem/1.15 'Barlow Condensed', sans-serif; margin:.7rem 0 .2rem; } .points-and-crossings .lead { font-size:1.2rem; }
+.points-and-crossings .nums { display:grid; grid-template-columns:repeat(4, auto); gap:1rem 2.4rem; justify-content:start; margin:1.4rem 0 0; } .points-and-crossings .nums div { display:flex; flex-direction:column; }
+.points-and-crossings .nums dt { order:2; color:var(--soft); max-width:9rem; line-height:1.25; } .points-and-crossings .nums dd { margin:0; font:700 2.6rem/1.1 'Barlow Condensed', sans-serif; font-variant-numeric:tabular-nums; }
+
+.points-and-crossings .strip svg { display:block; width:100%; margin-top:.7rem; }
+.points-and-crossings svg text { font:600 15px Barlow, sans-serif; fill:var(--ink); } .points-and-crossings svg .place.not { fill:var(--soft); opacity:.6; } .points-and-crossings svg .coins { font-weight:700; }
+.points-and-crossings svg .at { font-weight:700; } .points-and-crossings svg .at.last { fill:var(--yellow); }
+.points-and-crossings .rail { stroke:#cfcfcf; stroke-width:2; fill:none; } .points-and-crossings .edge { stroke:#000; stroke-width:2; }
+.points-and-crossings .pin { stroke:var(--ink); stroke-width:2; } .points-and-crossings .pin.last { stroke:var(--yellow); } .points-and-crossings .coin { fill:var(--gold); }
+
+.points-and-crossings table { border-collapse:collapse; width:100%; } .points-and-crossings th, .points-and-crossings td { text-align:left; font-weight:400; padding:.4rem .8rem .4rem 0; border-bottom:1px solid var(--line); vertical-align:top; }
+.points-and-crossings thead th { color:var(--soft); } .points-and-crossings .list tbody th { font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.points-and-crossings .sums td, .points-and-crossings .sums thead th:last-child { text-align:right; padding-right:0; } .points-and-crossings .sums td { font-weight:700; font-variant-numeric:tabular-nums; }
+.points-and-crossings .pair { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:2.4rem; align-items:start; }
+.points-and-crossings .look ul { margin:0; padding-left:1.2rem; max-width:44rem; } .points-and-crossings .look li { margin:.45rem 0; }
+@media (max-width:640px) {
+  .points-and-crossings .sheet { padding:1.1rem 1rem 1.3rem; } .points-and-crossings .nums { grid-template-columns:repeat(2, minmax(0,1fr)); gap:1rem; } .points-and-crossings .pair { grid-template-columns:minmax(0,1fr); gap:1.2rem; }
+  .points-and-crossings svg text { font-size:13px; }
+  .points-and-crossings .list, .points-and-crossings .list tbody { display:block; } .points-and-crossings .list thead { display:none; }
+  .points-and-crossings .list tr { display:grid; grid-template-columns:6.5rem minmax(0,1fr); border-bottom:1px solid var(--line); padding:.5rem 0; } .points-and-crossings .list th, .points-and-crossings .list td { border:0; padding:.1rem .5rem .1rem 0; } .points-and-crossings .list td:nth-child(n+3) { grid-column:2; }
+}
+/* the page round the report */
+.page-points-and-crossings { --ground:#000; --card:#1c1c1c; --ink:#ececec; --soft:#b4b4b4; --line:#3c3c3c; --go:#fcfc54; --game:#e8b83a; }
+.page-points-and-crossings .top { background:#000; border-bottom:1px solid var(--line); } .page-points-and-crossings .btn:hover:not(:disabled):hover { background:#333; }
+.page-points-and-crossings .btn.go { color:#000; } .page-points-and-crossings .btn.go:hover:not(:disabled):hover { background:#fff; color:#000; }
+.page-points-and-crossings .notice { color:#1a1a1a; } .page-points-and-crossings .again a { font-weight:700; } .page-points-and-crossings .qr { max-width:220px; }
+@media print {
+  .page-points-and-crossings { background:#fff; }
+  .points-and-crossings { --sheet:#fff; --ink:#111; --soft:#555; --line:#ccc; --yellow:#111; --gold:#c98a10; font-size:10pt; line-height:1.35; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .points-and-crossings .sheet { padding:.4rem 0; margin:0 0 .5rem; break-inside:avoid; } .points-and-crossings .far { margin-top:.4rem; } .points-and-crossings .far b { font-size:64pt; } .points-and-crossings .nums { margin-top:.6rem; } .points-and-crossings .nums dd { font-size:20pt; }
+  .points-and-crossings .way { break-inside:auto; } .points-and-crossings .strip svg { max-width:138mm; margin-top:.2rem; break-inside:avoid; } .points-and-crossings h2, .points-and-crossings h3 { break-after:avoid; margin-top:.4rem; }
+  .points-and-crossings h1 input, .points-and-crossings .again { display:none; } .points-and-crossings .printed { display:block; font-size:26pt; }
+  .points-and-crossings th, .points-and-crossings td { padding:.2rem .6rem .2rem 0; } .points-and-crossings .look li { margin:.2rem 0; } .points-and-crossings .pin.last { stroke:#111; }
+}

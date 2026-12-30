@@ -452,3 +452,11 @@ Type 3E, and REPORT CODE and PLAY AGAIN at the end, as in the other Keepers game
 ## 2026-12-31: Roadside makes its own code
 
 Type 3E, and REPORT CODE and PLAY AGAIN at the end. Michael scanned the code and the report opened. The cartridge and *Eight Towns* went on the game's page, and Roadside joined the list on the front page here.
+
+## 2026-12-31: Points & Crossings' runs
+
+Michael asked for a report at the end of a run: a simple one in the game, and a code to a fuller one here. The letter is T, for tracks.
+
+A run is drawn as a strip of the places it went through, a lap to a row, in the cartridge's own skies, skylines and ground, half by day and half by night. A pin stands where each crash was, with what was run into. The code has room for the first four crashes and the last, and for the coins of the first ten places. The page says so when a run was longer than that.
+
+The other pages show games played by a model of the rules. Here the player is a program that plays the cartridge itself in an emulator. It sees the screen a little late, makes slips and gets tired. The first one never got tired, and some of its runs had not ended after five minutes.

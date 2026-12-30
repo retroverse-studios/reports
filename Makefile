@@ -1,6 +1,6 @@
 PYPY ?= python3
 PY ?= python3
-.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields linerules lines linestudy linecourse eightlines roadrules roads roadstudy roadcourse eighttowns islerules isles islestudy voyagerules voyages pages test
+.PHONY: runrules runs show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields linerules lines linestudy linecourse eightlines roadrules roads roadstudy roadcourse eighttowns islerules isles islestudy voyagerules voyages pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -114,9 +114,16 @@ voyagerules:    ## the galaxy of Long Haul, from the repo beside this one
 	python3 -B tools/voyages.py rules
 voyages:        ## fly the simulated voyages of Long Haul again (make voyages PY=pypy3 takes five seconds, and python3 some minutes)
 	$(PY) -B tools/voyages.py
+runrules:       ## the places of Points & Crossings, from the repo beside this one (`make` there first)
+	python3 -B tools/runs.py rules
+runs:           ## play the simulated runs of Points & Crossings again, on the cartridge itself, some minutes
+	python3 -B tools/runs.py play
+	python3 -B tools/runs.py
+build/runs.json:
+	python3 -B tools/runs.py play
 pages:          ## AI-USE.md as a page of the site
 	node ../landing-kit/pages.mjs
-test: samples tales heroes cases counties realms arcades parks fields lines roads isles voyages
+test: samples tales heroes cases counties realms arcades parks fields lines roads isles voyages build/runs.json
 	node tests/test.mjs
 	node tests/tales.mjs
 	node tests/heroes.mjs
@@ -130,3 +137,4 @@ test: samples tales heroes cases counties realms arcades parks fields lines road
 	node tests/roads.mjs
 	node tests/isles.mjs
 	node tests/voyages.mjs
+	node tests/runs.mjs

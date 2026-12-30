@@ -24,6 +24,8 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 *Airfield*, the sixth game of *Keepers*, has [a page](https://reports.retroverse.studio/airfield/) with [eight fields kept by a program](https://reports.retroverse.studio/airfield/samples.html). The cartridge makes the code. A game opens as the field from the air, with its name in white letters on the grass, and then what was built season by season over the takings and the bills. Below are the planes that landed and the ones that flew on, where the money came from and went, what each place, hangar, runway and the hand brought in, and a logbook in words. What a link holds is in the `keepers` repo, in `games/06-airfield/tools/report.py`.
 
+*Points & Crossings* has [a page](https://reports.retroverse.studio/points-and-crossings/) with [simulated runs](https://reports.retroverse.studio/points-and-crossings/samples.html), which a program played on the cartridge itself. The cartridge makes the code after GAME OVER. A run opens as a strip of the places it went through, in the cartridge's own pictures, with a pin where each crash was, and then the coins of each place and what the numbers say.
+
 *Long Haul* has [a page](https://reports.retroverse.studio/long-haul/) with [eight voyages flown by programs](https://reports.retroverse.studio/long-haul/samples.html). The cartridge keeps a ledger as the ship goes, and makes the code from the bridge, and when a voyage ends. A voyage opens as a navigator's chart with the route on it, which can be flown again stop by stop, and then the ship's books: what each good made after its cost, the jobs, the fuel, the repairs and the upgrades. The link has the seed of the galaxy, and the page works out the names of the worlds from it. What a link holds is in that repo's `rom/tools/report.py`.
 
 *Roadside*, the fourth game of *Keepers*, has [a page](https://reports.retroverse.studio/roadside/) with [eight towns run by a program](https://reports.retroverse.studio/roadside/samples.html). The cartridge makes the code. A game opens as a large-letter postcard of the 1950s, with the town's name in the letters, and then the street lot by lot and when each building went up. Below are the takings against the bills, what each building and its hired hand earned, what became of every car that turned off, how busy the road was before and after the bypass, the till and the loan, and a logbook in words. What a link holds is in the `keepers` repo, in `games/04-roadside/tools/report.py`.
@@ -79,13 +81,15 @@ make eightfields  make them a guide, in build/ to look at (`python3 -B tools/eig
 make eightcounties   make them a book, as a draft in build/
 make realmstudy   work out what the games of Stake & Claim can teach
 make eightrealms  make them a book, as a draft in build/
+make runrules  fetch the places of Points & Crossings, when that game has a new edition of them
+make runs     play the simulated runs of Points & Crossings again, some minutes
 make voyagerules  fetch the galaxy of Long Haul, when that game has a new edition of it
 make voyages  fly the simulated voyages of Long Haul again, five seconds with PyPy (`make voyages PY=pypy3`)
 make pages    make the site's page of AI-USE.md again, with the studio's landing kit
 make test     check the links and the history
 ```
 
-`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep`, `please-go-on`, `county-seat`, `stake-and-claim`, `long-haul` and `keepers` repos beside this one, whose rules play the towns, the tales, the heroes, the cases, the counties, the realms, the arcades, the parks, the airfields, the railways, the roadside towns, the islands and the voyages, and `make test` needs Node as well.
+`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep`, `please-go-on`, `county-seat`, `stake-and-claim`, `long-haul`, `points-and-crossings` and `keepers` repos beside this one, whose rules play the towns, the tales, the heroes, the cases, the counties, the realms, the arcades, the parks, the airfields, the railways, the roadside towns, the islands and the voyages, and `make test` needs Node as well.
 
 ## How it is put together
 
@@ -120,6 +124,8 @@ make test     check the links and the history
 | `tools/parks.py` | Fetches the rules and the animals of *Paddock*, and plays its simulated games |
 | `tools/arcade_study.py`, `tools/arcade_words.py`, `tools/eightarcades.py` | The same for *Arcade*: how each simulated game was heading in every month, what one change would have done, and what 53 habits are worth. Then [*Eight Arcades*](https://keepers.retroverse.studio/arcade/eight-arcades.html), the strategy guide, a page and a PDF in the `keepers` repo |
 | `tools/park_study.py`, `tools/park_words.py`, `tools/eightparks.py` | The same for *Paddock*, season by season, with 52 habits. It makes [*Eight Parks*](https://keepers.retroverse.studio/paddock/eight-parks.html), the strategy guide, a page and a PDF in the `keepers` repo |
+| `site/points-and-crossings/` | *Points & Crossings*' page. `link.js` reads a run, `count.js` puts it into words, and `edition-1.js` has the places as the cartridge draws them. The same rule holds: an edition never changes |
+| `tools/runs.py` | Fetches the places of *Points & Crossings*, has the game repo's `tools/runs.mjs` play the simulated runs, and makes their codes |
 | `tools/voyages.py` | Fetches the galaxy of *Long Haul*, and flies its simulated voyages |
 | `tools/lines.py`, `tools/line_study.py` | *Junction*'s simulated games, and what 46 habits are worth, one at a time |
 | `tools/line_course.py`, `tools/line_words.py`, `tools/eightlines.py` | How each of those games was heading in every season, what one change would have done, and the habits again. They make [*Eight Lines*](https://keepers.retroverse.studio/junction/eight-lines.html), the strategy guide, a page and a PDF in the `keepers` repo |

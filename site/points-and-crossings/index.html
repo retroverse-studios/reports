@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Points &amp; Crossings: your runs</title>
+<meta name="description" content="Reports of your runs in Points &amp; Crossings for the Atari 2600: how far you got, what you ran into and where, and the coins you picked up. Print them, and keep your runs in your browser.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="game.css">
+<script type="module">
+import game from "./game.js";
+import start from "../shell.js";
+start(game);
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">Points &amp; Crossings: your runs</a>
+  <nav><a href="#history">Your runs</a><a href="https://points-and-crossings.retroverse.studio/">The game</a></nav>
+</div></header>
+<main class="wrap">
+<noscript><p class="notice">This page needs JavaScript to draw a report.</p></noscript>
+<p id="notice" class="notice" role="status" hidden></p>
+
+<section id="open" hidden>
+  <div class="tools">
+    <button class="btn go" type="button" id="save">Save to your runs</button>
+    <button class="btn" type="button" id="print">Print, or save as PDF</button>
+    <button class="btn" type="button" id="book" hidden>Print the book</button>
+    <button class="btn" type="button" id="copy">Copy the link</button>
+  </div>
+  <article id="report"></article>
+</section>
+
+<section id="intro" hidden>
+  <h1>How did your run go?</h1>
+  <p>In Points &amp; Crossings, when the game is over, push the joystick down for the report of your run, and down again for a square code. Point your phone's camera at it, and the run opens here: the places you went through, what you ran into and where, and the coins you picked up.</p>
+  <p>To see what one looks like, open <a href="samples.html">a simulated run</a>.</p>
+</section>
+
+<section id="history" tabindex="-1">
+  <h2>Your runs</h2>
+  <p id="none">Nothing saved yet. Open a report and press Save to your runs.</p>
+  <div id="have" hidden>
+    <div class="filters" id="sorts" hidden></div>
+    <div id="bests" class="bests" hidden></div>
+    <ul id="list"></ul>
+  </div>
+  <div class="tools">
+    <button class="btn" type="button" id="export">Save an archive</button>
+    <button class="btn" type="button" id="import">Load an archive</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+  <p class="small">Your runs are kept in this browser, on this device, and nowhere else. No server is sent them. If you clear the browser's data they go too, and a phone may clear them by itself after some weeks, so save an archive now and then. An archive also moves your runs to another device.</p>
+</section>
+</main>
+<footer class="wrap small"><p>Made with the help of generative AI models, under the direction of Michael Borck. <a href="../ai-use.html">How AI was used</a>.</p></footer>
+</body>
+</html>
