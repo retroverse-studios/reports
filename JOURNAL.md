@@ -360,3 +360,7 @@ Four things in the manual do not hold as they are written:
 - It says to build in spring. Waiting for spring made no difference to a player who otherwise builds as soon as he can pay. Building only in summer lost $20,740, $17,900 and $11,250.
 - It says to have some of every kind. The garage and the curios made no difference if gas stations stood there. The diners and the motels are the ones that count.
 - It says the exit sign keeps about half the traffic that would be lost. By the rules it keeps about a third, which leaves the road about twice as busy as it would be.
+
+## 2026-12-30: Airfield makes its own code
+
+The same move as Paddock's: type 3E, and REPORT CODE and PLAY AGAIN at the end. Michael scanned the code and the report opened. The cartridge and *Eight Fields* went on the game's page, and Airfield joined the list on the front page here.
