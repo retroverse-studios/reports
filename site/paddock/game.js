@@ -66,7 +66,7 @@ function hover(box, f, r, lines) {
 }
 const people = (n) => `${num(n)} ${n === 1 ? "visitor was" : "visitors were"}`;
 const said = (r, e) => (e.what === BUILT ? `Pen ${e.pen + 1} built` : e.what === FENCE ? `Pen ${e.pen + 1}: ${FENCES[e.grade]} fence` : `${cap(beast(r, e.kind))} ${{ [BOUGHT]: "bought", [LEFT]: "sold", [DIED]: "died", [ESCAPE]: "got out" }[e.what]}`);
-function pens(r, box) {
+export function pens(r, box) {
   const H = 62, f = frame(box, H * PENS, "The five pens, one above the other, season by season: which animal stood in each, its fence, and when one got out. The day book below says the same in words.", { left: 26, top: 6 }), small = f.W < 560, end = r.seasons;
   for (let p = 0; p < PENS; p++) {
     const y = f.T + H * p, pen = r.pens[p], built = pen.built;
@@ -237,8 +237,8 @@ export function notes(r) {
   const cheap = sum(r.years, (v) => v.cheap), dear = sum(r.years, (v) => v.dear), hungry = worst((v) => v.hungry), weak = worst((v) => v.weak);
   if (cheap >= 16) look.push(`The ticket was below the fair price for about ${cheap} weeks. Look at FAIR in the books whenever an animal arrives.`);
   if (dear >= 16) look.push(`The ticket was above the fair price for about ${dear} weeks. Each of those weeks takes 2 off the park's name.`);
-  if (hungry.v >= .125) look.push(`In ${1925 + hungry.y} the animals went hungry ${share(hungry.v)}. A hungry animal draws a quarter fewer people and wears its fence twice as fast. Feed on the way past, before the post turns grey.`);
-  if (weak.v >= .09) look.push(`In ${1925 + weak.y} the fences were weak enough to give way ${share(weak.v)}. Mend all the fences each time you are out at that end.`);
+  if (hungry.v >= .125) look.push(`In ${1925 + hungry.y} the animals went hungry ${share(hungry.v)}. A hungry animal draws a quarter fewer people and wears its fence twice as fast. Feed an animal a little before it turns grey.`);
+  if (weak.v >= .09) look.push(`In ${1925 + weak.y} the fences were weak enough to give way ${share(weak.v)}. Mend a fence when it is down to two rails.`);
   const died = r.events.filter((e) => e.what === DIED);
   if (died.length) look.push(`${cap(and([...new Set(died.map((e) => `the ${beast(r, e.kind)}`))]))} died${died.length > 1 ? `, ${num(died.length)} animals in all` : ""}. The vet costs $${R.vet}, and an animal left sick for more than four weeks is lost.`);
   if (r.short > r.seasons / 5) look.push(`The till could not pay all the costs in ${r.short} of ${r.seasons} seasons, the first of them ${when(r.first - 1)}. What it cannot pay goes on the loan.`);

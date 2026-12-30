@@ -43,6 +43,8 @@ make rules    fetch the lands and rules of Stake & Claim, when that game has a n
 make realms   play the simulated games of Stake & Claim again
 make arcaderules  fetch the rules of Arcade, when that game has a new edition of them
 make arcades  play the simulated games of Arcade again
+make parkstudy  work out what the games of Paddock can teach, about ten minutes with PyPy (`make parkstudy PY=pypy3`)
+make eightparks  make them a guide, in build/ to look at (`python3 -B tools/eightparks.py publish` puts it in keepers)
 make arcadestudy  work out what the games of Arcade can teach, about half an hour
 make eightarcades  make them a guide, in build/ to look at (`python3 -B tools/eightarcades.py publish` puts it in keepers)
 make parkrules  fetch the rules and the animals of Paddock, when that game has a new edition of them
@@ -83,6 +85,7 @@ make test     check the links and the history
 | `tools/arcades.py` | Fetches the rules of *Arcade*, and plays its simulated games |
 | `tools/parks.py` | Fetches the rules and the animals of *Paddock*, and plays its simulated games |
 | `tools/arcade_study.py`, `tools/arcade_words.py`, `tools/eightarcades.py` | The same for *Arcade*: how each simulated game was heading in every month, what one change would have done, and what 53 habits are worth. Then [*Eight Arcades*](https://keepers.retroverse.studio/arcade/eight-arcades.html), the strategy guide, a page and a PDF in the `keepers` repo |
+| `tools/park_study.py`, `tools/park_words.py`, `tools/eightparks.py` | The same for *Paddock*, season by season, with 52 habits. It makes *Eight Parks*, the strategy guide |
 | `tools/study.py`, `tools/eight.py` | Find where each simulated hero was won or lost, and make [Eight Heroes](https://phosphor-deep.retroverse.studio/heroes.html), a page and a PDF in the `phosphor-deep` repo |
 | `tools/simulate.py`, `tools/serve.py`, `tools/tiles.py` | The simulated towns, a small server to show the site, and the game's pictures for the page |
 

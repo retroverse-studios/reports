@@ -1,5 +1,6 @@
 PYPY ?= python3
-.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parks pages test
+PY ?= python3
+.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -57,6 +58,12 @@ eightarcades:  ## the simulated games as a guide, a draft in build/ (add publish
 	python3 -B tools/eightarcades.py
 parkrules:      ## the rules of Paddock and its animals, from the keepers repo beside this one
 	python3 -B tools/parks.py rules
+parkstudy:     ## what those games can teach, about ten minutes with PyPy (make parkstudy PY=pypy3), two hours without
+	$(PY) -B tools/park_study.py changes
+	$(PY) -B tools/park_study.py chances 60
+	$(PY) -B tools/park_study.py habits 300
+eightparks:    ## the simulated games as a guide, a draft in build/ (add publish to the command for the game's own site)
+	python3 -B tools/eightparks.py
 parks:          ## play the simulated games of Paddock again
 	python3 -B tools/parks.py
 arcaderules:    ## the rules of Arcade, from the keepers repo beside this one

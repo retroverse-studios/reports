@@ -211,3 +211,11 @@ Michael scanned it and the report opened. The cartridge, the manual and *Eight A
 **How it looks.** *Arcade* was a trade paper. This one is a county park's poster of the 1930s, with the animals as the cartridge draws them. Under it are the five pens one above the other, as on the television, with the seasons along them.
 
 **What the page works out.** The code does not say what each animal brought in. The page shares each season's takings out by the animals' draws, and is out by 2% in the middle case. Its first sum for the feed was out by a third, because players feed at different times. The code has all the other money in it, so what is left over must be feed, mending and the vet, and the page now uses that. The middle case is out by 16%, and the page says these two columns are near and not exact.
+
+**The guide: *Eight Parks*, a draft.** Michael liked the report and asked for the guide. The method is that of *Eight Arcades*, by the season. The study plays more than 50,000 games, some from the start and some from part of the way through. With PyPy that takes minutes, not hours. It found three pieces of our own advice that were wrong.
+
+- The manual said to feed an animal on the way past, as soon as it will eat. A feed costs the same whether the animal is a little hungry or very hungry, so that keeper pays for three feeds where one would do. On normal it takes the middle game from $87,605 to $21,420. The time to feed is a little before the animal turns grey.
+- It said to mend every fence while you are out there. A mend costs the same too. Two rails is the time.
+- It said to sell the stegosaur to make room for the tyrannosaur. The triceratops is the one to sell. It draws a little less, and it costs more to feed and to look after. On hard that takes the middle game from $45,930 to $64,655.
+
+The biggest mistake in the book is not one that any of the eight parks made: a ticket one dollar over the fair price closes every park, on every level.
