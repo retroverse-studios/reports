@@ -448,3 +448,7 @@ The same move as Paddock's: type 3E, and REPORT CODE and PLAY AGAIN at the end. 
 ## 2026-12-31: Junction makes its own code
 
 Type 3E, and REPORT CODE and PLAY AGAIN at the end, as in the other Keepers games. Michael scanned the code and the report opened. The cartridge and *Eight Lines* went on the game's page, and Junction joined the list on the front page here.
+
+## 2026-12-31: Roadside makes its own code
+
+Type 3E, and REPORT CODE and PLAY AGAIN at the end. Michael scanned the code and the report opened. The cartridge and *Eight Towns* went on the game's page, and Roadside joined the list on the front page here.
