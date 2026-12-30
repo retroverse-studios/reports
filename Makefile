@@ -1,5 +1,5 @@
 PYPY ?= python3
-.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms pages test
+.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcades pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -49,12 +49,17 @@ realmstudy:     ## what those games can teach, about ten minutes on a quiet comp
 	python3 -B tools/realm_study.py rivals 6
 eightrealms:    ## the simulated games as a book, a draft in build/ (add publish to the command for the game's own site)
 	python3 -B tools/eightrealms.py
+arcaderules:    ## the rules of Arcade, from the keepers repo beside this one
+	python3 -B tools/arcades.py rules
+arcades:        ## play the simulated games of Arcade again
+	python3 -B tools/arcades.py
 pages:          ## AI-USE.md as a page of the site
 	node ../landing-kit/pages.mjs
-test: samples tales heroes cases counties realms
+test: samples tales heroes cases counties realms arcades
 	node tests/test.mjs
 	node tests/tales.mjs
 	node tests/heroes.mjs
 	node tests/cases.mjs
 	node tests/counties.mjs
 	node tests/realms.mjs
+	node tests/arcades.mjs

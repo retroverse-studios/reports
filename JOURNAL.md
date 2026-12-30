@@ -172,3 +172,13 @@ The check that holds the words to the games stopped the book twice, over an inco
 **"Happy, please publish."** Michael's word, 30 December. The book and the cartridge went on the game's page, with the how-to-play page and the manual to match.
 
 A picture of the code's screen, taken for that page, showed a fault the tests had passed. The two lines of words under the code were garbled: half the letters were drawn on top of the other half. This game's own pictures do not use the kit's text, so nothing had set it to the steady picture that *County Seat* has. The tests had compared the words in memory and the code on the screen, and never the words on the screen. One setting mended it, and `make shot` now reads the words back from the picture.
+
+## 2026-12-30: Arcade, the first of Keepers
+
+"Let's start on the Keepers series." Michael had put Arcade first, and a page with simulated games comes before any change to a cartridge.
+
+**What to send.** The game runs in real time for 36 months, so it cannot be sent move by move. Michael had asked for a ledger of each machine on 12 December, what it cost and what it earned, and the cartridge had 2 bytes of memory spare for the 54 it wanted. So the ledger is the middle of the report. A code has room for every machine of a usual game, about 20, with each month's takings and the till and the loan every three months. What a machine cost, its pull and its power are worked out by the page from the rules.
+
+**Two sizes guessed wrong.** Three bits seemed plenty for repairs, and a busy machine is repaired 50 times and more. A machine at 50c can take $12,000, twice what the link first allowed, and a good player's till also ran over. The test found the last one.
+
+**What the ledger showed.** In seven of the eight simulated arcades the best machine was the cheapest, the Silverball: $500, and about $5,000 taken. So a player was made to buy nothing else. It stayed open in 48 games of 48, and on hard its middle game was worth $8,715, an ARCADE KING. The player who buys the machine with the most pull stayed open in 33 of the 48. New machines are what the game is meant to be about, so the numbers need another look. Making the Silverball dearer or quicker to fade is no cure by itself: every other plan leans on it too, and they all did worse. Nothing in the rules has been changed.
