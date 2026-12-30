@@ -1,5 +1,5 @@
 PYPY ?= python3
-.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcades pages test
+.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -49,6 +49,12 @@ realmstudy:     ## what those games can teach, about ten minutes on a quiet comp
 	python3 -B tools/realm_study.py rivals 6
 eightrealms:    ## the simulated games as a book, a draft in build/ (add publish to the command for the game's own site)
 	python3 -B tools/eightrealms.py
+arcadestudy:   ## what those games can teach, about half an hour
+	python3 -B tools/arcade_study.py changes
+	python3 -B tools/arcade_study.py chances
+	python3 -B tools/arcade_study.py habits
+eightarcades:  ## the simulated games as a guide, a draft in build/ (add publish to the command for the game's own site)
+	python3 -B tools/eightarcades.py
 arcaderules:    ## the rules of Arcade, from the keepers repo beside this one
 	python3 -B tools/arcades.py rules
 arcades:        ## play the simulated games of Arcade again

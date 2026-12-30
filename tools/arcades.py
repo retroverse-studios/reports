@@ -120,7 +120,7 @@ def main():
         f.write(page)
     os.makedirs(os.path.join(HERE, "..", "build"), exist_ok=True)
     with open(os.path.join(HERE, "..", "build", "arcades.json"), "w") as f:
-        json.dump(dict(samples=[h[:2] for _, h in told], more=more), f)
+        json.dump(dict(samples=[h for _, h in told], more=more), f)
     left = [report.unpack(k)["left"] for k, _ in more]
     print(f"{len(more)} more for the test. The longest link is {max(len(k) for k, _ in more)} letters of {report.MOST + 1}. Left out: {({v: left.count(v) for v in sorted(set(left))})}")
 

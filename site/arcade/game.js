@@ -147,7 +147,7 @@ export function notes(r) {
   if (r.months > peak && r.by[peak].draw < FULL_HOUSE * .75) look.push(`When the crowd was at its biggest, in ${when(peak)}, the machines' pull above ${R.over} came to ${r.by[peak].draw}. It takes ${FULL_HOUSE} to draw everyone, so about ${Math.round(100 - r.by[peak].drew / r.by[peak].crowd * 100)} children in 100 never came in.`);
   const full = worst((v) => v.full), broken = worst((v) => v.broken), went = worst((v) => v.went);
   if (full.v >= .06) look.push(`In ${1981 + full.y} a machine stood with a full box ${inTen(full.v)}. A full box takes no more coins, so walk the rows and empty them before they fill.`);
-  if (broken.v >= .09) look.push(`In ${1981 + broken.y} a machine stood broken ${inTen(broken.v)}. Every repair brings a machine back a little worse, so an old one breaks more and more often. That is the time to sell it.`);
+  if (broken.v >= .09) look.push(`In ${1981 + broken.y} a machine stood broken ${inTen(broken.v)}. It earns nothing until you reach it, so go to a broken one first. Its first repairs each bring it back a little worse, but a new machine costs far more than they do.`);
   if (r.short > 2) look.push(`The till could not pay all the bills in ${r.short} of ${r.months} months, the first of them ${when(r.first - 1)}. What it cannot pay goes on the loan, and the loan costs about $15 a month for every $1,000.`);
   const dear = M.filter((m) => m.dear && pull(R, m.kind, m.sold ?? r.months - 1) < 9), idle = dear.filter((m) => pull(R, m.kind, m.month) < 5);
   if (idle.length > 2) look.push(`${idle.length} machines with a pull of 4 or less were at 50c. A child counts a 50c machine as four less pull, so nobody plays those at all, and they bring nobody in.`);

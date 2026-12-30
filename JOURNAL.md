@@ -186,3 +186,10 @@ A picture of the code's screen, taken for that page, showed a fault the tests ha
 **The retune, the same day.** Michael said to retune *Arcade* first. Machines and rent now cost less, and only a machine's pull above 3 brings children in ([the numbers](https://github.com/retroverse-studios/keepers/blob/main/games/01-arcade/docs/02-balance.md)). He remembered the Keepers games as balanced already, and they had been, but by a handful of code players who all shopped sensibly. Nobody had tried to beat the rules on purpose. He had the new version put on the game's page, and asked for the other five to be searched in the same way.
 
 Edition 1 of *Arcade*'s rules was written again to match. That is allowed only because no cartridge had made a code yet. The eight arcades were played again too, each in its own style: keeping up with the hits, too much too soon, nothing but Silverballs, buying into the crash, selling at the top, and so on. The Silverball arcade now closes in its last month.
+
+**The guide: *Eight Arcades*, a draft.** Michael liked the report and asked for the strategy guide. It uses the method of the other books: finish each game from every month, change one thing at a time, then change one habit at a time over whole games. Two pieces of our own advice turned out to be wrong.
+
+- The manual said to sell a machine after three repairs. A player who does that closes in 98 games of 100 or more, on every level. A busy machine is repaired dozens of times, and a repair costs $30. The manual and the report's page now say to go on repairing.
+- The best single habit is to sell a machine when its pull drops to 3. On normal it takes the middle game from $5,355 to $7,430.
+
+An arcade is worth most at the end of April 1983, on all three levels.

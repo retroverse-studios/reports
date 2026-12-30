@@ -41,6 +41,8 @@ make rules    fetch the lands and rules of Stake & Claim, when that game has a n
 make realms   play the simulated games of Stake & Claim again
 make arcaderules  fetch the rules of Arcade, when that game has a new edition of them
 make arcades  play the simulated games of Arcade again
+make arcadestudy  work out what the games of Arcade can teach, about half an hour
+make eightarcades  make them a guide, as a draft in build/
 make eightcounties   make them a book, as a draft in build/
 make realmstudy   work out what the games of Stake & Claim can teach
 make eightrealms  make them a book, as a draft in build/
@@ -74,6 +76,7 @@ make test     check the links and the history
 | `tools/realm_study.py`, `tools/realm_words.py`, `tools/eightrealms.py` | The same for *Stake & Claim*, with the habits played against the cartridge's own rival too. Then [*Eight Realms*](https://stake-and-claim.retroverse.studio/eight-realms.html), the book about them, a page and a PDF in the `stake-and-claim` repo |
 | `tools/realms.py` | Fetches the lands and rules of *Stake & Claim*, and plays its simulated games |
 | `tools/arcades.py` | Fetches the rules of *Arcade*, and plays its simulated games |
+| `tools/arcade_study.py`, `tools/arcade_words.py`, `tools/eightarcades.py` | The same for *Arcade*: how each simulated game was heading in every month, what one change would have done, and what 53 habits are worth. Then *Eight Arcades*, a strategy guide, a page and a PDF. It is a draft |
 | `tools/study.py`, `tools/eight.py` | Find where each simulated hero was won or lost, and make [Eight Heroes](https://phosphor-deep.retroverse.studio/heroes.html), a page and a PDF in the `phosphor-deep` repo |
 | `tools/simulate.py`, `tools/serve.py`, `tools/tiles.py` | The simulated towns, a small server to show the site, and the game's pictures for the page |
 
