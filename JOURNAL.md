@@ -361,6 +361,46 @@ Four things in the manual do not hold as they are written:
 - It says to have some of every kind. The garage and the curios made no difference if gas stations stood there. The diners and the motels are the ones that count.
 - It says the exit sign keeps about half the traffic that would be lost. By the rules it keeps about a third, which leaves the road about twice as busy as it would be.
 
+## 2026-12-30: Island, the fifth of Keepers
+
+A page with simulated games first, for Michael to look at, before any change to the cartridge.
+
+**What a link holds.** Every building there was: its kind, the season it went up, the season it came down if it did, the seasons a hand was paid for there, how often what it made spoiled and how often a storm broke it. Then the people, the food, the mood and the rate of tax season by season, who gathered how much, the storms, and the till and the debt as each year ended. The sums for the whole game are exact, and the interest is what is left when all the rest is known. Thirty squares do not all fit at that detail. A full island gives the food and the mood every second season, the people every year, and does not say where things spoiled. Some also lose where the storms struck. There are five steps of leaving out, and the last always fits. The page says what is missing.
+
+**The notes** are one object of their own again. In 240 made-up games the game was the same with them and without. The test reads 104 games back, and 499 more were read once while the format was being made.
+
+**The look.** An engraved chart with washes laid on by hand, in Libre Caslon. William Caslon cut the letters it is drawn after in the 1720s, the years of the game.
+
+**The advice was tested before it was written.** Sixty games on each level, one habit changed at a time, by `tools/isle_study.py`. The good governor builds every kind, asks for the high tax at a mood of 80 with six weeks' food, and hires wherever he may. The middle islands were worth about $54,000 on easy, $45,000 on normal and $30,000 on hard. The differences (the fair, low and high tax for ever are from forty games):
+
+| Changed | Easy | Normal | Hard |
+| --- | --- | --- | --- |
+| Fair tax for ever | -$21,650 | -$18,350 | -$17,920 |
+| High tax for ever | sent home in all | sent home in all | sent home in all |
+| High at a mood of 80, whatever is in the stores | +$1,070 | +$2,010 | +$2,110 |
+| No clinic | -$390 | +$130 | +$1,550 |
+| No sea walls | +$440 | +$1,060 | -$430 |
+| Hands only more than two squares from the middle | +$6,030 | +$7,200 | +$8,280 |
+| The same, a slow governor | +$3,880 | +$4,580 | +$6,650 |
+| No hands, a quick governor | +$5,030 | +$4,760 | +$2,900 |
+| No hands, a slow governor | -$8,180 | -$8,780 | -$8,770 |
+| Builds food when the stores are under about 80 | +$740 | +$1,800 | +$1,550 |
+| Builds food only when they are nearly out | -$3,660 | -$3,340 | -$5,950 |
+| Builds food before anything else | -$15,380 | -$12,040 | -$8,830 |
+| No boats | +$1,640 | -$4,690 | -$7,680 |
+| No workshops | -$13,160 | -$12,200 | -$8,330 |
+| Six workshops, not three | +$7,960 | +$4,940 | +$4,120 |
+| Two more blocks of houses, and no others | -$17,120 | -$13,810 | -$10,690 |
+| Eighteen buildings | -$11,730 | -$11,820 | -$9,230 |
+| Twenty-four buildings | +$670 | -$880 | -$1,110 |
+| Borrows all there is | recalled in 5 of 60 | recalled in 12 | recalled in 37 |
+| Leaves broken houses broken | -$12,760 | -$14,380 | -$13,270 |
+| Resigns at the end of 1725 | -$36,110 | -$30,380 | -$19,890 |
+
+The simulated islands on the page use the two best of these: hands only far off, and food built early.
+
+**Found on the way: the storms never reach the two lower rows.** The game takes one random number to say whether there is a cloud, and the next to say which row it crosses. The next is the first moved along by one bit, so it is not a fresh one. In 600 games no storm crossed row 4 or 5, and hardly any rain did. It is in the rules in `sims/`, which the cartridge is held to. So a sea wall in those rows never meets a storm, and a boat there is safe: putting the boats there first was worth $3,800 to $6,750. The figures for walls and boats above rest on it, and would have to be worked out again if it is mended. The rules have not been changed, and the page does not mention it.
+
 ## 2026-12-30: Airfield makes its own code
 
 The same move as Paddock's: type 3E, and REPORT CODE and PLAY AGAIN at the end. Michael scanned the code and the report opened. The cartridge and *Eight Fields* went on the game's page, and Airfield joined the list on the front page here.

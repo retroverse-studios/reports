@@ -46,7 +46,7 @@ function headline(r) {
   return ["Ten years on, and in the red", "Ten years, and getting by", "Ten years, and a sound line", "Ten years, and the pride of the county", "Ten years, and a railway king"][rank(r)];
 }
 function deck(r) {
-  const L = r.R.levels[r.level], head = `The trains took ${dollars(r.total)} in ${r.seasons} seasons, from about ${count(Math.round(r.sent / 10) * 10)} wagons.`;
+  const L = r.R.levels[r.level], head = `The trains took ${dollars(r.total)} in ${r.seasons} season${r.seasons === 1 ? "" : "s"}, from about ${count(Math.round(r.sent / 10) * 10)} wagons.`;
   if (r.over === CLOSED) return `${head} The line closed with ${dollars(r.debt)} owed. The bank's limit is ${dollars(L.credit)}.`;
   return `${head} ${r.over === SOLD ? "It was sold" : "It ended"} with ${dollars(r.cash)} in the till and ${r.debt ? `${dollars(r.debt)} owed` : "nothing owed"}.`;
 }

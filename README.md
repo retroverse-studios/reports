@@ -28,6 +28,8 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 *Roadside*, the fourth game of *Keepers*, has [a page](https://reports.retroverse.studio/roadside/) with [eight towns run by a program](https://reports.retroverse.studio/roadside/samples.html). The cartridge does not make the code yet. A game opens as a large-letter postcard of the 1950s, with the town's name in the letters, and then the street lot by lot and when each building went up. Below are the takings against the bills, what each building and its hired hand earned, what became of every car that turned off, how busy the road was before and after the bypass, the till and the loan, and a logbook in words. What a link holds is in the `keepers` repo, in `games/04-roadside/tools/report.py`.
 
+*Island*, the fifth game of *Keepers*, has [a page](https://reports.retroverse.studio/island/) with [eight islands governed by a program](https://reports.retroverse.studio/island/samples.html). The cartridge does not make the code yet. A game opens as an engraved chart of the 1720s, with the thirty squares and what stood on each, and then a small map for each year. Below are the people, the food and the mood over ten years with the rate of tax under them, what was gathered and by whom, what the storms broke and the sea walls kept off, what each kind of building gave for what it cost, the Company's books, and a log in words. What a link holds is in the `keepers` repo, in `games/05-island/tools/report.py`.
+
 ## See it
 
 ```
@@ -65,6 +67,9 @@ make eightlines  make them a guide, in build/ to look at (`python3 -B tools/eigh
 make roadrules  fetch the rules and the buildings of Roadside, when that game has a new edition of them
 make roads    play the simulated games of Roadside again
 make roadstudy  what one habit at a time is worth in Roadside, about a quarter of an hour with PyPy (`make roadstudy PY=pypy3`)
+make islerules  fetch the rules and the buildings of Island, when that game has a new edition of them
+make isles    play the simulated games of Island again
+make islestudy  what one habit at a time is worth in Island, about a quarter of an hour with PyPy (`make islestudy PY=pypy3`)
 make fieldrules  fetch the rules and the planes of Airfield, when that game has a new edition of them
 make fields   play the simulated games of Airfield again
 make fieldstudy  work out what the games of Airfield can teach, about ten minutes with PyPy (`make fieldstudy PY=pypy3`)
@@ -78,7 +83,7 @@ make pages    make the site's page of AI-USE.md again, with the studio's landing
 make test     check the links and the history
 ```
 
-`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep`, `please-go-on`, `county-seat`, `stake-and-claim`, `long-haul` and `keepers` repos beside this one, whose rules play the towns, the tales, the heroes, the cases, the counties, the realms, the arcades, the parks, the airfields, the railways, the roadside towns and the voyages, and `make test` needs Node as well.
+`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep`, `please-go-on`, `county-seat`, `stake-and-claim`, `long-haul` and `keepers` repos beside this one, whose rules play the towns, the tales, the heroes, the cases, the counties, the realms, the arcades, the parks, the airfields, the railways, the roadside towns, the islands and the voyages, and `make test` needs Node as well.
 
 ## How it is put together
 
@@ -95,6 +100,7 @@ make test     check the links and the history
 | `site/paddock/` | *Paddock*'s page. `link.js` works out what stood in each pen in every season, what the park was worth and what each animal brought in. `edition-1.js` has the rules, and `animals.js` the animals as the cartridge draws them |
 | `site/junction/` | *Junction*'s page. `link.js` works out what the line was worth, what each season cost and what each track earned. `edition-1.js` has the rules, and `engines.js` the engines as the cartridge draws them |
 | `site/roadside/` | *Roadside*'s page. `link.js` works out what the town was worth, what each season cost and what each building and its hand made. `edition-1.js` has the rules, and `buildings.js` the six buildings as the cartridge draws them |
+| `site/island/` | *Island*'s page. `link.js` works out what the island was worth, what each season cost and what was eaten. `edition-1.js` has the rules, and `buildings.js` the six buildings and the rubble as the cartridge draws them |
 | `site/airfield/` | *Airfield*'s page. `link.js` works out what stood on the field in every season, what it was worth and what each building brought in. `edition-1.js` has the rules, and `planes.js` the planes as the cartridge draws them |
 | `site/long-haul/` | *Long Haul*'s page. `link.js` makes the galaxy's names again from the seed, `count.js` adds up the books, and `edition-1.js` has the syllables and the written worlds. The same rule holds: an edition never changes |
 | `site/shell.js`, `site/shell.css`, `site/draw.js` | What every game's page shares: open, save, print, sort, archive |
@@ -116,6 +122,7 @@ make test     check the links and the history
 | `tools/lines.py`, `tools/line_study.py` | *Junction*'s simulated games, and what 46 habits are worth, one at a time |
 | `tools/line_course.py`, `tools/line_words.py`, `tools/eightlines.py` | How each of those games was heading in every season, what one change would have done, and the habits again. They make *Eight Lines*, the strategy guide |
 | `tools/roads.py`, `tools/road_study.py` | *Roadside*'s simulated games, and what 98 habits are worth, one at a time |
+| `tools/isles.py`, `tools/isle_study.py` | *Island*'s simulated games, and what 83 habits are worth, one at a time |
 | `tools/field_study.py`, `tools/field_words.py`, `tools/eightfields.py` | The same for *Airfield*, with 55 habits. It makes [*Eight Fields*](https://keepers.retroverse.studio/airfield/eight-fields.html), the strategy guide, a page and a PDF in the `keepers` repo |
 | `tools/study.py`, `tools/eight.py` | Find where each simulated hero was won or lost, and make [Eight Heroes](https://phosphor-deep.retroverse.studio/heroes.html), a page and a PDF in the `phosphor-deep` repo |
 | `tools/simulate.py`, `tools/serve.py`, `tools/tiles.py` | The simulated towns, a small server to show the site, and the game's pictures for the page |

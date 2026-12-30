@@ -49,7 +49,7 @@ function headline(r) {
   return ["Still open, and in the red", "Still open, and getting by", "Still open: a proper town", "Still open: the county seat", "Still open: a boom town"][rank(r)];
 }
 function deck(r) {
-  const L = r.R.levels[r.level], head = `The town took ${dollars(r.total)} in ${r.seasons} seasons${r.untold.number ? "" : `, from about ${count(Math.round(r.served / 10) * 10)} cars`}.`;
+  const L = r.R.levels[r.level], head = `The town took ${dollars(r.total)} in ${r.seasons} season${r.seasons === 1 ? "" : "s"}${r.untold.number ? "" : `, from about ${count(Math.round(r.served / 10) * 10)} cars`}.`;
   if (r.over === CLOSED) return `${head} It closed with ${dollars(r.debt)} owed. The bank's limit is ${dollars(L.credit)}.`;
   return `${head} ${r.over === SOLD ? "It was sold" : "It ended"} with ${dollars(r.cash)} in the till and ${r.debt ? `${dollars(r.debt)} owed` : "nothing owed"}.`;
 }

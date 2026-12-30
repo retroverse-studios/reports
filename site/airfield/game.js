@@ -45,7 +45,7 @@ function headline(r) {
   return ["Ten years on, and in the red", "Ten years, and getting by", "Ten years, and a flying club", "Ten years, and an air park", "Ten years, and an airport"][rank(r)];
 }
 function deck(r) {
-  const L = r.R.levels[r.level], head = `${count(r.landed)} planes landed in ${r.seasons} seasons and paid ${dollars(r.total)}.`;
+  const L = r.R.levels[r.level], head = `${count(r.landed)} planes landed in ${r.seasons} season${r.seasons === 1 ? "" : "s"} and paid ${dollars(r.total)}.`;
   if (r.over === CLOSED) return `${head} The field closed with ${dollars(r.debt)} owed. The bank's limit is ${dollars(L.credit)}.`;
   return `${head} ${r.over === SOLD ? "The lease was given up" : "It ended"} with ${dollars(r.cash)} in the till and ${r.debt ? `${dollars(r.debt)} owed` : "nothing owed"}.`;
 }
