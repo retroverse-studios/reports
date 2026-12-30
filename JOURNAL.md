@@ -291,3 +291,7 @@ Three of the manual's tips do not hold as they are written:
 - It says to turn every train that is in before walking out to a washout. Done from the platforms it makes no difference. Walking back to do it loses $680, $1,390 and $4,010. The nearest job first is the rule.
 - It says to repay before buying in the slump. On normal that loses $2,850. On easy and hard it makes little difference.
 - It says 1894 is the worst time to buy a Heavy. On easy and normal, buying nothing until 1895 loses $3,020 and $2,160. On hard it gains $2,970, so there the tip is right.
+
+## 2026-12-30: Paddock makes its own code
+
+The cartridge moved to type 3E for the memory, and ends with REPORT CODE and PLAY AGAIN, as Arcade does. Michael scanned the code and the report opened. The cartridge and *Eight Parks* went on the game's page, and Paddock joined the list on the front page here. A whole ten-year game, played on the cartridge by a program, gave the 174 letters `report.py` said it should.
