@@ -169,4 +169,6 @@ Twelve whole games and 36 that nobody would play agreed with the Python in every
 
 The check that holds the words to the games stopped the book twice, over an income and a count of empty squares.
 
-**Next.** Michael to look at the book and scan a code from the cartridge.
+**"Happy, please publish."** Michael's word, 30 December. The book and the cartridge went on the game's page, with the how-to-play page and the manual to match.
+
+A picture of the code's screen, taken for that page, showed a fault the tests had passed. The two lines of words under the code were garbled: half the letters were drawn on top of the other half. This game's own pictures do not use the kit's text, so nothing had set it to the steady picture that *County Seat* has. The tests had compared the words in memory and the code on the screen, and never the words on the screen. One setting mended it, and `make shot` now reads the words back from the picture.
