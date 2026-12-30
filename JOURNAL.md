@@ -247,3 +247,11 @@ The same steps as *Paddock*: a page with simulated games first, for Michael to l
 | Takes no new loan | -$3,740 | -$4,825 | -$3,405 |
 
 So the page does not repeat every tip in the manual.
+
+**The guide: *Eight Fields*, a draft.** Michael said the report looks great and asked for the guide. The method is that of *Eight Parks*, over more than 25,000 games. What it found:
+
+- A field that is finished by the end of 1950 makes nearly two thirds of its money in the lean years. A park does not: it stands still.
+- The game closed by its loan was closed by its till. Borrowing nearly all the bank will lend and keeping a season's bills in hand, 99 games in 100 stay open. Without the bills in hand, 1 does.
+- Without a hand it is the grass that loses the field, not the fuel.
+
+Five of the manual's tips were changed to agree: when to order fuel, letting the hand go every autumn, how many hangars, when to have finished building, and paving on hard. One of our first comparisons was unfair: in the field that built its runway first, the changed game also paved it. Both are measured now, and the guide gives the fair one.

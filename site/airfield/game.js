@@ -14,7 +14,7 @@ const name = (r) => [`The field that closed in ${when(r.seasons - 1)}`, `A field
 const dots = (kind, x, y, u) => ART[kind].flatMap((row, j) => [...row].map((c, i) => (c === "X" ? `M${x + i * 2 * u} ${y + j * u}h${2 * u}v${u}h${-2 * u}z` : ""))).join("");
 
 // ---------------------------------------------------------------- the field from the air, as it was at the end
-function plan(r, box, called) {
+export function plan(r, box, called) {
   const W = (box.clientWidth || 900) < 560 ? 480 : 960, small = W < 960, H = small ? 330 : 380, g = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "plan", role: "img" }), put = (tag, a, ...k) => { const e = s(tag, a, ...k); g.append(e); return e; };
   const { places, hangars, runway } = r.end, kinds = r.kinds.map((n, k) => [n, k]).filter(([n]) => n).map(([, k]) => k).reverse();
   g.setAttribute("aria-label", `The field from the air at the end: ${["a grass runway", "a long grass runway", "a paved runway"][runway]}, ${many(places, "parking place")} and ${many(hangars, "hangar")}.`);
@@ -85,7 +85,7 @@ function things(r, season) {                  // what was built in a season, in 
   list.filter((v) => v === RUNWAY).forEach((_, i) => out.push(before + i ? "a paved runway" : "the long runway"));
   return out;
 }
-function field(r, box) {                      // the apron, the runway, the tank and the hand along the seasons
+export function field(r, box) {                      // the apron, the runway, the tank and the hand along the seasons
   const small = (box.clientWidth || 860) < 560, high = 22, left = small ? 62 : 78, gap = 14, rows = PLACES + 3, f = frame(box, rows * high + gap * 2, "What there was on the field, season by season: the runway, the six parking places with their hangars, the tank, and the seasons a hand worked. The logbook below says the same in words.", { left, top: 8 }), end = r.seasons, { g } = f;
   const label = (y, t) => g.append(text(0, y + high / 2 + 5, t, { class: "strong" })), band = (a, b, y, cls) => { const e = s("rect", { x: f.x(a), y: y + 2, width: Math.max(1, f.x(b) - f.x(a) - 1), height: high - 4, class: cls }); g.append(e); return e; };
   let y = f.T;

@@ -1,6 +1,6 @@
 PYPY ?= python3
 PY ?= python3
-.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields pages test
+.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -74,6 +74,12 @@ arcaderules:    ## the rules of Arcade, from the keepers repo beside this one
 	python3 -B tools/arcades.py rules
 arcades:        ## play the simulated games of Arcade again
 	python3 -B tools/arcades.py
+fieldstudy:     ## what those games can teach, about ten minutes with PyPy (make fieldstudy PY=pypy3)
+	$(PY) -B tools/field_study.py changes
+	$(PY) -B tools/field_study.py chances
+	$(PY) -B tools/field_study.py habits
+eightfields:    ## the simulated games as a guide, a draft in build/ (add publish to the command for the game's own site)
+	python3 -B tools/eightfields.py
 pages:          ## AI-USE.md as a page of the site
 	node ../landing-kit/pages.mjs
 test: samples tales heroes cases counties realms arcades parks fields
