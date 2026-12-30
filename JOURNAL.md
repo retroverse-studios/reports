@@ -361,6 +361,16 @@ Four things in the manual do not hold as they are written:
 - It says to have some of every kind. The garage and the curios made no difference if gas stations stood there. The diners and the motels are the ones that count.
 - It says the exit sign keeps about half the traffic that would be lost. By the rules it keeps about a third, which leaves the road about twice as busy as it would be.
 
+**The guide: *Eight Towns*, a draft.** Michael said the samples are good, and the guide was made the same way as *Eight Lines*. The name was free: Lot & Block's town book is `towns.html`, and nothing else in the repos is called Eight Towns. The till is the cartridge's own here, so no town is worth more than $99,990, and on easy the good player's middle town reaches that. What it found:
+
+- The town that closed in 1952 borrowed to the limit and spent its last dollar. Owing no more than $7,000 saves 2 games in 100. Keeping $1,500 back saves 2 as well. Doing both saves all of them, and doing both from the spring of 1951 saves 99.
+- The town that stopped at five buildings had the money for more all along. Filling the street from the spring of 1955 still ends at $95,225 where it was $58,065.
+- Letting every hand go in 1957 cannot be put right a year later. The hands come back in 1958 and the middle town is worth the same, for the town's name comes back by about 5 a season.
+- A hand for every building from the start of 1952 is soon enough on easy. From 1955, 24 games in 100 stay open.
+- Restocking at three left instead of none is worth $34,600 to the town that did not, and $3,500 if it only begins in 1957.
+
+One change was dropped: buying the exit sign in 1959. The simulated keeper never does it, so it measured nothing. And the study's names for how long a keeper stands about are the chance of a rest worked out by hand. Measured on the clock they are lower, a tenth of the time for the good player where the page's study said a sixth, a sixth where it said a third, and a third where it said more than half, and the guide says the measured ones.
+
 ## 2026-12-30: Island, the fifth of Keepers
 
 A page with simulated games first, for Michael to look at, before any change to the cartridge.

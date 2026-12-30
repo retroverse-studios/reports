@@ -67,6 +67,8 @@ make eightlines  make them a guide, in build/ to look at (`python3 -B tools/eigh
 make roadrules  fetch the rules and the buildings of Roadside, when that game has a new edition of them
 make roads    play the simulated games of Roadside again
 make roadstudy  what one habit at a time is worth in Roadside, about a quarter of an hour with PyPy (`make roadstudy PY=pypy3`)
+make roadcourse  work out what the games of Roadside can teach, about an hour with PyPy (`make roadcourse PY=pypy3`)
+make eighttowns  make them a guide, in build/ to look at (`python3 -B tools/eighttowns.py publish` puts it in keepers)
 make islerules  fetch the rules and the buildings of Island, when that game has a new edition of them
 make isles    play the simulated games of Island again
 make islestudy  what one habit at a time is worth in Island, about a quarter of an hour with PyPy (`make islestudy PY=pypy3`)
@@ -122,6 +124,7 @@ make test     check the links and the history
 | `tools/lines.py`, `tools/line_study.py` | *Junction*'s simulated games, and what 46 habits are worth, one at a time |
 | `tools/line_course.py`, `tools/line_words.py`, `tools/eightlines.py` | How each of those games was heading in every season, what one change would have done, and the habits again. They make *Eight Lines*, the strategy guide |
 | `tools/roads.py`, `tools/road_study.py` | *Roadside*'s simulated games, and what 98 habits are worth, one at a time |
+| `tools/road_course.py`, `tools/road_words.py`, `tools/eighttowns.py` | How each of those games was heading in every season, what one change would have done, and 60 of the habits again with the till the cartridge has. They make *Eight Towns*, the strategy guide |
 | `tools/isles.py`, `tools/isle_study.py` | *Island*'s simulated games, and what 83 habits are worth, one at a time |
 | `tools/field_study.py`, `tools/field_words.py`, `tools/eightfields.py` | The same for *Airfield*, with 55 habits. It makes [*Eight Fields*](https://keepers.retroverse.studio/airfield/eight-fields.html), the strategy guide, a page and a PDF in the `keepers` repo |
 | `tools/study.py`, `tools/eight.py` | Find where each simulated hero was won or lost, and make [Eight Heroes](https://phosphor-deep.retroverse.studio/heroes.html), a page and a PDF in the `phosphor-deep` repo |

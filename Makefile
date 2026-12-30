@@ -1,6 +1,6 @@
 PYPY ?= python3
 PY ?= python3
-.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields linerules lines linestudy linecourse eightlines roadrules roads roadstudy islerules isles islestudy voyagerules voyages pages test
+.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields linerules lines linestudy linecourse eightlines roadrules roads roadstudy roadcourse eighttowns islerules isles islestudy voyagerules voyages pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -88,6 +88,12 @@ roads:          ## play the simulated games of Roadside again (make roads PY=pyp
 	$(PY) -B tools/roads.py
 roadstudy:      ## what one habit at a time is worth in Roadside, about a quarter of an hour with PyPy (make roadstudy PY=pypy3)
 	$(PY) -B tools/road_study.py 100
+roadcourse:     ## what the eight simulated games of Roadside can teach, about an hour with PyPy (make roadcourse PY=pypy3)
+	$(PY) -B tools/road_course.py changes
+	$(PY) -B tools/road_course.py chances
+	$(PY) -B tools/road_course.py habits
+eighttowns:     ## the simulated games as a guide, a draft in build/ (add publish to the command for the game's own site)
+	python3 -B tools/eighttowns.py
 islerules:      ## the rules of Island and its buildings, from the keepers repo beside this one
 	python3 -B tools/isles.py rules
 isles:          ## play the simulated games of Island again (make isles PY=pypy3 is about ten times faster)
