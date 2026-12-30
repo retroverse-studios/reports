@@ -444,3 +444,7 @@ What changed is what rested on the fault. The two lower rows are no safer for bo
 ## 2026-12-30: Airfield makes its own code
 
 The same move as Paddock's: type 3E, and REPORT CODE and PLAY AGAIN at the end. Michael scanned the code and the report opened. The cartridge and *Eight Fields* went on the game's page, and Airfield joined the list on the front page here.
+
+## 2026-12-31: Junction makes its own code
+
+Type 3E, and REPORT CODE and PLAY AGAIN at the end, as in the other Keepers games. Michael scanned the code and the report opened. The cartridge and *Eight Lines* went on the game's page, and Junction joined the list on the front page here.
