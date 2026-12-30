@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junction: your lines</title>
+<meta name="description" content="Reports of your lines in Junction, game 2 of Keepers, for the Atari 2600: what was sold where, what each track earned, and what its engine did with its time. Print them, and keep a history in your browser.">
+<meta name="theme-color" content="#4a1a20">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="game.css">
+<script type="module">
+import game from "./game.js";
+import start from "../shell.js";
+start(game);
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">Junction: your lines</a>
+  <nav><a href="#history">Your lines</a><a href="https://keepers.retroverse.studio/junction/">The game</a></nav>
+</div></header>
+<main class="wrap">
+<noscript><p class="notice">This page needs JavaScript to draw a report.</p></noscript>
+<p id="notice" class="notice" role="status" hidden></p>
+
+<section id="open" hidden>
+  <div class="tools">
+    <button class="btn go" type="button" id="save">Save to your lines</button>
+    <button class="btn" type="button" id="print">Print, or save as PDF</button>
+    <button class="btn" type="button" id="book" hidden>Print the book</button>
+    <button class="btn" type="button" id="copy">Copy the link</button>
+  </div>
+  <article id="report"></article>
+</section>
+
+<section id="intro" hidden>
+  <h1>How did your line go?</h1>
+  <p>The report of a game of Junction: what was sold where, what each track earned, and what its engine did with its time. The cartridge does not make the code yet.</p>
+  <p>To see what one looks like, open <a href="samples.html">a simulated railway</a>.</p>
+</section>
+
+<section id="history" tabindex="-1">
+  <h2>Your lines</h2>
+  <p id="none">Nothing saved yet. Open a report and press Save to your lines.</p>
+  <div id="have" hidden>
+    <div class="filters" id="sorts" hidden></div>
+    <div id="bests" class="bests" hidden></div>
+    <ul id="list"></ul>
+  </div>
+  <div class="tools">
+    <button class="btn" type="button" id="export">Save an archive</button>
+    <button class="btn" type="button" id="import">Load an archive</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+  <p class="small">Your lines are kept in this browser, on this device, and nowhere else. No server is sent them. If you clear the browser's data they go too, and a phone may clear them by itself after some weeks, so save an archive now and then. An archive also moves your lines to another device.</p>
+</section>
+</main>
+<footer class="wrap small"><p>Made with the help of generative AI models, under the direction of Michael Borck. <a href="../ai-use.html">How AI was used</a>.</p></footer>
+</body>
+</html>

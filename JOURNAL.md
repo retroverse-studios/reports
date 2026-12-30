@@ -255,3 +255,39 @@ So the page does not repeat every tip in the manual.
 - Without a hand it is the grass that loses the field, not the fuel.
 
 Five of the manual's tips were changed to agree: when to order fuel, letting the hand go every autumn, how many hangars, when to have finished building, and paving on hard. One of our first comparisons was unfair: in the field that built its runway first, the changed game also paved it. Both are measured now, and the guide gives the fair one.
+
+## 2026-12-30: Junction, the second of Keepers
+
+The same steps again: a page with simulated games first, for Michael to look at, before any change to the cartridge.
+
+**What a link holds.** The engine on each track at the end of every season, each season's takings, what each good brought in at each place, and for each track the trips, the weeks its engine stood at the platform and the weeks it stood out on the line. The sums for the whole game are exact, and the interest is what is left when all the rest is known. It came out right in all 104 test games. A full game is about 180 letters of the 184 there are, and a busy one is sent with the books of every second year.
+
+**What a track earned.** A wagon of coal for the port is pulled by the mine's train and then by the port's. The page puts half its price to each.
+
+**Two faults the tests caught.** The notes counted the engines bought under a name the referee in the players' program used as well, so each was counted twice. The page then did the same with the engines sold.
+
+**The advice was tested before it was written.** A hundred games on each level, one habit changed at a time, by `tools/line_study.py`. The good player's middle line was worth $74,800 on easy, $52,240 on normal and $33,370 on hard, where 5 in 100 closed. The differences:
+
+| Changed | Easy | Normal | Hard |
+| --- | --- | --- | --- |
+| One track | -$50,010 | -$37,190 | -$20,300 |
+| Two tracks | -$45,850 | -$34,740 | -$19,920 |
+| Everything sold in the town | -$51,790 | closed in 87 of 100 | closed in all |
+| Coal split between the farm and the port | -$21,530 | -$23,230 | -$21,040 |
+| Tank engines first | -$24,430 | -$48,310 | closed in all |
+| Stands about for a tenth of the time | -$6,630 | -$14,460 | -$23,270 |
+| Never services | -$12,760 | -$15,500 | -$22,100 |
+| Never repays the loan | -$8,790 | -$7,180 | closed in 94 of 100 |
+| No Heavy engine | -$15,810 | -$12,050 | -$4,310 |
+| A Heavy to the mine too | -$4,150 | -$5,710 | -$4,210 |
+| Loads whatever sells best that day | -$6,300 | -$9,180 | -$9,150 |
+| Summer mail to the farm and the forest | +$6,330 | +$5,840 | +$7,620 |
+| Grain kept back in autumn | +$5,310 | +$4,310 | +$4,370 |
+
+Borrowing to the bank's limit closed every line, on every level. The good player never owed more than about $8,000, and that opened all four tracks on every level.
+
+Three of the manual's tips do not hold as they are written:
+
+- It says to turn every train that is in before walking out to a washout. Done from the platforms it makes no difference. Walking back to do it loses $680, $1,390 and $4,010. The nearest job first is the rule.
+- It says to repay before buying in the slump. On normal that loses $2,850. On easy and hard it makes little difference.
+- It says 1894 is the worst time to buy a Heavy. On easy and normal, buying nothing until 1895 loses $3,020 and $2,160. On hard it gains $2,970, so there the tip is right.

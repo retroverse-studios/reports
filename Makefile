@@ -1,6 +1,6 @@
 PYPY ?= python3
 PY ?= python3
-.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields pages test
+.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields linerules lines linestudy pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -70,6 +70,12 @@ fieldrules:     ## the rules of Airfield and its planes, from the keepers repo b
 	python3 -B tools/fields.py rules
 fields:         ## play the simulated games of Airfield again (make fields PY=pypy3 is about ten times faster)
 	$(PY) -B tools/fields.py
+linerules:      ## the rules of Junction and its engines, from the keepers repo beside this one
+	python3 -B tools/lines.py rules
+lines:          ## play the simulated games of Junction again (make lines PY=pypy3 is about ten times faster)
+	$(PY) -B tools/lines.py
+linestudy:      ## what one habit at a time is worth in Junction, about five minutes with PyPy (make linestudy PY=pypy3)
+	$(PY) -B tools/line_study.py 100
 arcaderules:    ## the rules of Arcade, from the keepers repo beside this one
 	python3 -B tools/arcades.py rules
 arcades:        ## play the simulated games of Arcade again
@@ -82,7 +88,7 @@ eightfields:    ## the simulated games as a guide, a draft in build/ (add publis
 	python3 -B tools/eightfields.py
 pages:          ## AI-USE.md as a page of the site
 	node ../landing-kit/pages.mjs
-test: samples tales heroes cases counties realms arcades parks fields
+test: samples tales heroes cases counties realms arcades parks fields lines
 	node tests/test.mjs
 	node tests/tales.mjs
 	node tests/heroes.mjs
@@ -92,3 +98,4 @@ test: samples tales heroes cases counties realms arcades parks fields
 	node tests/arcades.mjs
 	node tests/parks.mjs
 	node tests/fields.mjs
+	node tests/lines.mjs

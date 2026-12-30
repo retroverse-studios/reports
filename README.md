@@ -20,6 +20,8 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 *Paddock*, the third game of *Keepers*, has [a page](https://reports.retroverse.studio/paddock/) with [eight parks kept by a program](https://reports.retroverse.studio/paddock/samples.html). The cartridge does not make the code yet. A game opens as a county park's poster, and then the five pens one above the other with ten years along them: which animal stood in each, its fence, and when one got out. Below are the takings against the bills, what each animal brought in, and a day book in words. What a link holds is in the `keepers` repo, in `games/03-paddock/tools/report.py`.
 
+*Junction*, the second game of *Keepers*, has [a page](https://reports.retroverse.studio/junction/) with [eight railways run by a program](https://reports.retroverse.studio/junction/samples.html). The cartridge does not make the code yet. A game opens as a small railway company's report, with a map of the line under its name, and then the engine on each track season by season over the takings and the bills. Below are what was sold where and what the glut took, what each track earned and what its engine did with its time, the breakdowns and washouts, the till and the loan, and a logbook in words. What a link holds is in the `keepers` repo, in `games/02-junction/tools/report.py`.
+
 *Airfield*, the sixth game of *Keepers*, has [a page](https://reports.retroverse.studio/airfield/) with [eight fields kept by a program](https://reports.retroverse.studio/airfield/samples.html). The cartridge does not make the code yet. A game opens as the field from the air, with its name in white letters on the grass, and then what was built season by season over the takings and the bills. Below are the planes that landed and the ones that flew on, where the money came from and went, what each place, hangar, runway and the hand brought in, and a logbook in words. What a link holds is in the `keepers` repo, in `games/06-airfield/tools/report.py`.
 
 ## See it
@@ -51,6 +53,9 @@ make arcadestudy  work out what the games of Arcade can teach, about half an hou
 make eightarcades  make them a guide, in build/ to look at (`python3 -B tools/eightarcades.py publish` puts it in keepers)
 make parkrules  fetch the rules and the animals of Paddock, when that game has a new edition of them
 make parks    play the simulated games of Paddock again
+make linerules  fetch the rules and the engines of Junction, when that game has a new edition of them
+make lines    play the simulated games of Junction again
+make linestudy  what one habit at a time is worth in Junction, about three minutes with PyPy (`make linestudy PY=pypy3`)
 make fieldrules  fetch the rules and the planes of Airfield, when that game has a new edition of them
 make fields   play the simulated games of Airfield again
 make fieldstudy  work out what the games of Airfield can teach, about ten minutes with PyPy (`make fieldstudy PY=pypy3`)
@@ -62,7 +67,7 @@ make pages    make the site's page of AI-USE.md again, with the studio's landing
 make test     check the links and the history
 ```
 
-`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep`, `please-go-on`, `county-seat`, `stake-and-claim` and `keepers` repos beside this one, whose rules play the towns, the tales, the heroes, the cases, the counties, the realms, the arcades, the parks and the airfields, and `make test` needs Node as well.
+`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep`, `please-go-on`, `county-seat`, `stake-and-claim` and `keepers` repos beside this one, whose rules play the towns, the tales, the heroes, the cases, the counties, the realms, the arcades, the parks, the airfields and the railways, and `make test` needs Node as well.
 
 ## How it is put together
 
@@ -77,6 +82,7 @@ make test     check the links and the history
 | `site/stake-and-claim/` | *Stake & Claim*'s page. `link.js` has the game's rules and plays the game again from its moves, and `edition-1.js` has the 32 lands, the prices and the pictures. The same rule holds: an edition is never changed |
 | `site/arcade/` | *Arcade*'s page. `link.js` works out what each machine cost and how strongly it pulled, and `edition-1.js` has the machines, the crowd and the rents. The same rule holds: an edition is never changed |
 | `site/paddock/` | *Paddock*'s page. `link.js` works out what stood in each pen in every season, what the park was worth and what each animal brought in. `edition-1.js` has the rules, and `animals.js` the animals as the cartridge draws them |
+| `site/junction/` | *Junction*'s page. `link.js` works out what the line was worth, what each season cost and what each track earned. `edition-1.js` has the rules, and `engines.js` the engines as the cartridge draws them |
 | `site/airfield/` | *Airfield*'s page. `link.js` works out what stood on the field in every season, what it was worth and what each building brought in. `edition-1.js` has the rules, and `planes.js` the planes as the cartridge draws them |
 | `site/shell.js`, `site/shell.css`, `site/draw.js` | What every game's page shares: open, save, print, sort, archive |
 | `site/history.js` | The saved games, in the browser's own storage. Each game has a list of its own |
@@ -93,6 +99,7 @@ make test     check the links and the history
 | `tools/parks.py` | Fetches the rules and the animals of *Paddock*, and plays its simulated games |
 | `tools/arcade_study.py`, `tools/arcade_words.py`, `tools/eightarcades.py` | The same for *Arcade*: how each simulated game was heading in every month, what one change would have done, and what 53 habits are worth. Then [*Eight Arcades*](https://keepers.retroverse.studio/arcade/eight-arcades.html), the strategy guide, a page and a PDF in the `keepers` repo |
 | `tools/park_study.py`, `tools/park_words.py`, `tools/eightparks.py` | The same for *Paddock*, season by season, with 52 habits. It makes *Eight Parks*, the strategy guide |
+| `tools/lines.py`, `tools/line_study.py` | *Junction*'s simulated games, and what 46 habits are worth, one at a time |
 | `tools/field_study.py`, `tools/field_words.py`, `tools/eightfields.py` | The same for *Airfield*, with 55 habits. It makes *Eight Fields*, the strategy guide |
 | `tools/study.py`, `tools/eight.py` | Find where each simulated hero was won or lost, and make [Eight Heroes](https://phosphor-deep.retroverse.studio/heroes.html), a page and a PDF in the `phosphor-deep` repo |
 | `tools/simulate.py`, `tools/serve.py`, `tools/tiles.py` | The simulated towns, a small server to show the site, and the game's pictures for the page |
