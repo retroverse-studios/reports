@@ -1,7 +1,8 @@
 // What an Island link holds. The keepers repo's games/05-island/tools/report.py writes the same letters and says what each bit is.
 // The rules' numbers are here too, so what the island was worth, the bills and the interest are worked out and not sent.
 import ONE from "./edition-1.js";
-const EDITIONS = { 1: ONE };
+import TWO from "./edition-2.js";
+const EDITIONS = { 1: ONE, 2: TWO };
 const LETTERS = "0123456789ABCDEFGHIJKLMNOPQRSTUV";
 export const RECALLED = 0, SERVED = 1, RESIGNED = 2, HOME = 3, ROWS = 5, COLS = 6, SQUARES = 30, KINDS = 6, WEEKS = 13;
 export const [FARM, BOAT, HOUSES, WORKSHOP, WALL, CLINIC] = [0, 1, 2, 3, 4, 5];

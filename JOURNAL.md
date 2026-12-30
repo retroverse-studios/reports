@@ -381,7 +381,7 @@ A page with simulated games first, for Michael to look at, before any change to 
 
 **The look.** An engraved chart with washes laid on by hand, in Libre Caslon. William Caslon cut the letters it is drawn after in the 1720s, the years of the game.
 
-**The advice was tested before it was written.** Sixty games on each level, one habit changed at a time, by `tools/isle_study.py`. The good governor builds every kind, asks for the high tax at a mood of 80 with six weeks' food, and hires wherever he may. The middle islands were worth about $54,000 on easy, $45,000 on normal and $30,000 on hard. The differences (the fair, low and high tax for ever are from forty games):
+**The advice was tested before it was written.** Sixty games on each level, one habit changed at a time, by `tools/isle_study.py`. The good governor builds every kind, asks for the high tax at a mood of 80 with six weeks' food, and hires wherever he may. The middle islands were worth about $54,000 on easy, $45,000 on normal and $30,000 on hard. (These are the rules before the storms were mended. The newer figures are [below](#2026-12-30-islands-storms-mended-and-a-second-edition).) The differences (the fair, low and high tax for ever are from forty games):
 
 | Changed | Easy | Normal | Hard |
 | --- | --- | --- | --- |
@@ -409,7 +409,37 @@ A page with simulated games first, for Michael to look at, before any change to 
 
 The simulated islands on the page use the two best of these: hands only far off, and food built early.
 
-**Found on the way: the storms never reach the two lower rows.** The game takes one random number to say whether there is a cloud, and the next to say which row it crosses. The next is the first moved along by one bit, so it is not a fresh one. In 600 games no storm crossed row 4 or 5, and hardly any rain did. It is in the rules in `sims/`, which the cartridge is held to. So a sea wall in those rows never meets a storm, and a boat there is safe: putting the boats there first was worth $3,800 to $6,750. The figures for walls and boats above rest on it, and would have to be worked out again if it is mended. The rules have not been changed, and the page does not mention it.
+**Found on the way: the storms never reach the two lower rows.** The game takes one random number to say whether there is a cloud, and the next to say which row it crosses. The next is the first moved along by one bit, so it is not a fresh one. In 600 games no storm crossed row 4 or 5, and hardly any rain did. It is in the rules in `sims/`, which the cartridge is held to. So a sea wall in those rows never met a storm, and a boat there was safe: putting the boats there first was worth $3,800 to $6,750. The figures for walls and boats above rest on it.
+
+## 2026-12-30: Island's storms mended, and a second edition
+
+The storms cross all five rows now, in the rules and in the cartridge. Michael played it as a test cartridge first, and said that it plays well and that the reports look great. `games/05-island/docs/01-spec.md` in the keepers repo has the measurements. The storms' chances were turned down a little, from 4, 8, 24 and 16 of 256 to 4, 7, 20 and 14, so that there are about as many as there were.
+
+**The first page here to hold two editions of a game's rules.** `edition-1.js` is as it was, and a link made with it still opens and still says what it said. `edition-2.js` has the new chances. The test reads one of the old links. The eight islands were played again on the new rules, and each still shows what it was chosen for.
+
+**The study was run again**, the same habits on the same sixty seeds a level. The good governor's middle island is worth about $52,500 on easy, $45,000 on normal and $32,000 on hard:
+
+| Changed | Easy | Normal | Hard |
+| --- | --- | --- | --- |
+| Fair tax for ever | -$19,080 | -$18,750 | -$16,360 |
+| High at a mood of 80, whatever is in the stores | +$1,170 | +$1,580 | +$1,430 |
+| No clinic | +$1,620 | +$430 | +$470 |
+| No sea walls | +$470 | -$120 | -$2,900 |
+| Boats in the two lower rows first | +$130 | -$2,200 | -$1,810 |
+| Hands only more than two squares from the middle | +$6,890 | +$8,030 | +$8,490 |
+| The same, a slow governor | +$5,240 | +$4,600 | +$7,470 |
+| No hands, a quick governor | +$7,300 | +$4,860 | +$4,130 |
+| No hands, a slow governor | -$7,680 | -$9,090 | -$7,110 |
+| Builds food when the stores are under about 80 | +$780 | +$960 | +$3,440 |
+| Builds food only when they are nearly out | -$1,300 | -$2,820 | -$2,480 |
+| No boats | +$2,390 | -$5,690 | -$8,290 |
+| No workshops | -$10,610 | -$10,280 | -$10,200 |
+| Six workshops, not three | +$8,140 | +$6,330 | +$2,500 |
+| Two more blocks of houses, and no others | -$16,650 | -$15,010 | -$16,070 |
+| Eighteen buildings | -$9,840 | -$10,820 | -$10,130 |
+| Leaves broken houses broken | -$11,210 | -$14,590 | -$19,050 |
+
+What changed is what rested on the fault. The two lower rows are no safer for boats, and sea walls are worth their price on hard. The page's advice kept its shape, and seven of its figures were put right.
 
 ## 2026-12-30: Airfield makes its own code
 

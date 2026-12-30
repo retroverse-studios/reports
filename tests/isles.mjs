@@ -49,4 +49,8 @@ for (const [link, f, seed] of all) {
 }
 assert.equal(new Set(all.map(([l]) => key(parse(l)))).size, all.length);
 assert([0, 1, 2, 3].every((v) => ends[v]));
+// a link made with the first edition of the rules is still read as it was then
+const first = parse("I5D14JB005STUT0848JHIODK9U060G1MO8GG22L2CJ7FR4LAE8NA77KRVJ6UQFA6Q0JC8A9FKFVMGD83I0101K0FCGKMH4C449I9UPP3BM6USM9PPESHUVFNRTO0067RG1MI5LOGSVAAIK0VALBRSAKM7RT6RN9EBI8IDE7RH2N29O1");
+assert.deepEqual([first.edition, first.worth, first.people, first.storms, first.wrecks, rank(first), first.R.stormy], [1, 61700, 94, 27, 31, 4, [4, 8, 24, 16]]);
+assert(samples.every(([l]) => parse(l).edition === 2));
 console.log(`${all.length} games of Island read back, ${told} buildings. Endings:`, ends, "Left out:", lefts, `The longest link is ${longest} letters. A season's bills are within $${worst}, in ${seasons} seasons.`);
