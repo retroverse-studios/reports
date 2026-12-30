@@ -193,3 +193,11 @@ Edition 1 of *Arcade*'s rules was written again to match. That is allowed only b
 - The best single habit is to sell a machine when its pull drops to 3. On normal it takes the middle game from $5,355 to $7,430.
 
 An arcade is worth most at the end of April 1983, on all three levels.
+
+**The cartridge makes the code.** *Arcade* was a Superchip cartridge with two bytes to spare, and the report needs about a thousand. It is now type 3E, like *Lot & Block* and the others. Nearly all of its code moved over as it was, cut into slices of 2K, and the check against the Python rules held it to the same games tick by tick.
+
+- **A crash, found by playing whole games.** Selling a machine was one call too deep, and the stack ran into the pointer used to write the ledger. It took more than a year of game time to show up. The check now watches the stack all the time the shop is open.
+- **A hole in the format, found by made-up games.** With 96 machines the link could need to say that 71 were only counted, and it had room for 63. It now notes 88 machines at most.
+- **A false alarm.** A whole game failed at one tick out of 32,000. The cartridge was right. The emulator ends its frame a little before the console does, and the check was reading too soon.
+
+Michael scanned it and the report opened. The cartridge, the manual and *Eight Arcades* went on the game's page the same day. The code's screen and the code maker are in `keepers/shared/qr`, for the other five Keepers games.

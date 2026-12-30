@@ -16,7 +16,7 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 [*Stake & Claim*](https://reports.retroverse.studio/stake-and-claim/) has its page, with [eight games played by a program](https://reports.retroverse.studio/stake-and-claim/samples.html). A link holds every move, and nothing is ever left out, so the page has a map that plays the game again turn by turn. Round it is a page of history: how the home fell or where the lead was won, both realms side by side, and what is worth another look. Its cartridge draws the code from the menu after a game. What a link holds is in that repo's `game-colour/tools/report.py`.
 
-*Arcade*, the first game of *Keepers*, has [a page](https://reports.retroverse.studio/arcade/) with [eight arcades run by a program](https://reports.retroverse.studio/arcade/samples.html). Its cartridge does not make the code yet. A game opens as a trade paper for arcade owners: the takings against the bills month by month, how much of the crowd the machines could draw, and a ledger of what each machine cost and made, which the cartridge has never had the memory for. What a link holds is in the `keepers` repo's `games/01-arcade/tools/report.py`.
+*Arcade*, the first game of *Keepers*, has [a page](https://reports.retroverse.studio/arcade/) with [eight arcades run by a program](https://reports.retroverse.studio/arcade/samples.html). The cartridge makes the code. A game opens as a trade paper for arcade owners: the takings against the bills month by month, how much of the crowd the machines could draw, and a ledger of what each machine cost and made, which the cartridge has never had the memory for. What a link holds is in the `keepers` repo's `games/01-arcade/tools/report.py`.
 
 ## See it
 
@@ -42,7 +42,7 @@ make realms   play the simulated games of Stake & Claim again
 make arcaderules  fetch the rules of Arcade, when that game has a new edition of them
 make arcades  play the simulated games of Arcade again
 make arcadestudy  work out what the games of Arcade can teach, about half an hour
-make eightarcades  make them a guide, as a draft in build/
+make eightarcades  make them a guide, in build/ to look at (`python3 -B tools/eightarcades.py publish` puts it in keepers)
 make eightcounties   make them a book, as a draft in build/
 make realmstudy   work out what the games of Stake & Claim can teach
 make eightrealms  make them a book, as a draft in build/
@@ -76,7 +76,7 @@ make test     check the links and the history
 | `tools/realm_study.py`, `tools/realm_words.py`, `tools/eightrealms.py` | The same for *Stake & Claim*, with the habits played against the cartridge's own rival too. Then [*Eight Realms*](https://stake-and-claim.retroverse.studio/eight-realms.html), the book about them, a page and a PDF in the `stake-and-claim` repo |
 | `tools/realms.py` | Fetches the lands and rules of *Stake & Claim*, and plays its simulated games |
 | `tools/arcades.py` | Fetches the rules of *Arcade*, and plays its simulated games |
-| `tools/arcade_study.py`, `tools/arcade_words.py`, `tools/eightarcades.py` | The same for *Arcade*: how each simulated game was heading in every month, what one change would have done, and what 53 habits are worth. Then *Eight Arcades*, a strategy guide, a page and a PDF. It is a draft |
+| `tools/arcade_study.py`, `tools/arcade_words.py`, `tools/eightarcades.py` | The same for *Arcade*: how each simulated game was heading in every month, what one change would have done, and what 53 habits are worth. Then [*Eight Arcades*](https://keepers.retroverse.studio/arcade/eight-arcades.html), the strategy guide, a page and a PDF in the `keepers` repo |
 | `tools/study.py`, `tools/eight.py` | Find where each simulated hero was won or lost, and make [Eight Heroes](https://phosphor-deep.retroverse.studio/heroes.html), a page and a PDF in the `phosphor-deep` repo |
 | `tools/simulate.py`, `tools/serve.py`, `tools/tiles.py` | The simulated towns, a small server to show the site, and the game's pictures for the page |
 

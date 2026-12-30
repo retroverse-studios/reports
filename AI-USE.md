@@ -15,7 +15,7 @@ Some people in the Atari 2600 scene would rather not use or support work made wi
 - **The study book of cases.** Wrote *Eight Cases*, and the programs that measure what it says: how many sentences each case was from closed after every question, and 5,000 more cases asked by habit alone.
 - **The study book of counties.** Wrote *Eight Counties*, and the programs that measure what it says: each town's chance of winning every ten months, what one change would have done, and what each habit is worth.
 - **The study book of realms.** Wrote *Eight Realms*, and the programs that measure what it says: red's chance of winning on every turn, what one change would have done, what each habit is worth, and which habits beat the computer. Michael looked at it before it was published.
-- **The strategy guide to Arcade.** Wrote *Eight Arcades*, a draft, and the programs that measure what it says: what each simulated arcade was heading for in every month, what one change would have done, and what 53 habits are worth.
+- **The strategy guide to Arcade.** Wrote *Eight Arcades* and the programs that measure what it says: what each simulated arcade was heading for in every month, what one change would have done, and what 53 habits are worth.
 - **The heroes' book.** Planned and wrote *Eight Heroes*, and the study behind it: a program that plays on from moments in the simulated heroes' lives, to see where each was won or lost.
 - **Code.** Wrote the page, the simulator and the small server. The saved list grew from the one in our *NUMERON for the Atari 2600*, which was also written with generative AI models.
 - **Words.** Wrote the page's text and the lines that say how a town went. The page picks those lines by the report's numbers.
