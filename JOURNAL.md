@@ -201,3 +201,13 @@ An arcade is worth most at the end of April 1983, on all three levels.
 - **A false alarm.** A whole game failed at one tick out of 32,000. The cartridge was right. The emulator ends its frame a little before the console does, and the check was reading too soon.
 
 Michael scanned it and the report opened. The cartridge, the manual and *Eight Arcades* went on the game's page the same day. The code's screen and the code maker are in `keepers/shared/qr`, for the other five Keepers games.
+
+## 2026-12-30: Paddock
+
+**The next Keepers game.** Michael played the test cartridges of *Paddock* and *Airfield* and was happy with both, so they went on their pages, and the reports went on to *Paddock*.
+
+**What to send.** A park has few animals and a long story, so the code carries the story: each pen built, each animal bought, sold or lost, each better fence, and each escape with what the player did, how long the animal was out and who was hurt. With the takings of forty seasons, a look at the books each year, and how often animals were hungry and fences weak, a careful game of ten years takes about 175 of the 184 letters. In 117 simulated games, only parks with a great many escapes lost their first years.
+
+**How it looks.** *Arcade* was a trade paper. This one is a county park's poster of the 1930s, with the animals as the cartridge draws them. Under it are the five pens one above the other, as on the television, with the seasons along them.
+
+**What the page works out.** The code does not say what each animal brought in. The page shares each season's takings out by the animals' draws, and is out by 2% in the middle case. Its first sum for the feed was out by a third, because players feed at different times. The code has all the other money in it, so what is left over must be feed, mending and the vet, and the page now uses that. The middle case is out by 16%, and the page says these two columns are near and not exact.

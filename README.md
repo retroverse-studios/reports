@@ -18,6 +18,8 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 *Arcade*, the first game of *Keepers*, has [a page](https://reports.retroverse.studio/arcade/) with [eight arcades run by a program](https://reports.retroverse.studio/arcade/samples.html). The cartridge makes the code. A game opens as a trade paper for arcade owners: the takings against the bills month by month, how much of the crowd the machines could draw, and a ledger of what each machine cost and made, which the cartridge has never had the memory for. What a link holds is in the `keepers` repo's `games/01-arcade/tools/report.py`.
 
+*Paddock*, the third game of *Keepers*, has [a page](https://reports.retroverse.studio/paddock/) with [eight parks kept by a program](https://reports.retroverse.studio/paddock/samples.html). The cartridge does not make the code yet. A game opens as a county park's poster, and then the five pens one above the other with ten years along them: which animal stood in each, its fence, and when one got out. Below are the takings against the bills, what each animal brought in, and a day book in words. What a link holds is in the `keepers` repo, in `games/03-paddock/tools/report.py`.
+
 ## See it
 
 ```
@@ -43,6 +45,8 @@ make arcaderules  fetch the rules of Arcade, when that game has a new edition of
 make arcades  play the simulated games of Arcade again
 make arcadestudy  work out what the games of Arcade can teach, about half an hour
 make eightarcades  make them a guide, in build/ to look at (`python3 -B tools/eightarcades.py publish` puts it in keepers)
+make parkrules  fetch the rules and the animals of Paddock, when that game has a new edition of them
+make parks    play the simulated games of Paddock again
 make eightcounties   make them a book, as a draft in build/
 make realmstudy   work out what the games of Stake & Claim can teach
 make eightrealms  make them a book, as a draft in build/
@@ -50,7 +54,7 @@ make pages    make the site's page of AI-USE.md again, with the studio's landing
 make test     check the links and the history
 ```
 
-`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep`, `please-go-on`, `county-seat`, `stake-and-claim` and `keepers` repos beside this one, whose rules play the towns, the tales, the heroes, the cases, the counties, the realms and the arcades, and `make test` needs Node as well.
+`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep`, `please-go-on`, `county-seat`, `stake-and-claim` and `keepers` repos beside this one, whose rules play the towns, the tales, the heroes, the cases, the counties, the realms, the arcades and the parks, and `make test` needs Node as well.
 
 ## How it is put together
 
@@ -64,6 +68,7 @@ make test     check the links and the history
 | `site/county-seat/` | *County Seat*'s page. `link.js` reads the two towns and the boards, and `edition-1.js` has the game's 255 lands and its pictures. The same rule holds: an edition is never changed |
 | `site/stake-and-claim/` | *Stake & Claim*'s page. `link.js` has the game's rules and plays the game again from its moves, and `edition-1.js` has the 32 lands, the prices and the pictures. The same rule holds: an edition is never changed |
 | `site/arcade/` | *Arcade*'s page. `link.js` works out what each machine cost and how strongly it pulled, and `edition-1.js` has the machines, the crowd and the rents. The same rule holds: an edition is never changed |
+| `site/paddock/` | *Paddock*'s page. `link.js` works out what stood in each pen in every season, what the park was worth and what each animal brought in. `edition-1.js` has the rules, and `animals.js` the animals as the cartridge draws them |
 | `site/shell.js`, `site/shell.css`, `site/draw.js` | What every game's page shares: open, save, print, sort, archive |
 | `site/history.js` | The saved games, in the browser's own storage. Each game has a list of its own |
 | `tools/towns.py` | Makes [Ten Towns](https://lot-and-block.retroverse.studio/towns.html), a page and a PDF in the `lot-and-block` repo, from the same drawing code |
@@ -76,6 +81,7 @@ make test     check the links and the history
 | `tools/realm_study.py`, `tools/realm_words.py`, `tools/eightrealms.py` | The same for *Stake & Claim*, with the habits played against the cartridge's own rival too. Then [*Eight Realms*](https://stake-and-claim.retroverse.studio/eight-realms.html), the book about them, a page and a PDF in the `stake-and-claim` repo |
 | `tools/realms.py` | Fetches the lands and rules of *Stake & Claim*, and plays its simulated games |
 | `tools/arcades.py` | Fetches the rules of *Arcade*, and plays its simulated games |
+| `tools/parks.py` | Fetches the rules and the animals of *Paddock*, and plays its simulated games |
 | `tools/arcade_study.py`, `tools/arcade_words.py`, `tools/eightarcades.py` | The same for *Arcade*: how each simulated game was heading in every month, what one change would have done, and what 53 habits are worth. Then [*Eight Arcades*](https://keepers.retroverse.studio/arcade/eight-arcades.html), the strategy guide, a page and a PDF in the `keepers` repo |
 | `tools/study.py`, `tools/eight.py` | Find where each simulated hero was won or lost, and make [Eight Heroes](https://phosphor-deep.retroverse.studio/heroes.html), a page and a PDF in the `phosphor-deep` repo |
 | `tools/simulate.py`, `tools/serve.py`, `tools/tiles.py` | The simulated towns, a small server to show the site, and the game's pictures for the page |

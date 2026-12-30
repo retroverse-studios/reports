@@ -1,5 +1,5 @@
 PYPY ?= python3
-.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades pages test
+.PHONY: show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parks pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -55,13 +55,17 @@ arcadestudy:   ## what those games can teach, about half an hour
 	python3 -B tools/arcade_study.py habits
 eightarcades:  ## the simulated games as a guide, a draft in build/ (add publish to the command for the game's own site)
 	python3 -B tools/eightarcades.py
+parkrules:      ## the rules of Paddock and its animals, from the keepers repo beside this one
+	python3 -B tools/parks.py rules
+parks:          ## play the simulated games of Paddock again
+	python3 -B tools/parks.py
 arcaderules:    ## the rules of Arcade, from the keepers repo beside this one
 	python3 -B tools/arcades.py rules
 arcades:        ## play the simulated games of Arcade again
 	python3 -B tools/arcades.py
 pages:          ## AI-USE.md as a page of the site
 	node ../landing-kit/pages.mjs
-test: samples tales heroes cases counties realms arcades
+test: samples tales heroes cases counties realms arcades parks
 	node tests/test.mjs
 	node tests/tales.mjs
 	node tests/heroes.mjs
@@ -69,3 +73,4 @@ test: samples tales heroes cases counties realms arcades
 	node tests/counties.mjs
 	node tests/realms.mjs
 	node tests/arcades.mjs
+	node tests/parks.mjs
