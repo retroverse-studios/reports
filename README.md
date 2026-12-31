@@ -30,7 +30,7 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 *Roadside*, the fourth game of *Keepers*, has [a page](https://reports.retroverse.studio/roadside/) with [eight towns run by a program](https://reports.retroverse.studio/roadside/samples.html). The cartridge makes the code. A game opens as a large-letter postcard of the 1950s, with the town's name in the letters, and then the street lot by lot and when each building went up. Below are the takings against the bills, what each building and its hired hand earned, what became of every car that turned off, how busy the road was before and after the bypass, the till and the loan, and a logbook in words. What a link holds is in the `keepers` repo, in `games/04-roadside/tools/report.py`.
 
-*Island*, the fifth game of *Keepers*, has [a page](https://reports.retroverse.studio/island/) with [eight islands governed by a program](https://reports.retroverse.studio/island/samples.html). The cartridge does not make the code yet. A game opens as an engraved chart of the 1720s, with the thirty squares and what stood on each, and then a small map for each year. Below are the people, the food and the mood over ten years with the rate of tax under them, what was gathered and by whom, what the storms broke and the sea walls kept off, what each kind of building gave for what it cost, the Company's books, and a log in words. What a link holds is in the `keepers` repo, in `games/05-island/tools/report.py`.
+*Island*, the fifth game of *Keepers*, has [a page](https://reports.retroverse.studio/island/) with [eight islands governed by a program](https://reports.retroverse.studio/island/samples.html). The cartridge makes the code. A game opens as an engraved chart of the 1720s, with the thirty squares and what stood on each, and then a small map for each year. Below are the people, the food and the mood over ten years with the rate of tax under them, what was gathered and by whom, what the storms broke and the sea walls kept off, what each kind of building gave for what it cost, the Company's books, and a log in words. What a link holds is in the `keepers` repo, in `games/05-island/tools/report.py`.
 
 ## See it
 
@@ -74,6 +74,8 @@ make eighttowns  make them a guide, in build/ to look at (`python3 -B tools/eigh
 make islerules  fetch the rules and the buildings of Island, when that game has a new edition of them
 make isles    play the simulated games of Island again
 make islestudy  what one habit at a time is worth in Island, about a quarter of an hour with PyPy (`make islestudy PY=pypy3`)
+make islecourse  work out what the games of Island can teach, about an hour with PyPy (`make islecourse PY=pypy3`)
+make eightislands  make them a guide, in build/ to look at (`python3 -B tools/eightislands.py publish` puts it in keepers)
 make fieldrules  fetch the rules and the planes of Airfield, when that game has a new edition of them
 make fields   play the simulated games of Airfield again
 make fieldstudy  work out what the games of Airfield can teach, about ten minutes with PyPy (`make fieldstudy PY=pypy3`)
@@ -132,6 +134,7 @@ make test     check the links and the history
 | `tools/roads.py`, `tools/road_study.py` | *Roadside*'s simulated games, and what 98 habits are worth, one at a time |
 | `tools/road_course.py`, `tools/road_words.py`, `tools/eighttowns.py` | How each of those games was heading in every season, what one change would have done, and 60 of the habits again with the till the cartridge has. They make [*Eight Towns*](https://keepers.retroverse.studio/roadside/eight-towns.html), the strategy guide, a page and a PDF in the `keepers` repo |
 | `tools/isles.py`, `tools/isle_study.py` | *Island*'s simulated games, and what 83 habits are worth, one at a time |
+| `tools/isle_course.py`, `tools/isle_words.py`, `tools/eightislands.py` | How each of those games was heading in every season, what one change would have done, and 61 habits with the governor the study found to be best. They make [*Eight Islands*](https://keepers.retroverse.studio/island/eight-islands.html), the strategy guide, a page and a PDF in the `keepers` repo |
 | `tools/field_study.py`, `tools/field_words.py`, `tools/eightfields.py` | The same for *Airfield*, with 55 habits. It makes [*Eight Fields*](https://keepers.retroverse.studio/airfield/eight-fields.html), the strategy guide, a page and a PDF in the `keepers` repo |
 | `tools/study.py`, `tools/eight.py` | Find where each simulated hero was won or lost, and make [Eight Heroes](https://phosphor-deep.retroverse.studio/heroes.html), a page and a PDF in the `phosphor-deep` repo |
 | `tools/simulate.py`, `tools/serve.py`, `tools/tiles.py` | The simulated towns, a small server to show the site, and the game's pictures for the page |

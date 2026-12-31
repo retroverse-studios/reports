@@ -1,6 +1,6 @@
 PYPY ?= python3
 PY ?= python3
-.PHONY: runrules runs show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields linerules lines linestudy linecourse eightlines roadrules roads roadstudy roadcourse eighttowns islerules isles islestudy voyagerules voyages pages test
+.PHONY: runrules runs show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields linerules lines linestudy linecourse eightlines roadrules roads roadstudy roadcourse eighttowns islerules isles islestudy islecourse eightislands voyagerules voyages pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -100,6 +100,14 @@ isles:          ## play the simulated games of Island again (make isles PY=pypy3
 	$(PY) -B tools/isles.py
 islestudy:      ## what one habit at a time is worth in Island, about a quarter of an hour with PyPy (make islestudy PY=pypy3)
 	$(PY) -B tools/isle_study.py 60
+islecourse:     ## what the eight simulated games of Island can teach, about an hour with PyPy (make islecourse PY=pypy3)
+	$(PY) -B tools/isle_course.py changes
+	$(PY) -B tools/isle_course.py chances
+	$(PY) -B tools/isle_course.py habits
+	$(PY) -B tools/isle_course.py rare 1000 both mood
+	$(PY) -B tools/isle_course.py rare 500 "both, slow" "mood, slow" "both, slow, food late" "mood, slow, food late" "both, very slow" "mood, very slow"
+eightislands:   ## the simulated games as a guide, a draft in build/ (add publish to the command for the game's own site)
+	python3 -B tools/eightislands.py
 arcaderules:    ## the rules of Arcade, from the keepers repo beside this one
 	python3 -B tools/arcades.py rules
 arcades:        ## play the simulated games of Arcade again

@@ -460,3 +460,22 @@ Michael asked for a report at the end of a run: a simple one in the game, and a 
 A run is drawn as a strip of the places it went through, a lap to a row, in the cartridge's own skies, skylines and ground, half by day and half by night. A pin stands where each crash was, with what was run into. The code has room for the first four crashes and the last, and for the coins of the first ten places. The page says so when a run was longer than that.
 
 The other pages show games played by a model of the rules. Here the player is a program that plays the cartridge itself in an emulator. It sees the screen a little late, makes slips and gets tired. The first one never got tired, and some of its runs had not ended after five minutes.
+
+## 2026-12-31: Island's guide, a draft
+
+**The guide: *Eight Islands*, a draft.** Made the same way as *Eight Towns*, from the eight islands on the samples page and the second edition of the rules. Nothing else in the repos is called Eight Islands. The cover is the report page's own chart, compass and all. What it found:
+
+- The island where nothing was ever mended was lucky. It ended worth $24,730. Played again from the first season, the middle finish is worth $9,660, and 18 in 100 do not last the ten years. The guide says so at the top of its page.
+- The one that borrowed to the limit is still served in 41 games of 100. Owing no more than $6,000 saves all of them. Keeping $300 back saves 66.
+- The one that was sent home for its high tax could have been saved as late as the summer of 1721, one season before the end. The middle finish from there is worth $31,860.
+- The one that resigned at the end of 1725 left with $20,910. Had he stayed, all of 200 finishes were served, and the middle one was worth $56,850.
+- The good governor waits through the lean years, and should not. Going on building is worth $5,400 on easy, $6,100 on normal and $2,000 on hard, and on normal all of 100 games ended a FREE PORT, not 95.
+- With five blocks of houses an island holds 72 people, and a FREE PORT needs 75. It takes a sixth.
+- No hands at all costs a quick governor nothing on easy or normal, which is less than the page's study gave it. That study's governor hired hands everywhere, and those lose money. This one hires only for the far squares.
+- Asking for the high tax by the mood alone loses no more islands than looking in the stores as well: 2 in 3,000 either way. The 2 or 3 in 100 lost in the first plan games were very slow players. Measured again, 19 of 1,500 very slow governors were sent home on the mood alone, and none who also looked in the stores. The guide says to keep about 80 food in, and to look in the stores as well only if you are very slow.
+
+`chart` in `site/island/game.js` was open to the guide already. `decade` and `squares` are now too, and nothing else on the page changed.
+
+## 2026-12-31: Island makes its own code, the last of Keepers
+
+Type 3E, and REPORT CODE and PLAY AGAIN at the end. Michael scanned the code and the report opened, and he said yes to *Eight Islands*. The cartridge and the guide went on the game's page, and Island joined the list on the front page here. All six Keepers games now have a report, a guide and a code.
