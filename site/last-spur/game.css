@@ -1,0 +1,45 @@
+/* A poster nailed to a depot wall, and the notebook of whoever is on it. */
+.page-last-spur { --ground:#3a2519; --card:#4d3324; --ink:#f5e6cc; --soft:#d3b591; --line:#6f4d36; --go:#f0b860; --game:#c8542b;
+  --paper:#ead6ab; --page:#f6ecd6; --print:#2a1a10; --pen:#2c3553; --red:#9d2f1c; background:var(--ground); }
+.page-last-spur .top { background:#24150d; }
+.page-last-spur .btn, .page-last-spur select { border-color:var(--line); }
+.page-last-spur .btn:hover:not(:disabled):hover { background:#5f4130; }
+.page-last-spur .btn.go { background:#c8542b; color:#fff; border-color:#c8542b; } .page-last-spur .btn.go:hover:not(:disabled) { background:#a9431f; }
+.page-last-spur .notice { background:#5b3c28; border-color:#f0b860; }
+.last-spur { color:var(--print); display:grid; grid-template-columns:minmax(0,1fr); gap:1.6rem; }
+.last-spur h2 { font:800 1.7rem/1.15 Rokkitt, Rockwell, serif; margin:0 0 .6rem; }
+.last-spur svg { display:block; width:100%; height:auto; }
+/* The poster is measured by its own width, so it is the same picture on a phone and on a sheet of paper. */
+.last-spur .bill { container-type:inline-size; width:100%; max-width:620px; margin:0 auto; background:var(--paper); box-shadow:0 .6rem 1.6rem rgba(0,0,0,.45); }
+.last-spur .sheet-in { padding:5cqw 7cqw 5cqw; text-align:center; border:.7cqw solid var(--print); outline:.25cqw solid var(--print); outline-offset:-2.1cqw; }
+.last-spur .bill p, .last-spur .bill ul { margin:0; }
+.last-spur .bill h1 { font:800 19cqw/.95 Rokkitt, Rockwell, serif; margin:2cqw 0 0; text-transform:uppercase; }
+.last-spur .bill .kind { font:400 4.2cqw/1.2 'IM Fell English', serif; padding-bottom:2.4cqw; }
+.last-spur .likeness { width:44cqw; margin:0 auto; border:.5cqw solid var(--print); background:#f3e4c2; } .last-spur .ink { fill:var(--print); } .last-spur .half { fill:#8d6e4d; } .last-spur .light { fill:#f3e4c2; }
+.last-spur .bill .who { padding-top:2.4cqw; } .last-spur .who input, .last-spur .who .printed { font:800 8.4cqw/1.1 Rokkitt, Rockwell, serif; color:var(--print); text-align:center; }
+.last-spur .who input { width:100%; background:none; border:0; border-bottom:2px dotted #8d6e4d; border-radius:0; padding:0; } .last-spur .who input::placeholder { color:#7b5e40; opacity:1; } .last-spur .who .printed { display:none; }
+.last-spur .bill .for { font:400 4cqw/1.5 'IM Fell English', serif; }
+.last-spur .bill ul { list-style:none; padding:0; font:500 4.4cqw/1.25 Rokkitt, Rockwell, serif; } .last-spur .bill li { padding:.7cqw 0; text-wrap:balance; } .last-spur .bill li + li { border-top:.2cqw solid #a98a62; }
+.last-spur .bill .sum { font:800 17cqw/1 Rokkitt, Rockwell, serif; margin-top:2cqw; } .last-spur .bill .reward { font:800 6cqw/1 Rokkitt, Rockwell, serif; text-transform:uppercase; margin-bottom:2.6cqw; }
+.last-spur .bill .seen { font:400 max(13px, 3.3cqw)/1.35 'IM Fell English', serif; text-wrap:balance; } .last-spur .bill .sign { font:800 max(12px, 3cqw)/1.3 Rokkitt, Rockwell, serif; margin-top:2.4cqw; padding-bottom:1.6cqw; }
+.last-spur .range { background:#e6dcc4; } .last-spur .range .likeness, .last-spur .range .light { background:#f2ecdb; fill:#f2ecdb; }
+.last-spur .leaf, .last-spur .sheet { background:var(--page); padding:1.5rem clamp(1rem,4vw,2.4rem); box-shadow:0 .4rem 1.2rem rgba(0,0,0,.35); }
+.last-spur .leaf h3 { font:800 1.15rem/1.3 Rokkitt, Rockwell, serif; margin:0; color:var(--red); }
+.last-spur .leaf p { font:700 1.5rem/1.25 Caveat, 'Bradley Hand', cursive; color:var(--pen); margin:0 0 .45rem; max-width:36rem; }
+.last-spur .days { list-style:none; margin:0; padding:0; } .last-spur .days li { display:grid; grid-template-columns:4.6rem 1fr; gap:.8rem; padding:.5rem 0 .2rem; border-bottom:1px solid #dcc9a4; break-inside:avoid; }
+.last-spur .before { border-bottom:1px solid #dcc9a4; padding-bottom:.4rem; margin-bottom:.4rem; } .last-spur .before h3, .last-spur .todo h3 { margin-bottom:.4rem; }
+.last-spur .todo { margin-top:1.4rem; } .last-spur .todo dl { margin:0; } .last-spur .todo dl div { padding:.3rem 0; } .last-spur .todo dt { font:600 1rem/1.3 Barlow, sans-serif; } .last-spur .todo dd { margin:0; font:700 1.4rem/1.2 Caveat, cursive; color:var(--pen); }
+.last-spur .small { color:#6a4f38; margin:0 0 .8rem; }
+.last-spur .blank { fill:#fffaf0; stroke:#8d6e4d; } .last-spur .prairie { fill:#ecd29a; } .last-spur .canyon { fill:#dfa47a; } .last-spur .pine { fill:#c3c79a; } .last-spur .alkali { fill:#e9e6dc; }
+.last-spur .sign:not(p) { fill:none; stroke:#7d5b3d; stroke-width:1.4; opacity:.6; } .last-spur .creek { fill:none; stroke:#3b7391; stroke-width:2.4; }
+.last-spur .wire { stroke:#8a4a22; stroke-width:1.6; stroke-dasharray:7 4; fill:none; } .last-spur .town { fill:var(--print); } .last-spur .place { fill:var(--page); stroke:var(--print); stroke-width:2.4; }
+.last-spur .label { font:600 13px/1 Barlow, sans-serif; fill:var(--print); paint-order:stroke; stroke:#fffaf0; stroke-width:3.5px; stroke-linejoin:round; } .last-spur .edge { font:600 14px/1 Barlow, sans-serif; fill:#6a4f38; text-anchor:middle; }
+.last-spur .you { fill:none; stroke:var(--red); stroke-width:5; stroke-linecap:round; } .last-spur .basin + h2 { margin-top:1.6rem; }
+.last-spur .tally { margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:.8rem 1.4rem; } .last-spur .tally dt { font-size:.95rem; color:#6a4f38; } .last-spur .tally dd { margin:0; font:800 1.35rem/1.2 Rokkitt, Rockwell, serif; }
+.last-spur .again { margin:0; } .last-spur .again a { color:var(--go); font-weight:700; }
+@media (max-width:560px) { .last-spur .days li { grid-template-columns:1fr; gap:0; } .last-spur .label { font-size:17px; } }
+@media print {
+  .page-last-spur { background:#fff; } .last-spur { display:block; print-color-adjust:exact; -webkit-print-color-adjust:exact; } .last-spur .again { display:none; }
+  .last-spur .bill { width:128mm; max-width:none; box-shadow:none; break-after:page; break-inside:avoid; } .last-spur .who input { display:none; } .last-spur .who .printed { display:inline; }
+  .last-spur .leaf, .last-spur .sheet { box-shadow:none; background:#fff; padding:0; } .last-spur .map { break-before:page; } .last-spur .basin { width:165mm; margin:0 auto; } .last-spur .tally { grid-template-columns:repeat(5,1fr); gap:.5rem 1rem; } .last-spur .tally dd { font-size:1.1rem; }
+}

@@ -41,9 +41,11 @@ function show(code) {
   open = report ? { code, report, name: was ? was.name : "" } : null;
   if (open) $("notice").hidden = true; else tell("That link is not a whole report. Try scanning the code again.");
   // A game with `keep` puts each report on the shelf as it is opened, unless the address says it is only being looked at: a sample, or a friend's.
-  let kept = false;
+  let kept = false, caught = false;
   if (open && G.keep && !was && !looking() && !gone.has(G.key(report))) try { put(); kept = true; } catch { /* the button says so when it is pressed */ }
+  if (open && was && G.newer && !looking() && code !== was.code) { const old = G.parse(was.code); if (!old || G.newer(report, old)) try { put(); caught = true; } catch { /* the button says so when it is pressed */ } }      // the same game, scanned again further on
   draw();
+  if (caught) tell(G.caught);
   if (kept) tell(G.keep, "Take it out", () => { const r = saved().find((o) => o.key === G.key(report)); if (r) { gone.add(r.key); history.take(box, KEY, r.id); mark(); list(); } });
   if (open) window.scrollTo(0, 0);
 }

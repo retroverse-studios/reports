@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="shell.css">
 <script>
 // The code on the television opens this short address. The first letter after the # says which game it is from.
-const GAMES = { A: "lot-and-block", B: "many-worlds", C: "phosphor-deep", D: "please-go-on", E: "county-seat", F: "stake-and-claim", G: "arcade", H: "long-haul", T: "points-and-crossings", W: "wake-diver", I: "island", J: "junction", L: "airfield", M: "pick-and-mix", P: "paddock", R: "roadside" }, code = location.hash.slice(1);
+const GAMES = { A: "lot-and-block", B: "many-worlds", C: "phosphor-deep", D: "please-go-on", E: "county-seat", F: "stake-and-claim", G: "arcade", H: "long-haul", T: "points-and-crossings", W: "wake-diver", I: "island", J: "junction", L: "airfield", S: "last-spur", M: "pick-and-mix", P: "paddock", R: "roadside" }, code = location.hash.slice(1);
 if (/^[A-Z][\w.-]{7,}$/.test(code) && Object.hasOwn(GAMES, code[0])) location.replace(GAMES[code[0]] + "/#" + code);
 </script>
 </head>
@@ -37,6 +37,7 @@ if (/^[A-Z][\w.-]{7,}$/.test(code) && Object.hasOwn(GAMES, code[0])) location.re
     <li><a href="long-haul/">Long Haul</a><span>Your voyages: the route on the chart, where the profit came from, and what it cost.</span></li>
     <li><a href="points-and-crossings/">Points &amp; Crossings</a><span>Your runs: the places you went through, where you crashed and into what, and the coins.</span></li>
     <li><a href="wake-diver/">Wake Diver</a><span>Your dives: a log book of the way you swam, what happened down there, and what the air went on.</span></li>
+    <li><a href="last-spur/">Last Spur</a><span>Your rides: a Wanted poster with your name on it, a journal by day, and the map you filled in.</span></li>
     <li><a href="pick-and-mix/">Pick &amp; Mix</a><span>Your parties: the winner's certificate, one for everybody else, and how the points were won.</span></li>
   </ul>
 </section>

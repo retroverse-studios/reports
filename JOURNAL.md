@@ -515,3 +515,11 @@ The cartridge writes its log a turn at a time. Dives in all six wrecks were swum
 Michael asked whether the example dives were worth a book, to read online and to download. *Eight Dives* follows each one and asks where it was won or lost. A program stops the dive every third push and swims on from there a hundred times.
 
 Two first results were wrong, and both were caught before a word was printed. The creatures keep a fixed round, so a detour of nine squares seemed to be good advice when it only changed where the hunter was. Dives now start at any point of the rounds, and a detour to an empty tank was tried as well. And one dive looked lost at turn 26 because the diver trying it from there followed one plan. With several plans to try, it could still be saved until turn 43.
+
+## 2027-01-01: Last Spur's ride journal
+
+Michael asked for a ride journal like *Wake Diver*'s dive log, and a Wanted poster after the certificate in *Pick & Mix*. He asked whether the saved game held enough for a history. It held what had been done and not when, so the cartridge now notes the day of each thing. A game saved before that still opens, and its deeds are listed without a day.
+
+The code carries 113 bytes, close to the most it can. The land is not among them. It grows from the seed on the cartridge, so the page grows it the same way, and the tests compare four seeds with the game's own model, square for square.
+
+A ride is not finished when it is scanned, as a dive is. The shelf now lets a game say which of two scans is newer, and *Last Spur* uses it: a later scan of the same ride takes the place of the earlier one, and an old link opened again does not undo that.

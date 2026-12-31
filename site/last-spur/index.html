@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Spur: your ride journal</title>
+<meta name="description" content="Your ride in Last Spur for the Atari 2600: a Wanted poster with your name on it, a journal by day, and the map as far as you have ridden. Print them, and keep your rides in your browser.">
+<meta name="theme-color" content="#24150d">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="game.css">
+<script type="module">
+import game from "./game.js";
+import start from "../shell.js";
+start(game);
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">Last Spur: your ride journal</a>
+  <nav><a href="#history">Your rides</a><a href="https://last-spur.retroverse.studio/">The game</a></nav>
+</div></header>
+<main class="wrap">
+<noscript><p class="notice">This page needs JavaScript to draw a report.</p></noscript>
+<p id="notice" class="notice" role="status" hidden></p>
+
+<section id="open" hidden>
+  <div class="tools">
+    <button class="btn go" type="button" id="save">Save to your rides</button>
+    <button class="btn" type="button" id="print">Print, or save as PDF</button>
+    <button class="btn" type="button" id="book" hidden>Print the book</button>
+    <button class="btn" type="button" id="copy">Copy the link</button>
+  </div>
+  <article id="report"></article>
+</section>
+
+<section id="intro" hidden>
+  <h1>How was your ride?</h1>
+  <p>Camp in Last Spur, press Down again, and choose Journal On Your Phone. The game draws a square code on the television. Point your phone's camera at it, and your ride opens here: who you met and on what day, how it turned out, the map as far as you have been, and a Wanted poster to put your name on.</p>
+  <p>To see what one looks like, open <a href="samples.html">a simulated ride</a>.</p>
+</section>
+
+<section id="history" tabindex="-1">
+  <h2>Your rides</h2>
+  <p id="none">No rides yet. Scan the code, and yours goes in here by itself. Scan it again later in the same game and it catches up.</p>
+  <div id="have" hidden>
+    <div class="filters" id="sorts" hidden></div>
+    <div id="bests" class="bests" hidden></div>
+    <ul id="list"></ul>
+  </div>
+  <div class="tools">
+    <button class="btn" type="button" id="export">Save the rides to a file</button>
+    <button class="btn" type="button" id="import">Load rides from a file</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+  <p class="small">Your rides are kept in this browser, on this device, and nowhere else. No server is sent them. If you clear the browser's data they go too, and a phone may clear them by itself after some weeks, so save them to a file now and then. The file also moves your rides to another device.</p>
+</section>
+</main>
+<footer class="wrap small"><p>Made with the help of generative AI models, under the direction of Michael Borck. <a href="../ai-use.html">How AI was used</a>.</p></footer>
+</body>
+</html>
