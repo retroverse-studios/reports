@@ -144,7 +144,7 @@ def introduction():
 <li>The <b>dashed green line</b> is how many could have, from there. It is a diver who knows the whole ship, looks before every swim, and takes half a second over a turn. We gave that diver up to four plans to try, such as fetching the harpoon or leaving it, and took the best.</li></ul>
 <p>The lines jump about. The creatures keep a steady round, so one turn sooner or later can put the shark in your way or out of it. When the green line reaches nothing and stays there, the dive is lost, however much air is left.</p>
 <h3>Your own dives</h3>
-<p>After a dive, choose YOUR DIVE LOG on the title and scan the QR code. Your log draws the way you went, turn by turn, in the same pencil as the ones here.</p>"""
+<p>If your cartridge has YOUR DIVE LOG on its title screen after a dive, choose it and scan the QR code. <a href="https://reports.retroverse.studio/wake-diver/">Your dive log</a> draws the way you went, turn by turn, in the same pencil as the ones here.</p>"""
 
 
 def heat(v):
