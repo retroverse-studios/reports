@@ -461,6 +461,8 @@ A run is drawn as a strip of the places it went through, a lap to a row, in the 
 
 The other pages show games played by a model of the rules. Here the player is a program that plays the cartridge itself in an emulator. It sees the screen a little late, makes slips and gets tired. The first one never got tired, and some of its runs had not ended after five minutes.
 
+Michael scanned the cartridge's code and the report opened: "Yes, report looks good." The cartridge went on the game's page, and Points & Crossings joined the list on the front page here.
+
 ## 2026-12-31: Island's guide, a draft
 
 **The guide: *Eight Islands*, a draft.** Made the same way as *Eight Towns*, from the eight islands on the samples page and the second edition of the rules. Nothing else in the repos is called Eight Islands. The cover is the report page's own chart, compass and all. What it found:
