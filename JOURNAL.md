@@ -491,3 +491,11 @@ Michael asked for a report at the end of *Pick & Mix*, or perhaps a winner's cer
 - **The paintings.** The same model and the same reference picture as the game's posters. Three of the four came right the first time. The allsort had Lolly standing on its head, and took three more tries.
 - **Who won is not in the link.** Points and then golds settle it, and the cartridge plays on until they do, so the page works it out.
 - **Left out for now:** how the lead changed from game to game. The cartridge has no memory free to remember it.
+
+## 2026-12-31: "Open my report"
+
+Someone playing in a browser had to find a phone and scan their own screen. Michael asked for a button, and whether it could tell when the game is over. It can: twice a second the page looks at the byte that says so. Keepers had it first, and he had it published. Then he asked for the same on the other games.
+
+Each of those has its own way to its code: right at an ending, right at a tombstone, fire and then a line of a menu, left of the report card. So there is one button with a few lines of its own for each game (`button/games.py`), and a second, hidden console that walks that way by itself in a fraction of a second. The page reads the link from the message the cartridge has made for its QR code.
+
+What went wrong on the way: Lot & Block's message was looked for at the wrong place in its memory, and its final screens took 25 seconds to walk through, so the hidden console now starts on the report card. Stake & Claim clears the mark for a finished game as its menu opens, so the menu's own page number is looked at.

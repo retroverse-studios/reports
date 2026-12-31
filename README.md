@@ -167,6 +167,12 @@ What a report says is in the part of the link after the `#`, which a browser doe
 
 A link can be made up by hand, so a report is a keepsake and not proof of a score.
 
+## "Open my report", beside a browser player
+
+A page that plays a game does not need a phone to read its code. `button/` has a button that appears under the screen when a game is over. It takes the console's memory at that moment and lets a second, hidden console go on from there, press what a player would press, and make the code. The letters are read from the message the cartridge made, so there is no second packer to keep in step. *Lot & Block*, *Many Worlds*, *Phosphor Deep*, *Please Go On*, *County Seat* and *Stake & Claim* use it. *Keepers* has its own, in its player.
+
+`make button` builds it and copies it to those games, with a `report.json` for each that says where to look. The addresses move whenever a cartridge changes, so run it again when a new cartridge goes on a page. It needs `npm install` in `button/` once.
+
 ## Who made this, and how
 
 This was made with the help of generative AI models, under the direction of Michael Borck. [`AI-USE.md`](AI-USE.md) says which parts and how the work is checked.

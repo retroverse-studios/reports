@@ -1,0 +1,15 @@
+{
+  "name": "report-button",
+  "private": true,
+  "description": "\"Open my report\" beside a browser player: 6502.ts's worker (Stellerator, MIT) with the report's part added, and the button",
+  "scripts": {
+    "build": "esbuild worker.js --bundle --minify --format=iife --outfile=built/report-worker.js --alias:fs=./empty.js --alias:path=./empty.js --alias:crypto=./empty.js && esbuild button.js --bundle --minify --format=iife --outfile=built/report-button.js"
+  },
+  "dependencies": {
+    "6502.ts": "1.1.4",
+    "worker-rpc": "0.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2"
+  }
+}

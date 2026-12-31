@@ -1,6 +1,6 @@
 PYPY ?= python3
 PY ?= python3
-.PHONY: partyrules parties runrules runs show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields linerules lines linestudy linecourse eightlines roadrules roads roadstudy roadcourse eighttowns islerules isles islestudy islecourse eightislands voyagerules voyages pages test
+.PHONY: button partyrules parties runrules runs show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields linerules lines linestudy linecourse eightlines roadrules roads roadstudy roadcourse eighttowns islerules isles islestudy islecourse eightislands voyagerules voyages pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -151,3 +151,5 @@ test: samples tales heroes cases counties realms arcades parks fields lines road
 	node tests/voyages.mjs
 	node tests/runs.mjs
 	node tests/parties.mjs
+button:         ## "Open my report" for the games' own pages, in the repos beside this one
+	cd button && npm run build && python3 -B games.py
