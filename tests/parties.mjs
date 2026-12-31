@@ -19,7 +19,8 @@ for (const f of all) {
   assert.equal(r.order.filter((s) => s.place === 1).length, 1, at);
   assert(r.order.every((s, i) => !i || r.order[i - 1].points > s.points || (r.order[i - 1].points === s.points && r.order[i - 1].medals[0] >= s.medals[0])), at);
   assert.deepEqual([+r.board, r.bag, r.many, r.level, +r.passed, r.games, r.last], [f.board, f.bag, f.many, f.level, f.passed, f.games, f.last], at);
-  assert(r.inBag.includes(r.last) && (!alone(r) || r.inBag.length === 1) && bag(r), at);
+  assert((r.board || r.inBag.includes(r.last)) && (!alone(r) || r.inBag.length === 1) && bag(r), at);
+  assert(!r.board || !facts(r).some(([k]) => k === "The last game"), at);        // on the board the last game can be a duel, which is not out of the bag
   // four names go into one line and come out again, and it is no longer than the page keeps
   const typed = r.seats.map((s, i) => (s.cpu || i === 1 ? "" : "Wwwwwwwwwwww".slice(0, LETTERS - i))), one = joined(r, typed), say = (s) => called(r, typed, s);
   assert(one.length <= MOST && !names(r, "").some((t) => t) && !names(r, "Ann").some((t) => t), at);

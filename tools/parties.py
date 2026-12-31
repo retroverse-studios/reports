@@ -1,10 +1,11 @@
 """Parties of Pick & Mix for its report page.
 
     python3 tools/parties.py rules   fetch the sweets, the games and the bags from the game's repo
-    python3 tools/parties.py         make up the parties and write the samples page
+    python3 tools/parties.py         write the samples page, and make up parties for the tests
 
-The parties are made up: a program gives each player some luck and some skill and hands out the
-medals by the cartridge's rules. They are here to look at the page with.
+The eight samples were played on the cartridge by its own computer players: they are the parties of
+the game's guide, from art/parties.json in its repo. The parties for the tests are made up: a program
+gives each player some luck and some skill and hands out the medals by the cartridge's rules.
 """
 import html, json, os, random, re, sys
 
@@ -26,19 +27,19 @@ def numbers(asm, label, most):               # the .byte lines after a label
     for ln in text.splitlines():
         if not re.match(r'\s+\.byte', ln):
             break
-        out += [sum(int(n) for n in v.split('+')) for v in re.sub(r';.*', '', ln).split('.byte')[1].split(',')]
+        out += [int(v[1:], 2) if v[0] == '%' else int(v) for v in re.sub(r';.*', '', ln).split('.byte')[1].strip().split(',')]
     return out[:most]
 
 
 def rules():
     import site_art as A
     asm = open(os.path.join(GAME, 'cart', 'pick-and-mix.asm')).read()
-    has = numbers(asm, 'BagsOf', 12)
-    assert numbers(asm, 'Rounds', 4) == ROUNDS and numbers(asm, 'LRounds', 4) == TURNS and len(has) == 12
+    lo, hi = (numbers(asm, k, 4) for k in ('BagLo', 'BagHi'))
+    assert numbers(asm, 'Rounds', 4) == ROUNDS and numbers(asm, 'LRounds', 4) == TURNS and len(lo) == len(hi) == 4
     rows = lambda t: t.strip().split('\n')
     data = dict(sweets=[dict(name=n, ink=A.PLAYERS[k][0], dots=rows(A.PLAYERS[k][1])) for n, k in SWEETS],
                 games=[dict(name=n, dots=rows(A.GAMES[k])) for n, k in GAMES],
-                bags=[dict(name=n, games=[i for i, v in enumerate(has) if v >> b & 1]) for b, n in enumerate(BAGS)], rounds=ROUNDS, turns=TURNS)
+                bags=[dict(name=n, games=[i for i in range(12) if (hi[b] << 8 | lo[b]) >> i & 1]) for b, n in enumerate(BAGS)], rounds=ROUNDS, turns=TURNS)
     text = f"// made by tools/parties.py rules, from the pick-and-mix repo. Never changed: old links need it.\nexport default {json.dumps(data, separators=(',', ':'))};\n"
     path = os.path.join(SITE, f'edition-{R.EDITION}.js')
     if os.path.exists(path) and open(path).read() != text and 'again' not in sys.argv:
@@ -101,7 +102,11 @@ def inbag(b):
     return json.loads(text.split('export default ')[1].rstrip(';\n'))['bags'][b]['games']
 
 
-def samples():
+def played():
+    return [(p['title'], p['link']) for p in json.load(open(os.path.join(GAME, 'art', 'parties.json')))]
+
+
+def made_up():
     want = [('A close party for four', party(8, [.3, .3, 0, 0], plugged=0b010100)), ('One of them ran away with it', party(3, [0, -.3, 1.6, .1], many=1, level=0, bag=1, plugged=0b010100)),
             ('Two players', party(5, [.2, .2], many=2, bag=0)), ('One person and the computer', party(11, [0, .4], cpus=(1,), many=1, bag=3)),
             ('The board', party(21, [.3, 0, .2, 0], board=1, many=2, plugged=0b010100, level=2)), ('The board, and the computer won', party(17, [0, -.2, .9, .2], cpus=(2, 3), board=1, many=1)),
@@ -118,19 +123,19 @@ def qr(link):
 
 def main():
     rows, names = [], [n for n, _ in SWEETS]
-    for name, r in samples():
+    for name, r in played():
         who = sorted((i for i in range(4) if r['seats'][i]), key=lambda i: (-r['points'][i], -r['golds'][i]))
         what = ', '.join(f"{names[i]} {r['points'][i]}" for i in who)
         rows.append(f'<li><a href="./#{r["link"]}">{html.escape(name)}</a><span>{what}</span>{qr(r["link"])}</li>')
     page = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Made-up parties</title><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../shell.css"><link rel="stylesheet" href="game.css">
+<title>Eight parties</title><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../shell.css"><link rel="stylesheet" href="game.css">
 <body class="page-pick-and-mix"><header class="top"><div class="wrap"><a class="brand" href="./">Pick &amp; Mix: your parties</a></div></header>
-<main class="wrap"><h1>Made-up parties</h1><p>A program made these up, by the cartridge's rules for medals. Nobody's real party is here. Open one, or point a phone's camera at its code.</p>
+<main class="wrap"><h1>Eight parties</h1><p>The cartridge's own computer players played these, one in every seat. Open one, or point a phone's camera at its code. What decided each of them is in <a href="https://pick-and-mix.retroverse.studio/guide.html">the guide</a>.</p>
 <ul class="samples">{''.join(rows)}</ul></main><footer class="wrap small"><p>Made with the help of generative AI models, under the direction of Michael Borck. <a href="../ai-use.html">How AI was used</a>.</p></footer></body></html>"""
     with open(os.path.join(SITE, 'samples.html'), 'w') as f:
         f.write(page)
     os.makedirs(os.path.join(HERE, '..', 'build'), exist_ok=True)
-    many = [r for _, r in samples()]
+    many = [r for _, r in played() + made_up()]
     d = random.Random(1)
     for i in range(400):
         n, board = d.choice([2, 3, 4, 4]), d.random() < .4

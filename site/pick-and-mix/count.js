@@ -59,7 +59,7 @@ export function facts(r) {
     else if ((p[1] | p[2]) !== 3) had.push("a joystick");
   }
   list.push(["Played with", cap(had.join(" and "))]);
-  if (r.games && !alone(r)) list.push(["The last game", r.E.games[r.last].name]);
+  if (r.games && !alone(r) && !r.board) list.push(["The last game", r.E.games[r.last].name]);
   return list;
 }
 

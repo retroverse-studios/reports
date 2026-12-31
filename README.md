@@ -32,7 +32,7 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 *Island*, the fifth game of *Keepers*, has [a page](https://reports.retroverse.studio/island/) with [eight islands governed by a program](https://reports.retroverse.studio/island/samples.html). The cartridge makes the code. A game opens as an engraved chart of the 1720s, with the thirty squares and what stood on each, and then a small map for each year. Below are the people, the food and the mood over ten years with the rate of tax under them, what was gathered and by whom, what the storms broke and the sea walls kept off, what each kind of building gave for what it cost, the Company's books, and a log in words. What a link holds is in the `keepers` repo, in `games/05-island/tools/report.py`.
 
-*Pick & Mix* has [a page](https://reports.retroverse.studio/pick-and-mix/) with [made-up parties](https://reports.retroverse.studio/pick-and-mix/samples.html). A party opens as the winner's certificate, ready to print, with one for each of the others. Below it are the medals, where the points came from, and the special mentions. The cartridge does not make the code yet. What a link holds is in that repo's `tools/report.py`.
+*Pick & Mix* has [a page](https://reports.retroverse.studio/pick-and-mix/) with [eight parties the cartridge played by itself](https://reports.retroverse.studio/pick-and-mix/samples.html). A party opens as the winner's certificate, ready to print, with one for each of the others. Below it are the medals, where the points came from, and the special mentions. The cartridge does not make the code yet. What a link holds is in that repo's `tools/report.py`.
 
 ## See it
 
