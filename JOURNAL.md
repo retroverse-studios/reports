@@ -511,3 +511,7 @@ The simulated divers play by the Python model that the cartridge's own tests use
 Michael liked the page and asked whether a dive that runs out of air is recorded as well, as a learning dive. It was, and now it also gets a few lines headed *For next time*: the last turn from which home was still in reach by the way you knew, what had you and how to deal with it, and how much air went by while you looked.
 
 The cartridge writes its log a turn at a time. Dives in all six wrecks were swum in the test console beside the rules in Python, and the letters and every square of the codes agreed. The first build was twice the size of the released cartridge. Three days before, Michael had asked why it was so big and it had been cut to 64K, so the new parts were moved into blank space between the pictures, and it is 64K again.
+
+Michael asked whether the example dives were worth a book, to read online and to download. *Eight Dives* follows each one and asks where it was won or lost. A program stops the dive every third push and swims on from there a hundred times.
+
+Two first results were wrong, and both were caught before a word was printed. The creatures keep a fixed round, so a detour of nine squares seemed to be good advice when it only changed where the hunter was. Dives now start at any point of the rounds, and a detour to an empty tank was tried as well. And one dive looked lost at turn 26 because the diver trying it from there followed one plan. With several plans to try, it could still be saved until turn 43.

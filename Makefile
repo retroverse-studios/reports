@@ -1,6 +1,6 @@
 PYPY ?= python3
 PY ?= python3
-.PHONY: button diverules dives partyrules parties runrules runs show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields linerules lines linestudy linecourse eightlines roadrules roads roadstudy roadcourse eighttowns islerules isles islestudy islecourse eightislands voyagerules voyages pages test
+.PHONY: button divestudy eightdives diverules dives partyrules parties runrules runs show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields linerules lines linestudy linecourse eightlines roadrules roads roadstudy roadcourse eighttowns islerules isles islestudy islecourse eightislands voyagerules voyages pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -137,6 +137,14 @@ diverules:      ## the wrecks of Wake Diver, from the repo beside this one
 	python3 -B tools/dives.py rules
 dives:          ## make the simulated dives of Wake Diver again, about ten seconds
 	python3 -B tools/dives.py
+divestudy:      ## what the eight simulated dives of Wake Diver can teach, about half an hour
+	python3 -B tools/dive_legs.py
+	python3 -B tools/dive_study.py habits
+	python3 -B tools/dive_study.py changes
+	python3 -B tools/dive_study.py chances
+	python3 -B tools/dive_study.py plans
+eightdives:     ## the simulated dives as a book, a draft in build/ (add publish to the command for the game's own site)
+	python3 -B tools/eightdives.py
 pages:          ## AI-USE.md as a page of the site
 	node ../landing-kit/pages.mjs
 test: samples tales heroes cases counties realms arcades parks fields lines roads isles voyages parties dives build/runs.json

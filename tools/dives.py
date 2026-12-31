@@ -226,8 +226,8 @@ def one(n, level=None, kind=None):
 
 bites = lambda f: sum(R.STUNG <= t <= R.EEL for t in f["turns"])        # noqa: E731
 SAMPLES = [                                         # name, wreck, level, kind, what we look for
-    ("First time down", 0, 0, 2, lambda f: f["home"] and bites(f) == 1 and R.SPEARED_FIRST in f["turns"] and len(f["swum"]) > 60),
-    ("Ten feet from the ladder", 0, 1, 3, lambda f: not f["home"] and f["got"] and f["end"] < 128 and bites(f) >= 1),
+    ("Three breaths left", 0, 0, 2, lambda f: f["home"] and bites(f) == 1 and R.SPEARED_FIRST in f["turns"] and len(f["swum"]) > 60),
+    ("Eight squares short", 0, 1, 3, lambda f: not f["home"] and f["got"] and f["end"] < 128 and bites(f) >= 1),
     ("By her lamp", 1, 1, 2, lambda f: f["home"] and f["lamp"] >= 1 and "took the tank" in f["counts"]),
     ("The weed closes in", 2, 2, 2, lambda f: f["home"] and f["current"] and f["counts"].get("cut weed", 0) >= 3),
     ("She sings", 3, 1, 4, lambda f: not f["home"] and R.SECOND in f["turns"] and any(p >= 128 for p in f["swum"])),
