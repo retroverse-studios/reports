@@ -499,3 +499,15 @@ Someone playing in a browser had to find a phone and scan their own screen. Mich
 Each of those has its own way to its code: right at an ending, right at a tombstone, fire and then a line of a menu, left of the report card. So there is one button with a few lines of its own for each game (`button/games.py`), and a second, hidden console that walks that way by itself in a fraction of a second. The page reads the link from the message the cartridge has made for its QR code.
 
 What went wrong on the way: Lot & Block's message was looked for at the wrong place in its memory, and its final screens took 25 seconds to walk through, so the hidden console now starts on the report card. Stake & Claim clears the mark for a finished game as its menu opens, so the menu's own page number is looked at.
+
+## 2026-12-31: Wake Diver's dive log
+
+Michael had called this one a keepsake. He then asked for a dive to be added each time you play, kept in the browser, with a way to save the log to a file and load it. So the page is a diver's log book, and a scanned dive goes into the log by itself. A friend's link or a sample is only looked at: the link a page copies has `?look` in it.
+
+A link holds every turn of the dive. Most steps go on the way the last one went, and such a step is one bit, so the simulated dives take 38 to 107 letters where 184 fit. The page has the six ships and swims the dive again from the list, the way the cartridge played it. It draws only the squares that were swum, as the cartridge's own map does, so a log gives nothing away.
+
+The simulated divers play by the Python model that the cartridge's own tests use. Two things the page's test found: a dive can end at the hatch with the last breath, which the game counts as lost, and my diver counted each strange doorway twice.
+
+Michael liked the page and asked whether a dive that runs out of air is recorded as well, as a learning dive. It was, and now it also gets a few lines headed *For next time*: the last turn from which home was still in reach by the way you knew, what had you and how to deal with it, and how much air went by while you looked.
+
+The cartridge writes its log a turn at a time. Dives in all six wrecks were swum in the test console beside the rules in Python, and the letters and every square of the codes agreed. The first build was twice the size of the released cartridge. Three days before, Michael had asked why it was so big and it had been cut to 64K, so the new parts were moved into blank space between the pictures, and it is 64K again.

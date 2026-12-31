@@ -1,6 +1,6 @@
 PYPY ?= python3
 PY ?= python3
-.PHONY: button partyrules parties runrules runs show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields linerules lines linestudy linecourse eightlines roadrules roads roadstudy roadcourse eighttowns islerules isles islestudy islecourse eightislands voyagerules voyages pages test
+.PHONY: button diverules dives partyrules parties runrules runs show samples towns worlds tales deeps heroes books cases asking eightcases study eight lands counties countystudy eightcounties rules realms realmstudy eightrealms arcaderules arcadestudy eightarcades arcades parkrules parkstudy eightparks parks fieldrules fields fieldstudy eightfields linerules lines linestudy linecourse eightlines roadrules roads roadstudy roadcourse eighttowns islerules isles islestudy islecourse eightislands voyagerules voyages pages test
 show:           ## the site on this computer
 	python3 -B tools/serve.py
 samples:        ## play the simulated towns again
@@ -133,9 +133,13 @@ parties:        ## make up the parties of Pick & Mix again
 	python3 -B tools/parties.py
 build/runs.json:
 	python3 -B tools/runs.py play
+diverules:      ## the wrecks of Wake Diver, from the repo beside this one
+	python3 -B tools/dives.py rules
+dives:          ## make the simulated dives of Wake Diver again, about ten seconds
+	python3 -B tools/dives.py
 pages:          ## AI-USE.md as a page of the site
 	node ../landing-kit/pages.mjs
-test: samples tales heroes cases counties realms arcades parks fields lines roads isles voyages parties build/runs.json
+test: samples tales heroes cases counties realms arcades parks fields lines roads isles voyages parties dives build/runs.json
 	node tests/test.mjs
 	node tests/tales.mjs
 	node tests/heroes.mjs
@@ -151,5 +155,6 @@ test: samples tales heroes cases counties realms arcades parks fields lines road
 	node tests/voyages.mjs
 	node tests/runs.mjs
 	node tests/parties.mjs
+	node tests/dives.mjs
 button:         ## "Open my report" for the games' own pages, in the repos beside this one
 	cd button && npm run build && python3 -B games.py

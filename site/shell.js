@@ -40,9 +40,15 @@ function show(code) {
   const report = G.parse(code), was = report && saved().find((r) => r.key === G.key(report));
   open = report ? { code, report, name: was ? was.name : "" } : null;
   if (open) $("notice").hidden = true; else tell("That link is not a whole report. Try scanning the code again.");
+  // A game with `keep` puts each report on the shelf as it is opened, unless the address says it is only being looked at: a sample, or a friend's.
+  let kept = false;
+  if (open && G.keep && !was && !looking() && !gone.has(G.key(report))) try { put(); kept = true; } catch { /* the button says so when it is pressed */ }
   draw();
+  if (kept) tell(G.keep, "Take it out", () => { const r = saved().find((o) => o.key === G.key(report)); if (r) { gone.add(r.key); history.take(box, KEY, r.id); mark(); list(); } });
   if (open) window.scrollTo(0, 0);
 }
+const looking = () => new URLSearchParams(location.search).has("look"), gone = { read: () => { try { return JSON.parse(sessionStorage.getItem(KEY + "-gone")) || []; } catch { return []; } }, has: (k) => gone.read().includes(k), add: (k) => { try { sessionStorage.setItem(KEY + "-gone", JSON.stringify([...gone.read(), k])); } catch { /* it may come back when the page is loaded again */ } } };
+const put = () => history.put(box, KEY, { code: open.code, name: open.name, key: G.key(open.report), line: G.line(open.report) });
 function draw() {
   $("open").hidden = !open;
   $("intro").hidden = !!open;
@@ -70,7 +76,7 @@ function rename(name) {
 }
 $("save").onclick = () => {
   try {
-    history.put(box, KEY, { code: open.code, name: open.name, key: G.key(open.report), line: G.line(open.report) });
+    put();
     mark();
     list();
   } catch { tell("This browser will not let the page save anything. A private window may be the reason. You can still print the report or copy its link."); }
@@ -79,7 +85,7 @@ const print = (book) => { document.body.classList.toggle("whole", book); window.
 $("print").onclick = () => print(false);
 $("book").onclick = () => print(true);
 $("copy").onclick = async () => {
-  const link = location.href.split("#")[0] + "#" + open.code;
+  const link = location.href.split(/[?#]/)[0] + (G.keep ? "?look" : "") + "#" + open.code;
   try { await navigator.clipboard.writeText(link); tell("The link is copied. Whoever has it can see this report, without the name you gave it."); } catch { tell("Copy this link: " + link); }
 };
 
@@ -110,9 +116,10 @@ function list() {
     const li = el("li"), a = el("a", r.name || G.title(r.report), { href: "#" + r.code });
     if (open && open.code === r.code) a.setAttribute("aria-current", "true");
     li.append(a, el("span", G.line(r.report)), el("span", `Saved ${day(r.saved)}`), el("button", "Delete", { type: "button", className: "btn", ariaLabel: `Delete ${r.name || G.line(r.report)}`, onclick: () => {
-      const gone = history.take(box, KEY, r.id);
+      const was = history.take(box, KEY, r.id);
+      gone.add(r.key);
       mark(); list();
-      if (gone) tell(`Deleted ${r.name || "one report"}.`, "Undo", () => { history.back(box, KEY, gone); mark(); list(); });
+      if (was) tell(`Deleted ${r.name || "one report"}.`, "Undo", () => { history.back(box, KEY, was); mark(); list(); });
     } }));
     return li;
   }));
