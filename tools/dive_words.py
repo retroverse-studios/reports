@@ -106,7 +106,7 @@ def chapters():
         dict(title="She sings", about="Evensong, normal. Out of air in the hold", place="Evensong, Indian Ocean, 55 metres. Normal.", marks=[[g[4]["t"], "Lost from here"]], split=2,
              how="A first dive on the Evensong. This diver knew nothing of her, took hardly any time over a turn, and looked before about three swims in ten.",
              parts=[("Where it was lost", f"In the first third. The shark got them at turn 23, while she was singing and there was nothing to hear. They did not go down the ladder until turn 94. It is 8 squares from the hatch. From turn {g[4]['t']} nobody we tried could bring them home, and there was {g[4]['air']} air in the tank."),
-                    ("What nobody could have done", f"Come home from this dive without knowing her. We sent a diver like this one down {TRIES} times, and gave them more care and more speed. None came home. In the Evensong a first dive is for the map."),
+                    ("What nobody could have done", f"Come home from this dive without knowing her. We sent a diver like this one down {TRIES} times, and gave them more care and more speed. None came home. In the Evensong a first dive is for the map: come up with it, and go back."),
                     ("What it was good for", "They swam 82 of her 109 squares, speared a shark and an eel, and found both ends of the ladder. Someone who had done that once would have a very different second dive.")],
              whats=whats(4, tool("harpoon")), last="A first dive is for the map."),
         dict(title="One wakes, they all wake", about="Dulcie May, normal. Home with 18 air, after waking them four times", place="Dulcie May, the Galápagos, 25 metres. Normal.", marks=[[62, "The chest"]], split=2,
@@ -144,7 +144,7 @@ def introduction():
 <li>The <b>dashed green line</b> is how many could have, from there. It is a diver who knows the whole ship, looks before every swim, and takes half a second over a turn. We gave that diver up to four plans to try, such as fetching the harpoon or leaving it, and took the best.</li></ul>
 <p>The lines jump about. The creatures keep a steady round, so one turn sooner or later can put the shark in your way or out of it. When the green line reaches nothing and stays there, the dive is lost, however much air is left.</p>
 <h3>Your own dives</h3>
-<p>If your cartridge has YOUR DIVE LOG on its title screen after a dive, choose it and scan the QR code. <a href="https://reports.retroverse.studio/wake-diver/">Your dive log</a> draws the way you went, turn by turn, in the same pencil as the ones here.</p>"""
+<p>When you come back from a dive, choose YOUR DIVE LOG on the title and scan the QR code. <a href="https://reports.retroverse.studio/wake-diver/">Your dive log</a> draws the way you went, turn by turn, in the same pencil as the ones here. The three dives here that ran out of air would not be in a log of yours. Nobody came back to write them down, and a program did it instead.</p>"""
 
 
 def heat(v):
@@ -205,16 +205,16 @@ def study(whole):
 <div class="wide">{table(NAMES, [("Easy: knows her, looks, quick", everyone("base", 0)), ("Easy: two seconds", everyone("two seconds a turn", 0)), ("Easy: has never seen her", everyone("never seen her", 0)), ("Hard: knows her, looks, quick", everyone("base", 2)), ("Hard: two seconds", everyone("two seconds a turn", 2)), ("Hard: has never seen her", everyone("never seen her", 2))])}</div>"""),
         ("try", "Eight things to try", "One at a time", f"""<p>Take one into your next dive and leave the rest.</p>
 <ol class="try">
-<li><b>Go down once only to look.</b> Forget the salvage. Find the ladder, then the way from it to the salvage. Then look at your dive log, which keeps the map the cartridge forgets.</li>
+<li><b>Go down once only to look.</b> Forget the salvage. Find the ladder, then the way from it to the salvage. Swim back to the hatch with air to spare and climb out. The squares you swam are on your map for the next dive.</li>
 <li><b>Do your thinking on the title screen.</b> The clock is not running there.</li>
 <li><b>Take the harpoon in the Kittiwake and the Evensong.</b> It is nine squares from the hatch in the one and eleven in the other.</li>
 <li><b>Wait for the eel.</b> It is quiet, then you see its eyes, then it is out. Cross when it has gone in.</li>
 <li><b>Put the lamp out when you see a light that is not yours.</b> Turning it off or on is not a turn, and costs nothing but time.</li>
 <li><b>Near a sleeper: step, wait, step.</b> Four waits are 4 air. Waking them can cost you 40.</li>
 <li><b>Look at your air when you take the salvage.</b> You need twice the squares home, and something for the clock. In the Kittiwake that is 80 and about 20 more if you are quick.</li>
-<li><b>When the dive is lost, learn something.</b> You keep nothing by saving air. Swim where you have not been.</li></ol>
+<li><b>When the salvage is out of reach, turn for the hatch.</b> Climb out and you keep the map. If the hatch is out of reach too, you keep nothing by saving air: swim where you have not been, and remember it.</li></ol>
 <h3>Then look at your own</h3>
-<p>Your dive log has the turn you could last have swum home from, when a dive runs out of air. Find it on the chart, and see what you did just before.</p>"""),
+<p>If a dive runs out of air, its log is lost, and so are the squares that were new on it. What you mapped on the dives before is still there. Coming up early with a little more of the map is never a wasted dive.</p>"""),
         ("ships", "The six ships", "Both decks of every one. This gives everything away", f"""<p><b>This gives everything away.</b> The red ladder is the hatch. h is the harpoon, t the tank, k the knife and $ the salvage. J is where the jellyfish drifts and E the eel’s hole. A blue square is the shark’s or the hunter’s water, or where a sea lion roams.</p>{ship(KIT)}{ship(WICK)}"""),
         ("ships2", "", "", f"<p>w is a square where weed can grow.</p>{ship(PLENTY)}{ship(EVEN)}"),
         ("ships3", "", "", f"<p>Z is a sleeping sea lion and w is kelp. In the last wreck x is a doorway, l is Calder’s lamp and s her slate.</p>{ship(DULCIE)}{ship(LAST)}"),

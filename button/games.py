@@ -25,6 +25,7 @@ WHERE = {
     "please-go-on": ("build/please-go-on", "downloads/please-go-on.bin", "play"),
     "county-seat": ("game/build/countyseat", "site/county-seat.bin", "site/player"),
     "stake-and-claim": ("game-colour/build/stakecolour", "site/stake-and-claim.bin", "site/player"),
+    "wake-diver": ("build/wake-diver", "site/wake-diver.bin", "site/player"),
 }
 
 
@@ -62,6 +63,12 @@ def spec(game, S):
         won, menu = [is_("room", S["ROOM_BOARD"]), is_("MODE", 3)], [is_("room", S["ROOM_TITLE"]), [S["Q"] + 3, 4, 4]]      # (Q+3: which page of the title's screen; 4 is the menu after a game)
         return dict(over=[won, menu], keys=[dict(when=won, press="fire"), dict(when=menu + [is_("MSEL", 1)], press="fire"), dict(when=menu, press="down")],
                     done=[is_("room", S["ROOM_CODE"]), is_("QST", S["QS_FIX"], S["QS_DONE"])], message=[S["RAM_QR"], page()])
+    if game == "wake-diver":
+        # Home, or up without the salvage: a dive that runs out of air has no log. Fire goes to the title, on YOUR DIVE LOG, and fire again to the code.
+        over, log = [is_("room", 0), is_("desc", 0), is_("state", 2, 3)], [is_("room", 0), is_("desc", S["TITLE"]), is_("item", S["ITEM_LOG"])]
+        return dict(over=[over], keys=[dict(when=over, press="fire"), dict(when=log, press="fire")],
+                    done=[is_("room", S["ROOM_LOG"]), is_("QST", S["QS_FIX"], S["QS_DONE"])], message=[S["RAM_QR"], page()],
+                    making="Your dive is being written in the log...", ready="Your dive log is ready. It opens in a new tab, and you can keep it there.")
     raise KeyError(game)
 
 
