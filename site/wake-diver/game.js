@@ -6,8 +6,8 @@ import { entries, lessons, went, deck } from "./words.js";
 import { plan } from "./plan.js";
 
 const Big = (t) => t[0].toUpperCase() + t.slice(1);
-const ended = (d) => (d.cut ? "Not all told" : d.home ? "Home" : "Out of air");
-const title = (d) => `${d.w.name}, ${d.home ? "home" : d.got ? "nearly home" : "lost"}`;
+const ended = (d) => (d.cut ? "Not all told" : d.home ? "Home" : d.up ? "Came up" : "Out of air");
+const title = (d) => `${d.w.name}, ${d.home ? "home" : d.up ? "a look round" : d.got ? "nearly home" : "lost"}`;
 const sank = (d) => (d.w.sank ? `${Big(d.w.ship)}, sank ${d.w.sank}` : "On no list");
 
 function air(d, marks) {                     // the tank, turn by turn
@@ -29,7 +29,7 @@ function slip(d) {                          // what was landed, or was not
   const box = el("section", "", `sheet slip ${d.home ? "landed" : "blank"}`), dl = el("dl");
   box.append(el("h2", "Salvage slip"));
   for (const [k, v] of [["Wreck", d.w.name], ["Lying in", `${d.w.sea}, ${d.metres} metres`], ["Landed", d.home ? Big(d.w.salvage) : "Nothing"], ...(d.wreck === 5 ? [["Her trail", ["No sign of her", "Her lamp", "Her slate", "Her lamp and her slate"][d.trail]]] : [])]) { const r = el("div"); r.append(el("dt", k), el("dd", v)); dl.append(r); }
-  box.append(dl, el("p", d.home ? "Received" : d.got ? "Lost on the way up" : "Not recovered", "stamp"));
+  box.append(dl, el("p", d.home ? "Received" : d.up ? "Left for another day" : d.got ? "Lost on the way up" : "Not recovered", "stamp"));
   return box;
 }
 
@@ -40,7 +40,7 @@ function draw(root, d, o) {
   h.append(name, el("span", o.name || title(d), "printed"));
   const form = el("dl", "", "form"), hurts = d.log.filter((m) => m.did === "hurt").length;
   for (const [k, v] of [["Wreck", d.w.name], ["Ship", sank(d)], ["Where", d.w.sea], ["Depth", `${d.metres} m`], ["Level", Big(LEVELS[d.level]) + (d.current ? ", current running" : "")], ["Turns", d.turnCount + (d.cut ? " or more" : "")], ["Air left", `${d.air} of 255`], ["Stings and bites", hurts || "None"]]) { const r = el("div"); r.append(el("dt", k), el("dd", String(v))); form.append(r); }
-  front.append(el("p", "Diver's log", "mast"), h, form, el("p", ended(d), `stamp ${d.home ? "home" : "out"}`));
+  front.append(el("p", "Diver's log", "mast"), h, form, el("p", ended(d), `stamp ${d.home || d.up ? "home" : "out"}`));
 
   const way = el("section", "", "sheet way"), decks = el("div", "", "decks"), both = [plan(d, false)], along = el("label", "", "along"), last = d.log.length - 1, slide = make("input", "", { type: "range", min: 0, max: last, value: last, step: 1 }), say = el("p", "", "say");
   if ([...d.seen].some((p) => p & 128)) both.push(plan(d, true));
@@ -77,7 +77,7 @@ function draw(root, d, o) {
 export default {
   id: "wake-diver", name: "Wake Diver", yours: "Your dive log", keep: "This dive is in your log now.",
   parse, key, title, draw,
-  line: (d) => `${d.w.name}, ${LEVELS[d.level]}: ${d.home ? `home with ${d.w.salvage}, ${d.air} air left` : `out of air${d.got ? " with the salvage aboard" : ""}`}, ${d.turnCount} turns`,
+  line: (d) => `${d.w.name}, ${LEVELS[d.level]}: ${d.home ? `home with ${d.w.salvage}, ${d.air} air left` : d.up ? `up without the salvage, ${d.air} air left` : `out of air${d.got ? " with the salvage aboard" : ""}`}, ${d.turnCount} turns`,
   sorts: [{ key: "air", label: "Most air left", get: (d) => -d.air }, { key: "turns", label: "Fewest turns", get: (d) => d.turnCount }],
   filters: [{ key: "wreck", label: "Wreck", get: (d) => d.w.name }, { key: "end", label: "Ending", get: ended }, { key: "level", label: "Level", get: (d) => Big(LEVELS[d.level]) }],
   bests(all) {

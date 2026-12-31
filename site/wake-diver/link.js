@@ -19,6 +19,8 @@ function read(link) {                       // what the letters say, or null
   if (!E) return null;
   const d = { code: link, E, wreck: n(3), level: n(2), home: n(1), got: n(1), air: n(8), lamp: n(4), current: n(1), cut: n(1), wiring: 0, depth: 0, turns: [] };
   if (d.wreck > 5 || d.level > 2) return null;
+  d.up = d.home && !d.got ? 1 : 0;           // back at the hatch, and up without the salvage: home is with it
+  if (d.up) d.home = 0;
   if (d.wreck === 5) { d.wiring = n(3); d.depth = n(2); }
   for (let way = 0; !short;) {
     let ones = 0;
@@ -83,7 +85,7 @@ export function parse(link) {
       if (take === "tank") { band = Math.min(15, band + (d.E.tank[L] >> 4)); air = Math.min(FULL, air + d.E.tank[L]); m.air = air; }
     } else if (c === "$" && !got) { got = true; m.took = "salvage"; } else if (pos === start && got) home = !!d.home;      // the last breath can go on the last step: at the hatch, and too late
   }
-  if (!d.cut && (got !== !!d.got || home !== !!d.home)) return null;
+  if (!d.cut && (got !== !!d.got || home !== !!d.home || (d.up && (pos !== start || !turn)))) return null;
   if (air > d.air && !d.cut) { spent.time += air - d.air; air = d.air; }
   log.at(-1).air = d.cut ? log.at(-1).air : d.air;
   return Object.assign(d, { log, spent, seen, have, turnCount: turn, end: pos, trail: (have.has("lamp") ? 1 : 0) + (have.has("slate") ? 2 : 0) });

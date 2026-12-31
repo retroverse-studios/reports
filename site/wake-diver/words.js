@@ -40,13 +40,14 @@ export function entries(d) {
   const last = d.log.at(-1);
   if (d.cut) put(last, "The rest of the dive did not fit in the code.");
   if (d.home) put(last, d.wreck === 5 ? ["Aboard. No sign of her.", "Aboard. She went on.", "Aboard. She went on.", "Aboard. She meant to go on."][d.trail] : `Aboard, with ${d.w.salvage}.`, "home");
+  else if (d.up) put(last, d.wreck === 5 ? "Back up, with nothing landed." : "Back up, with nothing landed but the map.", "home");
   else put(last, d.got && d.end === d.start ? "Out of air, with a hand on the hatch." : `Out of air, ${d.end & 128 ? "in the hold" : "on the main deck"}.`, "out");
   return out;
 }
 
 const ADVICE = (d, by) => (by === STUNG ? "Hold still and let it drift by." : by === EEL ? "It comes out and goes in by turns: cross while it is in." : d.wreck === 4 ? "Swim softly round them: a wait between steps makes no noise." : by === FIRST && hunter(d) ? "It hunts by your light." : "It comes when it can see you down a straight run, so keep out of its line.");
 
-// For next time: what a dive that ran out of air has to teach. Only from where you went and what you
+// For next time: what a dive that came up without the salvage, or ran out of air, has to teach. Only from where you went and what you
 // met, so it gives nothing of her away.
 export function lessons(d) {
   if (d.home || d.cut) return [];
@@ -66,7 +67,8 @@ export function lessons(d) {
     });
     if (turnBack?.late) out.push(`You had ${turnBack.m.air} air when you reached ${what}, and home was about ${turnBack.n} squares by the way you knew. With it aboard every square takes 2.`);
     else if (turnBack && turnBack.m !== last) out.push(`Turn ${turnBack.m.turn} was the last you could have swum straight home from: ${some(turnBack.n, "square")} by the way you knew, 2 air each, and ${turnBack.m.air} air left.`);
-  } else out.push(`You swam ${some(d.seen.size, "square")} of her. ${Big(what)} was on none of them, so try a way you have not been.`);
+  } else if (d.up && d.wreck !== 5) out.push(`You swam ${some(d.seen.size, "square")} of her, and they are on your map for the next dive. ${Big(what)} was on none of them, so try a way you have not been.`);
+  else out.push(`You swam ${some(d.seen.size, "square")} of her. ${Big(what)} was on none of them, so try a way you have not been.`);
   if (hurts.length) {
     const who = new Map();
     for (const m of hurts) { const b = biter(d, m.by); who.set(b, (who.get(b) || 0) + 1); }

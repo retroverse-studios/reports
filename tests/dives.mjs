@@ -24,5 +24,26 @@ for (const [link, f] of all) {
   const k = 4 + f.air % (link.length - 6), other = link[k] === "7" ? "8" : "7";
   assert.equal(parse(link.slice(0, k) + other + link.slice(k + 1)), null, `a wrong letter: ${link}`);
 }
+// Up without the salvage: the first squares of a dive and back again, written here as the cartridge would.
+const LETTERS = "0123456789ABCDEFGHIJKLMNOPQRSTUV";
+function look(d, n) {
+  const out = d.log.slice(1, n + 1);
+  if (out.length < n || out.some((m) => m.did !== "swam" || m.climb || m.door || m.took)) return null;
+  const ways = [...out.map((m) => m.way), ...out.map((m) => m.way ^ 2).reverse()], b = (v, k) => v.toString(2).padStart(k, "0");
+  let bits = b(1, 3) + b(d.wreck, 3) + b(d.level, 2) + "10" + b(255 - 2 * n, 8) + "0000" + b(d.current, 1) + "0" + (d.wreck === 5 ? b(d.wiring, 3) + b(d.depth, 2) : ""), way = 0, band = 15;
+  ways.forEach((w, i) => { bits += ["0", "101", "1100", "100"][w - way & 3]; way = w; while (255 - i - 1 >> 4 < band) { band--; bits += "111110"; } });
+  bits += "111111";
+  bits = bits.padEnd(Math.ceil(bits.length / 8) * 8, "0");
+  const sum = bits.match(/.{8}/g).reduce((a, v) => a + parseInt(v, 2), 0x5A) & 255;
+  return "W" + (bits + b(sum, 8)).match(/.{1,5}/g).map((v) => LETTERS[parseInt(v.padEnd(5, "0"), 2)]).join("");
+}
+const looks = all.map(([l]) => look(parse(l), 3)).filter(Boolean);
+assert(looks.length > 5);
+for (const l of looks) {
+  const d = parse(l);
+  assert(d && d.up && !d.home && !d.got && d.end === d.start && d.air === 249, l);
+  assert.match(entries(d).at(-1).text, /^Back up/);
+  assert(lessons(d).length && !/undefined|NaN/.test(lessons(d).join()), l);
+}
 assert.equal(new Set(all.map(([l]) => key(parse(l)))).size, all.length);
-console.log(`${all.length} dives of Wake Diver swum again`);
+console.log(`${all.length} dives of Wake Diver swum again, and ${looks.length} that came up without the salvage`);
