@@ -32,6 +32,8 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 *Island*, the fifth game of *Keepers*, has [a page](https://reports.retroverse.studio/island/) with [eight islands governed by a program](https://reports.retroverse.studio/island/samples.html). The cartridge makes the code. A game opens as an engraved chart of the 1720s, with the thirty squares and what stood on each, and then a small map for each year. Below are the people, the food and the mood over ten years with the rate of tax under them, what was gathered and by whom, what the storms broke and the sea walls kept off, what each kind of building gave for what it cost, the Company's books, and a log in words. What a link holds is in the `keepers` repo, in `games/05-island/tools/report.py`.
 
+*Pick & Mix* has [a page](https://reports.retroverse.studio/pick-and-mix/) with [made-up parties](https://reports.retroverse.studio/pick-and-mix/samples.html). A party opens as the winner's certificate, ready to print, with one for each of the others. Below it are the medals, where the points came from, and the special mentions. The cartridge does not make the code yet. What a link holds is in that repo's `tools/report.py`.
+
 ## See it
 
 ```
@@ -83,6 +85,8 @@ make eightfields  make them a guide, in build/ to look at (`python3 -B tools/eig
 make eightcounties   make them a book, as a draft in build/
 make realmstudy   work out what the games of Stake & Claim can teach
 make eightrealms  make them a book, as a draft in build/
+make partyrules  fetch the sweets, the games and the bags of Pick & Mix, when that game has a new edition of them
+make parties  make up the parties of Pick & Mix again
 make runrules  fetch the places of Points & Crossings, when that game has a new edition of them
 make runs     play the simulated runs of Points & Crossings again, some minutes
 make voyagerules  fetch the galaxy of Long Haul, when that game has a new edition of it
@@ -91,7 +95,7 @@ make pages    make the site's page of AI-USE.md again, with the studio's landing
 make test     check the links and the history
 ```
 
-`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep`, `please-go-on`, `county-seat`, `stake-and-claim`, `long-haul`, `points-and-crossings` and `keepers` repos beside this one, whose rules play the towns, the tales, the heroes, the cases, the counties, the realms, the arcades, the parks, the airfields, the railways, the roadside towns, the islands and the voyages, and `make test` needs Node as well.
+`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep`, `please-go-on`, `county-seat`, `stake-and-claim`, `long-haul`, `points-and-crossings`, `pick-and-mix` and `keepers` repos beside this one, whose rules play the towns, the tales, the heroes, the cases, the counties, the realms, the arcades, the parks, the airfields, the railways, the roadside towns, the islands and the voyages, and `make test` needs Node as well.
 
 ## How it is put together
 
@@ -127,6 +131,8 @@ make test     check the links and the history
 | `tools/arcade_study.py`, `tools/arcade_words.py`, `tools/eightarcades.py` | The same for *Arcade*: how each simulated game was heading in every month, what one change would have done, and what 53 habits are worth. Then [*Eight Arcades*](https://keepers.retroverse.studio/arcade/eight-arcades.html), the strategy guide, a page and a PDF in the `keepers` repo |
 | `tools/park_study.py`, `tools/park_words.py`, `tools/eightparks.py` | The same for *Paddock*, season by season, with 52 habits. It makes [*Eight Parks*](https://keepers.retroverse.studio/paddock/eight-parks.html), the strategy guide, a page and a PDF in the `keepers` repo |
 | `site/points-and-crossings/` | *Points & Crossings*' page. `link.js` reads a run, `count.js` puts it into words, and `edition-1.js` has the places as the cartridge draws them. The same rule holds: an edition never changes |
+| `site/pick-and-mix/` | *Pick & Mix*'s page. `link.js` reads a party and works out the places, `count.js` puts it into words, and `edition-1.js` has the sweets, the games and the bags. The same rule holds: an edition never changes |
+| `tools/parties.py` | Fetches the sweets, the games and the bags of *Pick & Mix*, and makes up its parties |
 | `tools/runs.py` | Fetches the places of *Points & Crossings*, has the game repo's `tools/runs.mjs` play the simulated runs, and makes their codes |
 | `tools/voyages.py` | Fetches the galaxy of *Long Haul*, and flies its simulated voyages |
 | `tools/lines.py`, `tools/line_study.py` | *Junction*'s simulated games, and what 46 habits are worth, one at a time |

@@ -481,3 +481,13 @@ Michael scanned the cartridge's code and the report opened: "Yes, report looks g
 ## 2026-12-31: Island makes its own code, the last of Keepers
 
 Type 3E, and REPORT CODE and PLAY AGAIN at the end. Michael scanned the code and the report opened, and he said yes to *Eight Islands*. The cartridge and the guide went on the game's page, and Island joined the list on the front page here. All six Keepers games now have a report, a guide and a code.
+
+## 2026-12-31: a certificate for Pick & Mix
+
+Michael asked for a report at the end of *Pick & Mix*, or perhaps a winner's certificate. The page is both: the certificate on top, ready to print, and how the party went below it. He said yes to starting with the page and made-up parties, so that the look could be judged before the cartridge is touched.
+
+- **Everybody gets one.** The champion's certificate shows first. Second place, two points or fewer behind, is a *Certificate of nearly*. Last of four gets *The wooden spoon*.
+- **The names.** Each player can type one. The four are kept in the one line the saved list has for a name, so the list needed no change, and it can count who has won most.
+- **The paintings.** The same model and the same reference picture as the game's posters. Three of the four came right the first time. The allsort had Lolly standing on its head, and took three more tries.
+- **Who won is not in the link.** Points and then golds settle it, and the cartridge plays on until they do, so the page works it out.
+- **Left out for now:** how the lead changed from game to game. The cartridge has no memory free to remember it.
