@@ -34,6 +34,22 @@ if game == "please-go-on":
     for n in (int(v) for v in sys.argv[3].split(",")):
         book = load_book(T.cartlab.ROOT / "books" / T.cartlab.SHELF[n])
         print(T.played(n, list(book.endings)[n % len(book.endings)], n, 0 if n % 2 else 14)[0][-1])
+elif game == "last-lamp-down":
+    import random
+    os.chdir(os.path.join(STUDIO, "lamp-down"))
+    sys.path.insert(0, "tests")
+    import test_report as T
+    for n in range(int(sys.argv[3])):
+        rnd = random.Random(n + 70)
+        lab = T.labtest.Lab(T.ROM + ".bin", T.ROM + ".sym")
+        lab.frames(20)
+        for i in range(lab.sym["ST_END"]):
+            if not lab.sym["ST_MAGIC"] <= i < lab.sym["ST_MAGIC"] + 2:
+                T.keep(lab, "ST_TRACK", rnd.randrange(256), i)
+        lab.m.ram[lab.sym["nextroom"] & 0x7F] = lab.sym["R_CARD"]
+        lab.frames(60)
+        kept["was"] = was(lab)
+        write(f"lld-{n}", T.report.letters(T.report.data(lab.m.e3ram[1])))
 else:
     os.chdir(os.path.join(STUDIO, game, "game-colour"))
     sys.path.insert(0, "tests")

@@ -32,6 +32,8 @@ The reports of RetroVerse Studios' Atari 2600 games, a page for each game. A gam
 
 *Last Spur* has [a page](https://reports.retroverse.studio/last-spur/) with [five rides made by programs](https://reports.retroverse.studio/last-spur/samples.html). The cartridge notes the day of each thing done and keeps it with the saved game. Its code, from the Camp menu, opens as a Wanted poster to put your name on, a journal by day, and the map as far as you have ridden. The land is grown again from the seed, so the link does not carry it. A ride goes on the shelf by itself, and scanning again later in the same game brings it up to date.
 
+*Last Lamp Down* has [a page](https://reports.retroverse.studio/last-lamp-down/) with [six descents made by a program](https://reports.retroverse.studio/last-lamp-down/samples.html). The cartridge keeps a ledger as you play, and its code comes after the last furnace, or from the town under Code and Ledger. It opens as a round-book: when each fire caught and what the smith sold on one line of time, each part of the shaft, where every cinder went, and what to try next time.
+
 *Roadside*, the fourth game of *Keepers*, has [a page](https://reports.retroverse.studio/roadside/) with [eight towns run by a program](https://reports.retroverse.studio/roadside/samples.html). The cartridge makes the code. A game opens as a large-letter postcard of the 1950s, with the town's name in the letters, and then the street lot by lot and when each building went up. Below are the takings against the bills, what each building and its hired hand earned, what became of every car that turned off, how busy the road was before and after the bypass, the till and the loan, and a logbook in words. What a link holds is in the `keepers` repo, in `games/04-roadside/tools/report.py`.
 
 *Island*, the fifth game of *Keepers*, has [a page](https://reports.retroverse.studio/island/) with [eight islands governed by a program](https://reports.retroverse.studio/island/samples.html). The cartridge makes the code. A game opens as an engraved chart of the 1720s, with the thirty squares and what stood on each, and then a small map for each year. Below are the people, the food and the mood over ten years with the rate of tax under them, what was gathered and by whom, what the storms broke and the sea walls kept off, what each kind of building gave for what it cost, the Company's books, and a log in words. What a link holds is in the `keepers` repo, in `games/05-island/tools/report.py`.
@@ -98,12 +100,13 @@ make diverules  fetch the wrecks of Wake Diver, when that game has a new edition
 make dives    swim the simulated dives of Wake Diver again, ten seconds
 make riderules  fetch the basin and the stories of Last Spur, when that game has a new edition of them
 make rides    ride the simulated rides of Last Spur again, a second
+make descents  the simulated descents of Last Lamp Down again, a second
 make voyages  fly the simulated voyages of Long Haul again, five seconds with PyPy (`make voyages PY=pypy3`)
 make pages    make the site's page of AI-USE.md again, with the studio's landing kit
 make test     check the links and the history
 ```
 
-`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep`, `please-go-on`, `county-seat`, `stake-and-claim`, `long-haul`, `last-spur`, `wake-diver`, `points-and-crossings`, `pick-and-mix` and `keepers` repos beside this one, whose rules play the towns, the tales, the heroes, the cases, the counties, the realms, the arcades, the parks, the airfields, the railways, the roadside towns, the islands and the voyages, and `make test` needs Node as well.
+`make show` needs only Python. The rest need the `lot-and-block`, `many-worlds`, `phosphor-deep`, `please-go-on`, `county-seat`, `stake-and-claim`, `long-haul`, `last-spur`, `lamp-down`, `wake-diver`, `points-and-crossings`, `pick-and-mix` and `keepers` repos beside this one, whose rules play the towns, the tales, the heroes, the cases, the counties, the realms, the arcades, the parks, the airfields, the railways, the roadside towns, the islands and the voyages, and `make test` needs Node as well.
 
 ## How it is put together
 
@@ -140,12 +143,14 @@ make test     check the links and the history
 | `tools/park_study.py`, `tools/park_words.py`, `tools/eightparks.py` | The same for *Paddock*, season by season, with 52 habits. It makes [*Eight Parks*](https://keepers.retroverse.studio/paddock/eight-parks.html), the strategy guide, a page and a PDF in the `keepers` repo |
 | `site/wake-diver/` | *Wake Diver*'s dive log. `link.js` swims a dive again from its turns, `words.js` writes the log, `plan.js` draws the decks, and `edition-1.js` has the six wrecks. The same rule holds: an edition never changes |
 | `site/last-spur/` | *Last Spur*'s ride journal. `link.js` reads a ride and grows the land from its seed, `words.js` writes the journal and the poster, and `edition-1.js` has the places and the stories' flags. The same rule holds: an edition never changes |
+| `site/last-lamp-down/` | *Last Lamp Down*'s round-book. `link.js` reads a descent, `words.js` writes the opening, the sums and the advice, and `edition-1.js` has the game's prices. The same rule holds: an edition never changes |
 | `site/points-and-crossings/` | *Points & Crossings*' page. `link.js` reads a run, `count.js` puts it into words, and `edition-1.js` has the places as the cartridge draws them. The same rule holds: an edition never changes |
 | `site/pick-and-mix/` | *Pick & Mix*'s page. `link.js` reads a party and works out the places, `count.js` puts it into words, and `edition-1.js` has the sweets, the games and the bags. The same rule holds: an edition never changes |
 | `tools/parties.py` | Fetches the sweets, the games and the bags of *Pick & Mix*, and makes up its parties |
 | `tools/runs.py` | Fetches the places of *Points & Crossings*, has the game repo's `tools/runs.mjs` play the simulated runs, and makes their codes |
 | `tools/dives.py` | Fetches the wrecks of *Wake Diver*, and swims its simulated dives |
 | `tools/rides.py` | Fetches the places and flags of *Last Spur*, and rides its simulated rides |
+| `tools/descents.py` | Makes the simulated descents of *Last Lamp Down* from the game's prices, and keeps books to test the page with |
 | `tools/voyages.py` | Fetches the galaxy of *Long Haul*, and flies its simulated voyages |
 | `tools/lines.py`, `tools/line_study.py` | *Junction*'s simulated games, and what 46 habits are worth, one at a time |
 | `tools/line_course.py`, `tools/line_words.py`, `tools/eightlines.py` | How each of those games was heading in every season, what one change would have done, and the habits again. They make [*Eight Lines*](https://keepers.retroverse.studio/junction/eight-lines.html), the strategy guide, a page and a PDF in the `keepers` repo |

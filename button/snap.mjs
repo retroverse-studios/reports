@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 const [game, ...files] = process.argv.slice(2);
 const [, romAt, dir] = JSON.parse(execFileSync('python3', ['-B', '-c', 'import games,json; print(json.dumps(games.WHERE))'], { encoding: 'utf8' }))[game];
 buildSync({ entryPoints: ['report.js'], bundle: true, platform: 'node', format: 'cjs', outfile: 'build/report.cjs', logLevel: 'error' });
-const { letters } = createRequire(import.meta.url)('./build/report.cjs'), root = path.resolve('../..', game);
+const { letters } = createRequire(import.meta.url)('./build/report.cjs'), root = path.resolve('../..', JSON.parse(execFileSync('python3', ['-B', '-c', 'import games,json; print(json.dumps(games.FOLDER))'], { encoding: 'utf8' }))[game] || game);
 const rom = new Uint8Array(fs.readFileSync(path.join(root, romAt))), spec = JSON.parse(fs.readFileSync(path.join(root, dir, 'report.json')));
 let bad = 0;
 for (const f of files) {

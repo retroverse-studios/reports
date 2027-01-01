@@ -14,7 +14,7 @@ import { execFileSync } from 'node:child_process';
 
 const [game, seed = '1', minutes = '30', keys = ''] = process.argv.slice(2);
 const WHERE = JSON.parse(execFileSync('python3', ['-B', '-c', 'import games,json; print(json.dumps(games.WHERE))'], { encoding: 'utf8' }));
-const [, romAt, dir] = WHERE[game], root = path.resolve('../..', game);
+const [, romAt, dir] = WHERE[game], root = path.resolve('../..', JSON.parse(execFileSync('python3', ['-B', '-c', 'import games,json; print(json.dumps(games.FOLDER))'], { encoding: 'utf8' }))[game] || game);
 buildSync({ entryPoints: ['report.js'], bundle: true, platform: 'node', format: 'cjs', outfile: 'build/report.cjs', logLevel: 'error' });
 const require = createRequire(import.meta.url), { peek, letters } = require('./build/report.cjs');
 const open = (m) => m.default ?? m;

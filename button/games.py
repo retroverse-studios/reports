@@ -26,7 +26,10 @@ WHERE = {
     "county-seat": ("game/build/countyseat", "site/county-seat.bin", "site/player"),
     "stake-and-claim": ("game-colour/build/stakecolour", "site/stake-and-claim.bin", "site/player"),
     "wake-diver": ("build/wake-diver", "site/wake-diver.bin", "site/player"),
+    "last-lamp-down": ("build/last-lamp-down", "site/last-lamp-down.bin", "site/player"),
 }
+# the repo's folder, where it is not the game's name
+FOLDER = {"last-lamp-down": "lamp-down"}
 
 
 def spec(game, S):
@@ -69,12 +72,17 @@ def spec(game, S):
         return dict(over=[over], keys=[dict(when=over, press="fire"), dict(when=log, press="fire")],
                     done=[is_("room", S["ROOM_LOG"]), is_("QST", S["QS_FIX"], S["QS_DONE"])], message=[S["RAM_QR"], page()],
                     making="Your dive is being written in the log...", ready="Your dive log is ready. It opens in a new tab, and you can keep it there.")
+    if game == "last-lamp-down":
+        # The ledger, which comes by itself after the last furnace, and from the town at any time. Fire goes on to the code.
+        card = [is_("room", S["R_CARD"])]
+        return dict(over=[card], keys=[dict(when=card, press="fire")], done=[is_("room", S["R_REPQR"]), is_("QST", S["QS_FIX"], S["QS_DONE"])], message=[S["RAM_QR"], page()],
+                    making="Your round-book is being written...", ready="Your report is ready. It opens in a new tab, and you can keep it there.")
     raise KeyError(game)
 
 
 def main(names):
     for game in names or WHERE:
-        built, live, out = (os.path.join(STUDIO, game, p) for p in WHERE[game])
+        built, live, out = (os.path.join(STUDIO, FOLDER.get(game, game), p) for p in WHERE[game])
         if open(built + ".bin", "rb").read() != open(live, "rb").read():
             sys.exit(f"{game}: the cartridge in {WHERE[game][0]}.bin is not the one on the page")
         syms = {m[1]: int(m[2], 16) for m in re.finditer(r"^(\w+)\s+([0-9a-f]{4})\b", open(built + ".sym").read(), re.M)}

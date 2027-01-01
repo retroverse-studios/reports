@@ -1,0 +1,36 @@
+/* The round-book of Overhang, read by lamplight. */
+.page-last-lamp-down { --ground:#0d1019; --card:#1b1d29; --ink:#f0e7d2; --soft:#b3aa98; --line:#3b3a46; --go:#ffc65a; --game:#e2762b; --leaf:#17171f; --flame:#ffc65a; --cold:#33323d; --old:'IM Fell English', Georgia, serif; background:var(--ground); }
+.page-last-lamp-down .top { background:#06080e; }
+.page-last-lamp-down .btn, .page-last-lamp-down select { border-color:#5b5866; }
+.page-last-lamp-down .btn:hover:not(:disabled):hover { background:#2a2c3b; }
+.page-last-lamp-down .btn.go { background:#ffc65a; color:#231503; border-color:#ffc65a; } .page-last-lamp-down .btn.go:hover:not(:disabled) { background:#ffdc96; }
+.page-last-lamp-down .notice { background:#33260f; border-color:#9a6d23; }
+.page-last-lamp-down .qr { background:#fff; }
+.last-lamp-down { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; }
+.last-lamp-down .leaf { background:var(--leaf); padding:1.5rem clamp(1rem,4vw,2.4rem); border-top:3px solid var(--line); }
+.last-lamp-down .cover { border-top-color:var(--flame); background:radial-gradient(70% 22rem at 50% 9rem, #40290f, transparent) var(--leaf); }
+.last-lamp-down .mast { font:400 1.2rem/1.2 var(--old); color:var(--soft); margin:0 0 .5rem; text-align:center; }
+.last-lamp-down h1 { margin:0 0 .6rem; }
+.last-lamp-down h1 input, .last-lamp-down h1 .printed { font:400 clamp(2.1rem,7vw,3.5rem)/1.15 var(--old); color:var(--flame); text-align:center; }
+.last-lamp-down h1 input { width:100%; background:none; border:0; border-bottom:1px dotted #7d7464; padding:0 0 .15rem; border-radius:0; } .last-lamp-down h1 input::placeholder { color:#a2967f; opacity:1; } .last-lamp-down h1 .printed { display:none; }
+.last-lamp-down h2 { font:400 1.8rem/1.15 var(--old); color:var(--flame); margin:0 0 .8rem; } .last-lamp-down h3 { font:400 1.35rem/1.2 var(--old); margin:1.4rem 0 .5rem; }
+.last-lamp-down svg { display:block; width:100%; height:auto; }
+.last-lamp-down .fires { max-width:36rem; margin:0 auto 1rem; } .last-lamp-down .rope { stroke:#7b6139; stroke-width:3; stroke-dasharray:5 3; }
+.last-lamp-down .fire circle { fill:var(--cold); stroke:#565463; stroke-width:2; } .last-lamp-down .fire path { fill:#1b1a21; } .last-lamp-down .fire.lit circle { fill:var(--hue); stroke:var(--hue); } .last-lamp-down .fire.lit path { fill:#fff3cf; }
+.last-lamp-down .said { font:400 1.25rem/1.45 var(--old); max-width:38rem; margin:0 auto .5rem; text-align:center; }
+.last-lamp-down .facts { margin:1.5rem 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr)); gap:0 2rem; } .last-lamp-down .facts div { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; border-bottom:1px solid var(--line); padding:.35rem 0; }
+.last-lamp-down dt { color:var(--soft); } .last-lamp-down dd { margin:0; font-weight:700; font-variant-numeric:tabular-nums; }
+.last-lamp-down .good { list-style:none; margin:1.3rem 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; } .last-lamp-down .good li { font:400 1.15rem/1.2 var(--old); color:var(--flame); border:1px solid #8f6a2c; border-radius:3px; padding:.3rem .7rem .4rem; }
+.last-lamp-down .when { margin:.4rem 0 .8rem; } .last-lamp-down .when text { font:600 13px/1 Barlow, sans-serif; fill:var(--ink); font-variant-numeric:tabular-nums; paint-order:stroke; stroke:var(--leaf); stroke-width:5px; stroke-linejoin:round; } .last-lamp-down .when .buy { fill:var(--soft); }
+.last-lamp-down .base { stroke:#7b6139; stroke-width:4; } .last-lamp-down .tick { stroke:var(--ink); stroke-width:1.5; } .last-lamp-down .stalk { stroke:#6d6673; stroke-width:1.3; } .last-lamp-down .flame { fill:var(--hue); }
+.last-lamp-down .wide { overflow-x:auto; margin-top:1rem; } .last-lamp-down table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; } .last-lamp-down th, .last-lamp-down td { text-align:right; padding:.5rem 0 .5rem .9rem; border-bottom:1px solid var(--line); white-space:nowrap; } .last-lamp-down th:first-child { text-align:left; padding-left:0; } .last-lamp-down thead th { color:var(--soft); font-weight:600; font-size:.93rem; } .last-lamp-down tbody th { border-left:5px solid var(--hue); } .last-lamp-down .strata tbody th:first-child { padding-left:.7rem; }
+.last-lamp-down .bars { list-style:none; margin:0; padding:0; display:grid; gap:.5rem; } .last-lamp-down .bars li { display:grid; grid-template-columns:minmax(9rem,16rem) 1fr 3.4rem 2.8rem; gap:.8rem; align-items:center; line-height:1.25; } .last-lamp-down .bars b, .last-lamp-down .part { text-align:right; font-variant-numeric:tabular-nums; } .last-lamp-down .part { color:var(--soft); }
+.last-lamp-down .track { height:14px; background:#26252f; } .last-lamp-down .track i { display:block; height:100%; background:var(--flame); }
+.last-lamp-down .measures { margin:1.6rem 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(9.8rem,1fr)); gap:1.2rem 2rem; } .last-lamp-down .measures dd { font:400 2.3rem/1.2 var(--old); color:var(--flame); } .last-lamp-down .measures dd.small { font:400 .93rem/1.4 Barlow, sans-serif; color:var(--soft); }
+.last-lamp-down .kit { list-style:none; margin:0; padding:0; } .last-lamp-down .kit li { display:grid; grid-template-columns:4rem 4.5rem 1fr; gap:.6rem; align-items:baseline; border-bottom:1px solid var(--line); padding:.45rem 0; } .last-lamp-down .dots { color:var(--flame); letter-spacing:.15em; }
+.last-lamp-down .next { margin-top:1.8rem; } .last-lamp-down .next p { margin:.4rem 0; max-width:42rem; } .last-lamp-down .again a { font-weight:700; }
+@media (max-width:560px) { .last-lamp-down .bars li { grid-template-columns:1fr 3.4rem 2.8rem; gap:.15rem .6rem; } .last-lamp-down .bars .track { grid-column:1; grid-row:2; } .last-lamp-down .bars .what { grid-column:1 / 4; } .last-lamp-down .bars b, .last-lamp-down .part { grid-row:2; } }
+@media print {
+  .page-last-lamp-down { --ink:#1e1a14; --soft:#5a5143; --line:#c9c0ae; --flame:#8a4a0c; --leaf:#fff; --cold:#e6e1d6; background:#fff; } .last-lamp-down { gap:0; } .last-lamp-down .leaf { padding:.7rem 0; break-inside:avoid; } .last-lamp-down .cover { background:#fff; }
+  .last-lamp-down h1 input, .last-lamp-down .again { display:none; } .last-lamp-down h1 .printed { display:block; } .last-lamp-down .track { background:#eee8dc; } .last-lamp-down .fire path { fill:#fff; } .last-lamp-down .leaf, .last-lamp-down .leaf * { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+}
