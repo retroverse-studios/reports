@@ -1,21 +1,14 @@
 // What a Last Lamp Down link holds. The lamp-down repo's tools/report.py writes the same letters and says what each byte is.
 import ONE from "./edition-1.js";
+import { bytes, bit } from "./letters.js";
+import * as survey from "./survey.js";
 const EDITIONS = { 1: ONE };
-const LETTERS = "0123456789ABCDEFGHIJKLMNOPQRSTUV";
-
-function bytes(link) {                      // the edition's number and the bytes after it, or null
-  if (!/^O[0-9A-V]{8,}$/.test(link)) return null;
-  const vals = [...link.slice(1)].map((c) => LETTERS.indexOf(c)), sum = vals.pop();
-  if (vals.reduce((c, v) => (c * 5 + v) & 31, 0) !== sum) return null;
-  const bits = vals.map((v) => v.toString(2).padStart(5, "0")).join("");
-  return (bits.match(/.{8}/g) || []).map((b) => parseInt(b, 2));
-}
 const words = (b) => b.reduce((out, v, i) => (i & 1 ? out : [...out, v + 256 * b[i + 1]]), []);      // the console keeps the low byte first
-const bit = (n, i) => !!(n >> i & 1);
 const sum = (list) => list.reduce((a, b) => a + b, 0);
 
 export function parse(link) {
   const all = bytes(link), E = all && EDITIONS[all[0]];
+  if (all && all[0] === survey.EDITION) return survey.parse(link);
   if (!E || all.length !== 1 + sum(E.parts.map((p) => p[1]))) return null;
   const raw = {};
   let at = 1;
@@ -44,4 +37,4 @@ export function parse(link) {
   r.lost = Math.max(0, r.lostAll);
   return r;
 }
-export const key = (r) => r.code;          // no two games go the same way, second for second
+export const key = (r) => (r.survey ? "survey" : r.code);          // there is one survey. No two games go the same way, second for second

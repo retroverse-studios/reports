@@ -50,7 +50,12 @@ function show(code) {
   if (open) window.scrollTo(0, 0);
 }
 const looking = () => new URLSearchParams(location.search).has("look"), gone = { read: () => { try { return JSON.parse(sessionStorage.getItem(KEY + "-gone")) || []; } catch { return []; } }, has: (k) => gone.read().includes(k), add: (k) => { try { sessionStorage.setItem(KEY + "-gone", JSON.stringify([...gone.read(), k])); } catch { /* it may come back when the page is loaded again */ } } };
-const put = () => history.put(box, KEY, { code: open.code, name: open.name, key: G.key(open.report), line: G.line(open.report) });
+// A game with `joined` has something that grows: what is saved is the old one and this one together.
+const put = () => {
+  const code = G.joined ? G.joined(open.code, saved().map((r) => r.code)) : open.code;
+  if (code !== open.code) { open = { ...open, code, report: G.parse(code) }; draw(); }
+  return history.put(box, KEY, { code: open.code, name: open.name, key: G.key(open.report), line: G.line(open.report) });
+};
 function draw() {
   $("open").hidden = !open;
   $("intro").hidden = !!open;

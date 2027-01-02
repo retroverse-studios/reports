@@ -166,6 +166,7 @@ test: samples tales heroes cases counties realms arcades parks fields lines road
 	node tests/dives.mjs
 	node tests/rides.mjs
 	node tests/descents.mjs
+	node tests/surveys.mjs
 riderules:      ## the basin and the stories of Last Spur, from the repo beside this one
 	python3 -B tools/rides.py rules
 rides:          ## ride the simulated rides of Last Spur again

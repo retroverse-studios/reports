@@ -19,6 +19,9 @@ GAME = HERE.parent / "lamp-down"
 sys.path.insert(0, str(GAME / "tools"))
 import gen_qr  # noqa: E402
 import report  # noqa: E402
+sys.path.insert(0, str(GAME / "model"))
+from gen_levels import NAMES, Level  # noqa: E402
+from physics import FLOOR, ROW_OF, STOREY, Strip  # noqa: E402
 
 DROP, CACHE, FIRE = (3, 4, 5, 6, 7), (12, 15, 18, 21, 24), (30, 40, 50, 60, 70)
 PRICE, LASTS, CARRY = (30, 60, 110), (5, 6, 8, 10), 99
@@ -174,6 +177,35 @@ KINDS = [
 ]
 
 
+def survey(seed, ways, lit, verses, caches, tools=(1, 1, 2)):
+    """A survey: for each cavern in `ways`, she goes to that many places picked by chance, by the shortest way."""
+    r, walked, levels = random.Random(seed), [0] * 90, {n: Level(n) for n in NAMES}
+    for name, many in ways.items():
+        lv, i = levels[name], NAMES.index(name)
+        starts = [(s, c) for k, s, c, _ in lv.things if k == "lift"] + [(to[1], to[2]) for o in levels.values() for *_, to in o.things if to and to[0] == name]
+        strip, todo = Strip(lv.walls, lv.ropes), [(c * 4 - 2, s * STOREY + FLOOR) for s, c in starts[:None if many > 99 else 1]]
+        back = {p: None for p in todo}
+        for p in todo:
+            for q in sorted(strip.moves(*p, updraft=lit > 1)):
+                if q not in back:
+                    back[q] = p
+                    todo.append(q)
+        for p in r.sample(todo, min(many, len(todo))):
+            while p:
+                row, ten = ROW_OF[p[1] - 1] // 4, (p[0] + 4) // 4 // 10
+                walked[i * 6 + row * 2 + ten // 8] |= 128 >> ten % 8
+                p = back[p]
+    game = [*tools, (1 << min(4, lit)) - 1, (1 << lit) - 1, 40, 0, caches & 255, caches >> 8, verses] + [0] * 10
+    return report.letters([report.SURVEY_EDITION] + game + [0] + walked), dict(walked=walked, verses=verses, caches=caches, lit=(1 << lit) - 1)
+
+
+SURVEYS = [
+    ("The first evening", "Two caverns, and a door that leads somewhere else.", (3, {"1a": 14, "1c": 3}, 0, 0, 0)),
+    ("Half way down", "Three parts, most of the corners, and some things left behind.", (8, {"1a": 9, "1b": 9, "1c": 8, "2a": 8, "2b": 5, "2c": 6, "3a": 4}, 2, 1, 0b11)),
+    ("Everywhere", "All fifteen caverns. This one gives the whole shaft away.", (5, {n: 9999 for n in NAMES}, 5, 31, 0x7FFF & ~1 & ~(1 << 3) & ~(1 << 6) & ~(1 << 9) & ~(1 << 12))),
+]
+
+
 def drawing(link):
     grid = gen_qr.squares(link)
     n = len(grid)
@@ -193,13 +225,20 @@ def main():
         g = Descent(seed + 1000, kills=r.uniform(3.5, 9), falls=r.uniform(0, .2), home=r.choice((40, 60, 80, 95)), curious=r.uniform(0, 1.5), aim=r.uniform(.3, .95), gentle=r.random() < .2,
                     wants=r.choice(([], [LAMP] * 3, [COAT, LAMP, PICK] * 3)), flares=r.random(), heals=r.random(), stop=r.choice((1, 2, 3, 4, 5, 5, 5)), code=None)
         runs.append([g.link(), g.books()])
+    maps, extra = [survey(*a) for _, _, a in SURVEYS], random.Random(7)
+    more = [f'<li><a href="./?look#{link}">{html.escape(name)}</a><span>{html.escape(what)}</span>{drawing(link)}</li>' for (name, what, _), (link, _) in zip(SURVEYS, maps)]
+    for seed in range(20):
+        maps.append(survey(seed, {n: extra.randint(1, 5) for n in extra.sample(NAMES, extra.randint(1, 6))}, extra.randint(0, 5), extra.randrange(32), extra.randrange(1 << 15)))
     (HERE / "build").mkdir(exist_ok=True)
+    (HERE / "build" / "surveys.json").write_text(json.dumps(maps))
     (HERE / "build" / "descents.json").write_text(json.dumps(runs))
     (HERE / "site" / "last-lamp-down" / "samples.html").write_text(f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulated descents</title><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../shell.css"><link rel="stylesheet" href="game.css">
 <body class="page-last-lamp-down"><header class="top"><div class="wrap"><a class="brand" href="./">Last Lamp Down: your round-book</a></div></header>
 <main class="wrap"><h1>Simulated descents</h1><p>Nobody played these. A small program made them from the game's own prices, with guesses for how well each kind of player fights. Open one, or point a phone's camera at its code.</p>
-<ul class="samples">{"".join(items)}</ul></main>
+<ul class="samples">{"".join(items)}</ul>
+<h2>Simulated surveys</h2><p>The map a game draws as Wren walks. These show some of the caverns, so skip them if you would rather find your own way.</p>
+<ul class="samples">{"".join(more)}</ul></main>
 <footer class="wrap small"><p>Made with the help of generative AI models, under the direction of Michael Borck. <a href="../ai-use.html">How AI was used</a>.</p></footer></body></html>
 """)
     for (name, _, _), (link, b) in zip(KINDS, runs):

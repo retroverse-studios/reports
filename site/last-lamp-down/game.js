@@ -2,9 +2,19 @@
 import { el as make } from "../shell.js";
 import { el, s, text, table, count } from "../draw.js";
 import { parse, key } from "./link.js";
-import { title, line, opening, spent, measures, lessons, praise, clock, done, Big } from "./words.js";
+import * as survey from "./survey.js";
+import { title as titled, line as lined, opening, spent, measures, lessons, praise, clock, done, Big } from "./words.js";
 
 const TOOL = ["Pick", "Coat", "Lamp"], FLAME = "M0 -11C3 -6 7 -3 7 3A7 7 0 0 1 -7 3C-7 0 -5 -2 -4 -4C-3 -2 -2 -1 -1 -1C-2 -5 -1 -8 0 -11z";
+
+const title = (r) => (r.survey ? survey.title(r) : titled(r)), line = (r) => (r.survey ? survey.line(r) : lined(r));
+
+// A survey is joined to the one in the book, if there is one. A link somebody sent is only looked at, until it is saved.
+function joined(code, saved) {
+  const old = survey.parse(code) && saved.find((c) => survey.parse(c));
+  return old ? survey.join(old, code) : code;
+}
+const gather = (code, scans, saved) => ({ code: new URLSearchParams(location.search).has("look") ? code : joined(code, saved) });
 
 function fires(r) {                          // five hearths, one under another as they are in the shaft, but lying down
   const g = s("svg", { viewBox: "0 0 500 84", role: "img", class: "fires", "aria-label": r.strata.map((v) => `${v.name}: ${v.lit ? "lit" : "cold"}`).join(". ") });
@@ -48,6 +58,14 @@ function draw(root, r, o) {
   name.setAttribute("aria-label", "A name for this descent");
   name.oninput = () => { root.querySelector(".printed").textContent = name.value.trim() || title(r); o.rename(name.value); };
   h.append(name, el("span", o.name || title(r), "printed"));
+  if (r.survey) {
+    const leaves = survey.draw(r), last = el("p", "", "again"), a = el("a", "The Surveyor's Book: empty sheets to print, and the finished maps");
+    a.href = "https://last-lamp-down.retroverse.studio/survey.html";
+    last.append(a);
+    leaves[0].prepend(el("p", "The round-book of Overhang", "mast"), h);
+    root.replaceChildren(...leaves, last);
+    return;
+  }
   const facts = el("dl", "", "facts"), good = praise(r);
   for (const [k, v] of [["Time below", clock(r.time)], ["Falls", r.falls], ["Trips down", r.trips], ["Creatures beaten", r.kills], ["Cinders won", count(r.gain)], ["Caches opened", `${r.opened} of 15`], ["Verses read", `${r.verses} of 5`], ["Lamp", r.gentle ? "Gentle" : "Full"]]) { const d = el("div"); d.append(el("dt", k), el("dd", String(v))); facts.append(d); }
   cover.append(el("p", "The round-book of Overhang", "mast"), h, fires(r), ...opening(r).map((t) => el("p", t, "said")), facts);
@@ -86,11 +104,14 @@ function draw(root, r, o) {
 }
 
 export default {
-  id: "last-lamp-down", name: "Last Lamp Down", yours: "Your round-book", keep: "This descent is in your round-book now.",
-  parse, key, title, line, draw,
-  sorts: [{ key: "time", label: "Shortest", get: (r) => r.time }, { key: "falls", label: "Fewest falls", get: (r) => r.falls }, { key: "verses", label: "Most verses", get: (r) => -r.verses }],
-  filters: [{ key: "end", label: "Fires", get: title }, { key: "lamp", label: "Lamp", get: (r) => (r.gentle ? "Gentle" : "Full") }],
-  bests(all) {
+  id: "last-lamp-down", name: "Last Lamp Down", yours: "Your round-book", keep: "This is in your round-book now.",
+  parse, key, title, line, draw, gather, joined,
+  newer: (now, old) => !!now.survey && (now.steps > old.steps || now.code !== old.code), caught: "Your survey in the round-book is up to date.",
+  sorts: [{ key: "time", label: "Shortest", get: (r) => (r.survey ? 1e9 : r.time) }, { key: "falls", label: "Fewest falls", get: (r) => (r.survey ? 1e9 : r.falls) }, { key: "verses", label: "Most verses", get: (r) => (r.survey ? 1e9 : -r.verses) }],
+  filters: [{ key: "end", label: "Fires", get: title }, { key: "lamp", label: "Lamp", get: (r) => (r.survey ? "No lamp" : r.gentle ? "Gentle" : "Full") }],
+  bests(both) {
+    const all = both.filter((a) => !a.report.survey);
+    if (!all.length) return [];
     const whole = all.filter((a) => done(a.report) && !a.report.resumed), out = [["Descents", String(all.length), `${all.filter((a) => done(a.report)).length} with all five lit`]];
     if (whole.length) {
       const pick = (get) => whole.reduce((a, b) => (get(b.report) < get(a.report) ? b : a)), quick = pick((r) => r.time), safe = pick((r) => r.falls);
