@@ -14,6 +14,7 @@
 const GAMES = { A: "lot-and-block", B: "many-worlds", C: "phosphor-deep", D: "please-go-on", E: "county-seat", F: "stake-and-claim", G: "arcade", H: "long-haul", T: "points-and-crossings", W: "wake-diver", I: "island", J: "junction", L: "airfield", O: "last-lamp-down", S: "last-spur", M: "pick-and-mix", P: "paddock", R: "roadside" }, code = location.hash.slice(1);
 if (/^[A-Z][\w.-]{7,}$/.test(code) && Object.hasOwn(GAMES, code[0])) location.replace(GAMES[code[0]] + "/#" + code);
 </script>
+<script src="https://2600.retroverse.studio/bar.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="./">Game reports</a><nav><a href="https://2600.retroverse.studio/">The games</a></nav></div></header>
