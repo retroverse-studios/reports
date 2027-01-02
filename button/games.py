@@ -76,7 +76,7 @@ def spec(game, S):
         # The ledger, which comes by itself after the last furnace, and from the town at any time. Fire goes on to the code.
         card = [is_("room", S["R_CARD"])]
         return dict(over=[card], keys=[dict(when=card, press="fire")], done=[is_("room", S["R_REPQR"]), is_("QST", S["QS_FIX"], S["QS_DONE"])], message=[S["RAM_QR"], page()],
-                    making="Your round-book is being written...", ready="Your report is ready. It opens in a new tab, and you can keep it there.")
+                    making="Your Lamplighter’s Log is being written...", ready="Your report is ready. It opens in a new tab, and you can keep it there.")
     raise KeyError(game)
 
 

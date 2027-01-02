@@ -1,9 +1,10 @@
-// Last Lamp Down's report: the round-book of a lamplighter.
+// Last Lamp Down's report: the Lamplighter's Log.
 import { el as make } from "../shell.js";
 import { el, s, text, table, count } from "../draw.js";
 import { parse, key } from "./link.js";
 import * as survey from "./survey.js";
-import { title as titled, line as lined, opening, spent, measures, lessons, praise, clock, done, Big } from "./words.js";
+import { code as saveCode } from "./code.js";
+import { title as titled, line as lined, opening, spent, measures, lessons, praise, stands, below, clock, done, Big } from "./words.js";
 
 const TOOL = ["Pick", "Coat", "Lamp"], FLAME = "M0 -11C3 -6 7 -3 7 3A7 7 0 0 1 -7 3C-7 0 -5 -2 -4 -4C-3 -2 -2 -1 -1 -1C-2 -5 -1 -8 0 -11z";
 
@@ -62,13 +63,13 @@ function draw(root, r, o) {
     const leaves = survey.draw(r), last = el("p", "", "again"), a = el("a", "The Surveyor's Book: empty sheets to print, and the finished maps");
     a.href = "https://last-lamp-down.retroverse.studio/survey.html";
     last.append(a);
-    leaves[0].prepend(el("p", "The round-book of Overhang", "mast"), h);
+    leaves[0].prepend(el("p", "The Lamplighter\u2019s Log", "mast"), h);
     root.replaceChildren(...leaves, last);
     return;
   }
   const facts = el("dl", "", "facts"), good = praise(r);
-  for (const [k, v] of [["Time below", clock(r.time)], ["Falls", r.falls], ["Trips down", r.trips], ["Creatures beaten", r.kills], ["Cinders won", count(r.gain)], ["Caches opened", `${r.opened} of 15`], ["Verses read", `${r.verses} of 5`], ["Lamp", r.gentle ? "Gentle" : "Full"]]) { const d = el("div"); d.append(el("dt", k), el("dd", String(v))); facts.append(d); }
-  cover.append(el("p", "The round-book of Overhang", "mast"), h, fires(r), ...opening(r).map((t) => el("p", t, "said")), facts);
+  for (const [k, v] of [["Time below", clock(r.time)], ["Falls", r.falls], ["Trips down", r.trips], ["Creatures beaten", r.kills], ["Cinders won", count(r.gain)], ["Caches opened", `${r.opened} of ${r.caches.length}`], ["Verses read", `${r.verses} of 5`], ["Lamp", r.gentle ? "Gentle" : "Full"]]) { const d = el("div"); d.append(el("dt", k), el("dd", String(v))); facts.append(d); }
+  cover.append(el("p", "The Lamplighter\u2019s Log", "mast"), h, fires(r), ...opening(r).map((t) => el("p", t, "said")), facts);
   if (good.length) { const ul = el("ul", "", "good"); ul.append(...good.map((t) => el("li", t))); cover.append(ul); }
 
   const way = el("section", "", "leaf");
@@ -97,16 +98,26 @@ function draw(root, r, o) {
   const next = lessons(r);
   if (next.length) { const d = el("div", "", "next"); d.append(el("h2", done(r) ? "For the next lamplighter" : "For the next trip"), ...next.map((t) => el("p", t))); kit.append(d); }
 
+  // where it stands: what stopped her, what is still there, and the way to go on
+  const stand = el("section", "", "leaf"), now = stands(r), left = below(r);
+  if (now.length) {
+    stand.append(el("h2", "Where it stands"), ...now.map((t) => el("p", t)), el("h3", "To go on from here"), el("p", saveCode(r), "save"),
+      el("p", "Choose ENTER A SAVE CODE on the title. It brings back her tools, the lit fires, the verses and the bank, to the nearest eight cinders. What was in her pocket stays below.", "small"));
+  }
+  if (left.length) { const ul = el("ul", "", "left"); ul.append(...left.map((t) => el("li", t))); stand.append(el("h2", "Still down there"), ul); }
+  const map = (o.saved || []).map((c) => survey.parse(c)).find(Boolean), maps = map ? survey.draw(map).slice(1) : [];
+  if (maps.length) maps[0].prepend(el("p", `Her maps, from the survey in this log: ${survey.share(map)}% of the shaft. They show only where she has walked.`, "said"));
+
   const again = el("p", "", "again"), link = el("a", "Play Last Lamp Down");
   link.href = "https://last-lamp-down.retroverse.studio/";
   again.append(link);
-  root.replaceChildren(cover, way, money, kit, again);
+  root.replaceChildren(...[cover, stand.children.length ? stand : null, way, money, kit, ...maps, again].filter(Boolean));
 }
 
 export default {
-  id: "last-lamp-down", name: "Last Lamp Down", yours: "Your round-book", keep: "This is in your round-book now.",
+  id: "last-lamp-down", name: "Last Lamp Down", yours: "Your Lamplighter\u2019s Log", keep: "This is in your log now.",
   parse, key, title, line, draw, gather, joined,
-  newer: (now, old) => !!now.survey && (now.steps > old.steps || now.code !== old.code), caught: "Your survey in the round-book is up to date.",
+  newer: (now, old) => !!now.survey && (now.steps > old.steps || now.code !== old.code), caught: "The survey in your log is up to date.",
   sorts: [{ key: "time", label: "Shortest", get: (r) => (r.survey ? 1e9 : r.time) }, { key: "falls", label: "Fewest falls", get: (r) => (r.survey ? 1e9 : r.falls) }, { key: "verses", label: "Most verses", get: (r) => (r.survey ? 1e9 : -r.verses) }],
   filters: [{ key: "end", label: "Fires", get: title }, { key: "lamp", label: "Lamp", get: (r) => (r.survey ? "No lamp" : r.gentle ? "Gentle" : "Full") }],
   bests(both) {

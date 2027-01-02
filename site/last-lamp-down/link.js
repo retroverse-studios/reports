@@ -8,7 +8,7 @@ const sum = (list) => list.reduce((a, b) => a + b, 0);
 
 export function parse(link) {
   const all = bytes(link), E = all && EDITIONS[all[0]];
-  if (all && all[0] === survey.EDITION) return survey.parse(link);
+  if (all && survey.EDITIONS[all[0]]) return survey.parse(link);
   if (!E || all.length !== 1 + sum(E.parts.map((p) => p[1]))) return null;
   const raw = {};
   let at = 1;
@@ -18,7 +18,7 @@ export function parse(link) {
   const r = {
     code: link, E, tools: raw.tools, bank: one("bank"), gentle: !!raw.gentle[0], resumed: !!raw.resumed[0],
     swings: one("swings"), hits: one("hits"), flares: raw.flares, lostAll: one("lost"), found: one("found"), heals: raw.heals[0],
-    caches: E.strata.flatMap((_, s) => [0, 1, 2].map((k) => bit(raw.caches[0] + 256 * raw.caches[1], s * 3 + k))),
+    caches: E.strata.flatMap((_, s) => [1, 2].map((k) => bit(raw.caches[0] + 256 * raw.caches[1], s * 3 + k))),
     strata: E.strata.map((s, i) => ({ ...s, n: i + 1, lit: bit(raw.lit[0], i), verse: bit(raw.verses[0], i), time: time[i], falls: raw.deaths[i], kills: raw.kills[i], gain: gain[i], burn: burn[i], hurt: raw.hurt[i], trips: raw.trips[i], at: fires[i] })),
     bought: raw.ups.map((v, i) => ({ tool: v - 1, at: when[i] })).filter((b) => b.tool >= 0),
   };

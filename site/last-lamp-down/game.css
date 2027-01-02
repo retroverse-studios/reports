@@ -1,4 +1,4 @@
-/* The round-book of Overhang, read by lamplight. */
+/* The Lamplighter's Log, read by lamplight. */
 .page-last-lamp-down { --ground:#0d1019; --card:#1b1d29; --ink:#f0e7d2; --soft:#b3aa98; --line:#3b3a46; --go:#ffc65a; --game:#e2762b; --leaf:#17171f; --flame:#ffc65a; --cold:#33323d; --old:'IM Fell English', Georgia, serif; background:var(--ground); }
 .page-last-lamp-down .top { background:#06080e; }
 .page-last-lamp-down .btn, .page-last-lamp-down select { border-color:#5b5866; }
@@ -41,3 +41,5 @@
 .last-lamp-down .mark.cache.done .solid, .last-lamp-down .mark.verse.done .solid { fill:none; } .last-lamp-down .mark.cache.done .cut, .last-lamp-down .mark.verse.done .cut { stroke:var(--hue); } .last-lamp-down .mark.water path { stroke:#6fc3ee; } .last-lamp-down .mark.root path { stroke:#7fc06f; }
 .last-lamp-down .cavern text { font:700 11px/1 Barlow, sans-serif; fill:var(--ink); text-anchor:middle; } .last-lamp-down .mid { text-align:center; margin-inline:auto; } .last-lamp-down .left { margin:0; padding-left:1.2rem; }
 @media print { .last-lamp-down .cavern { min-width:0; --rock:#bdb5a6; --air:#fff; --dark:#e9e4d9; --wood:#6a6255; } .last-lamp-down .scroll { overflow:visible; } }
+.last-lamp-down .save { font:700 clamp(2.2rem,9vw,3.2rem)/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing:.16em; color:var(--flame); margin:.2rem 0 .4rem; } .last-lamp-down .leaf > p:not(.said):not(.mast) { max-width:42rem; } .last-lamp-down .leaf h2:not(:first-child) { margin-top:1.8rem; }
+.last-lamp-down .mark.lantern path { stroke:var(--flame); } .last-lamp-down .mark.lantern .solid, .last-lamp-down .mark.lantern .light { fill:var(--flame); }

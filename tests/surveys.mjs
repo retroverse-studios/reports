@@ -23,5 +23,14 @@ for (let i = 1; i < all.length; i++) {
   assert.deepEqual([r.verses, r.caches, r.lit], [set(a[1].verses | b[1].verses, 5), set(a[1].caches | b[1].caches, 15), set(a[1].lit | b[1].lit, 5)]);
   assert.equal(join(r.code, r.code), r.code, "a second scan of the same survey changes it");
 }
+for (const [link, b] of all) {             // a survey from the first cartridge keeps its own maps, and joins a newer one
+  const old = bytes(link);
+  old[0] = 65;
+  const was = parse(letters(old)), now = parse(join(letters(old), link));
+  assert.deepEqual(flat(was), b.walked);
+  assert.equal(was.caverns[5].marks.find((m) => m[0] === "root")[2], 52);
+  assert.equal(now.caverns[5].marks.find((m) => m[0] === "root")[2], 68);
+  assert.deepEqual(flat(now), b.walked);
+}
 assert.equal(share(parse(all[2][0])), 100, "the sample that has been everywhere");
 console.log(`${all.length} surveys of Last Lamp Down read back and joined`);

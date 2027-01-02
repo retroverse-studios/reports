@@ -2,7 +2,8 @@
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { parse, key } from "../site/last-lamp-down/link.js";
-import { title, line, opening, spent, measures, lessons, praise } from "../site/last-lamp-down/words.js";
+import { title, line, opening, spent, measures, lessons, praise, stands, below } from "../site/last-lamp-down/words.js";
+import { code } from "../site/last-lamp-down/code.js";
 
 const runs = JSON.parse(readFileSync(new URL("../build/descents.json", import.meta.url))), total = (a) => a.reduce((x, y) => x + y, 0);
 const kinds = new Set();
@@ -22,7 +23,9 @@ for (const [link, b] of runs) {
     assert.equal(total(out.map((v) => v[1])), r.gain, `the books: ${link}`);
     assert.equal(rest ? rest[1] : 0, b.kept + b.part, `what is left: ${link}`);
   }
-  const said = [title(r), line(r), ...opening(r), ...out.flat(), ...measures(r).flat(), ...lessons(r), ...praise(r)].map(String);
+  const said = [title(r), line(r), ...opening(r), ...out.flat(), ...measures(r).flat(), ...lessons(r), ...praise(r), ...stands(r), ...below(r)].map(String);
+  assert.equal(code(r), b.code, `the save code: ${link}`);
+  assert.equal(stands(r).length === 0, r.lit === 5);
   for (const t of said) assert(t && !/undefined|NaN|null|Infinity|\[object|=>/.test(t), `${t}: ${link}`);
   lessons(r).forEach((t) => kinds.add(t.replace(/[\d,]+/g, "#").slice(0, 24)));
   assert(lessons(r).length <= 3);

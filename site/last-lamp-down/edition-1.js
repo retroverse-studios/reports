@@ -17,7 +17,7 @@ export default {
   lasts: [5, 6, 8, 10],                    // seconds to a cinder, for each lamp
   flares: ["Dart", "Updraft", "Ward", "Bloom"],
   flare: 5, heal: 10, carry: 99,
-  caches: 15,
+  caches: 10,                              // two in each part, in its second and third caverns. The link has a bit for all fifteen
   // what each part of the link is, and how many bytes: tools/report.py in the lamp-down repo writes them in this order
   parts: [["tools", 3], ["lit", 1], ["bank", 2], ["caches", 2], ["verses", 1], ["gentle", 1], ["resumed", 1], ["time", 10], ["deaths", 5], ["kills", 5], ["gain", 10],
     ["burn", 10], ["hurt", 5], ["trips", 5], ["swings", 2], ["hits", 2], ["flares", 4], ["lost", 2], ["found", 2], ["heals", 1], ["fires", 10], ["ups", 9], ["upt", 18]],

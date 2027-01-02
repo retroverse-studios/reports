@@ -20,6 +20,7 @@ sys.path.insert(0, str(GAME / "tools"))
 import gen_qr  # noqa: E402
 import report  # noqa: E402
 sys.path.insert(0, str(GAME / "model"))
+import last_lamp_reference as ref  # noqa: E402
 from gen_levels import NAMES, Level  # noqa: E402
 from physics import FLOOR, ROW_OF, STOREY, Strip  # noqa: E402
 
@@ -77,7 +78,7 @@ class Descent:
             self.found += self.lantern
             self.waste += max(0, self.cind + self.lantern - CARRY)
             self.cind, self.lantern = min(CARRY, self.cind + self.lantern), 0
-        for k in range(3):
+        for k in (1, 2):                        # the first cavern of a part has none
             b = s * 3 + k
             if self.r.random() < self.curious * secs / 300 and not self.v["caches"][b >> 3] >> (b & 7) & 1:
                 self.v["caches"][b >> 3] |= 1 << (b & 7)
@@ -151,7 +152,7 @@ class Descent:
                     bank=self.bank, kept=self.cind + self.lantern + self.waste, fed=sum(self.fed), part=sum(f for f in self.fed if 0 < f) - sum(FIRE[i] for i in range(5) if self.fires[i]),
                     tooled=sum(self.price()), tools=self.tools, ups=[list(u) for u in self.ups], falls=self.v["deaths"], kills=self.v["kills"], hurt=self.v["hurt"], trips=self.v["trips"],
                     verses=bin(self.v["verses"][0]).count("1"), opened=sum(bin(b).count("1") for b in self.v["caches"]), flares=self.v["flares"], heals=self.v["heals"][0],
-                    lit=self.v["lit"][0], gentle=self.gentle, resumed=bool(self.v["resumed"][0]))
+                    code=ref.encode(self.tools, self.v["verses"][0], self.v["lit"][0], self.bank), lit=self.v["lit"][0], gentle=self.gentle, resumed=bool(self.v["resumed"][0]))
 
     def price(self):
         have = [n - sum(u[0] - 1 == t for u in self.ups) for t, n in enumerate(self.tools)]
@@ -213,34 +214,42 @@ def drawing(link):
     return f'<svg class="qr" viewBox="0 0 {n + 8} {n + 8}" role="img" aria-label="QR code of this descent"><path fill="#fff" d="M0 0h{n + 8}v{n + 8}H0z"/><path d="{d}"/></svg>'
 
 
+def samples():
+    """The page of samples: the eight games in the book Eight Descents, which programs played on the cartridge."""
+    import descent_words
+    data = json.loads((GAME / "book" / "descents.json").read_text())
+    items = []
+    for c in descent_words.chapters(data):
+        g = data["eight"][c["key"]]
+        items.append(f'<li><a href="./?look#{g["link"]}">{html.escape(c["title"])}</a><span>{html.escape(c["line"])} <a href="./?look#{g["survey"]}">Her survey</a></span>{drawing(g["link"])}</li>')
+    (HERE / "site" / "last-lamp-down" / "samples.html").write_text(f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight descents</title><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../shell.css"><link rel="stylesheet" href="game.css">
+<body class="page-last-lamp-down"><header class="top"><div class="wrap"><a class="brand" href="./">Last Lamp Down: your Lamplighter’s Log</a></div></header>
+<main class="wrap"><h1>Eight descents</h1><p>Programs played these on the cartridge itself, with the joystick and nothing else. Each has its own habits. Open one, or point a phone's camera at its code. The surveys show where things lie, so skip them if you would rather find your own way.</p>
+<p>The book <a href="https://last-lamp-down.retroverse.studio/eight-descents.html">Eight Descents</a> follows each of them down and says what it cost.</p>
+<ul class="samples">{"".join(items)}</ul></main>
+<footer class="wrap small"><p>Made with the help of generative AI models, under the direction of Michael Borck. <a href="../ai-use.html">How AI was used</a>.</p></footer></body></html>
+""")
+
+
 def main():
-    runs, items = [], []
+    runs = []
     for name, what, kw in KINDS:
         g = Descent(**kw)
         link = g.link()
         runs.append([link, g.books()])
-        items.append(f'<li><a href="./?look#{link}">{html.escape(name)}</a><span>{html.escape(what)}</span>{drawing(link)}</li>')
     for seed in range(200):
         r = random.Random(seed)
         g = Descent(seed + 1000, kills=r.uniform(3.5, 9), falls=r.uniform(0, .2), home=r.choice((40, 60, 80, 95)), curious=r.uniform(0, 1.5), aim=r.uniform(.3, .95), gentle=r.random() < .2,
                     wants=r.choice(([], [LAMP] * 3, [COAT, LAMP, PICK] * 3)), flares=r.random(), heals=r.random(), stop=r.choice((1, 2, 3, 4, 5, 5, 5)), code=None)
         runs.append([g.link(), g.books()])
     maps, extra = [survey(*a) for _, _, a in SURVEYS], random.Random(7)
-    more = [f'<li><a href="./?look#{link}">{html.escape(name)}</a><span>{html.escape(what)}</span>{drawing(link)}</li>' for (name, what, _), (link, _) in zip(SURVEYS, maps)]
     for seed in range(20):
         maps.append(survey(seed, {n: extra.randint(1, 5) for n in extra.sample(NAMES, extra.randint(1, 6))}, extra.randint(0, 5), extra.randrange(32), extra.randrange(1 << 15)))
     (HERE / "build").mkdir(exist_ok=True)
     (HERE / "build" / "surveys.json").write_text(json.dumps(maps))
     (HERE / "build" / "descents.json").write_text(json.dumps(runs))
-    (HERE / "site" / "last-lamp-down" / "samples.html").write_text(f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulated descents</title><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../shell.css"><link rel="stylesheet" href="game.css">
-<body class="page-last-lamp-down"><header class="top"><div class="wrap"><a class="brand" href="./">Last Lamp Down: your round-book</a></div></header>
-<main class="wrap"><h1>Simulated descents</h1><p>Nobody played these. A small program made them from the game's own prices, with guesses for how well each kind of player fights. Open one, or point a phone's camera at its code.</p>
-<ul class="samples">{"".join(items)}</ul>
-<h2>Simulated surveys</h2><p>The map a game draws as Wren walks. These show some of the caverns, so skip them if you would rather find your own way.</p>
-<ul class="samples">{"".join(more)}</ul></main>
-<footer class="wrap small"><p>Made with the help of generative AI models, under the direction of Michael Borck. <a href="../ai-use.html">How AI was used</a>.</p></footer></body></html>
-""")
+    samples()
     for (name, _, _), (link, b) in zip(KINDS, runs):
         print(f"{name}: {len(link)} letters, {sum(b['time']) // 60} min, falls {sum(b['falls'])}, won {sum(b['gain'])}, burned {sum(b['burn'])}, verses {b['verses']}, tools {b['tools']}")
 

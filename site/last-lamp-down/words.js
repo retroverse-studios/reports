@@ -23,6 +23,27 @@ export function opening(r) {                 // two or three sentences for the c
   return out;
 }
 
+export function stands(r) {                  // what stopped her, and what comes next. Nothing once the last is lit
+  if (done(r)) return [];
+  const out = [], next = r.strata.find((v) => !v.lit), worst = most(r.strata, (v) => v.falls), fire = `It takes ${next.fire} cinders, less whatever it has been fed`;
+  if (r.falls) out.push(worst.falls === r.falls ? `${r.falls === 1 ? "Her one fall was" : `All ${num(r.falls)} of her falls were`} in ${short(worst.name)}.` : `${Big(num(worst.falls))} of her ${num(r.falls)} falls were in ${short(worst.name)}.`);
+  out.push(`The next cold furnace is in ${short(next.name)}. ${fire}, and there ${r.bank === 1 ? "is" : "are"} ${r.bank ? count(r.bank) : "none"} in the bank.`);
+  return out;
+}
+
+export function below(r) {                   // what is left behind, in the parts she has been to
+  const out = [], each = r.caches.length / r.strata.length, been = r.strata.filter((v) => v.time || v.lit);
+  for (const v of been) {
+    const shut = r.caches.slice((v.n - 1) * each, v.n * each).filter((c) => !c).length, parts = [];
+    if (!v.verse) parts.push("a verse-stone not read");
+    if (shut) parts.push(`${s(shut, "cache")} not opened`);
+    if (parts.length) out.push(`${v.name}: ${and(parts)}.`);
+  }
+  const deepest = been[been.length - 1];
+  if (deepest && deepest.n < r.strata.length) out.push(`Below ${short(deepest.name)}: nobody has been, so nobody can say.`);
+  return out;
+}
+
 export function spent(r) {                   // where the cinders went: [what, how many]
   const rows = [["Burned in the lamp, with what water and wind took", r.burn], ["Fed to furnaces", r.fed], ["Paid to the smith", r.tooled], ["Flares", r.flared], ["Healing", r.healed], ["Gone in falls", r.lost]];
   if (!r.resumed) {
@@ -52,7 +73,7 @@ export function lessons(r) {                 // for next time: three at the most
   if (r.swings >= 50 && r.hits < .4 * r.swings) say(45, `${Math.round(100 - 100 * r.hits / r.swings)} swings in a hundred hit nothing. Let them walk on to the pick.`);
   if (!r.resumed && !r.bought.length && r.time > 600) say(60, "The smith sold nothing. The first step of a lamp costs thirty and makes every cinder last a second longer.");
   else if (!r.resumed && r.bought.length > 1 && r.bought.findIndex((b) => b.tool === 2) < 0) say(55, "The lamp was never bettered. It is the only tool that pays for itself.");
-  if (r.opened <= 5 && r.lit >= 3 && !r.resumed) say(50, `${Big(s(E.caches - r.opened, "cache"))} ${E.caches - r.opened === 1 ? "is" : "are"} still shut. They hold 12 cinders at the top of the shaft and 24 at the bottom.`);
+  if (r.opened <= 3 && r.lit >= 3 && !r.resumed) say(50, `${Big(s(E.caches - r.opened, "cache"))} ${E.caches - r.opened === 1 ? "is" : "are"} still shut. They hold 12 cinders at the top of the shaft and 24 at the bottom.`);
   if (!r.flared && r.lit > 1) say(20, "No flare was ever used. The Updraft lifts her a whole floor for five cinders.");
   if (r.verses < 5 && done(r)) { const v = r.strata.filter((x) => !x.verse).map((x) => short(x.name)); say(15, `There ${v.length === 1 ? "is a verse-stone" : "are verse-stones"} still to read in ${and(v)}.`); }
   return out.sort((a, b) => b[0] - a[0]).slice(0, 3).map((v) => v[1]);
@@ -62,7 +83,7 @@ export function praise(r) {                  // marks in the margin: what was do
   const out = [];
   if (done(r) && !r.falls) out.push("Never carried home");
   if (r.verses === 5) out.push("Knows the whole song");
-  if (r.opened === 15) out.push("Every cache");
+  if (r.opened === r.caches.length) out.push("Every cache");
   if (r.tools.every((v) => v === 3)) out.push("The smith's best customer");
   if (done(r) && !r.resumed && !r.bought.length) out.push("Her own old tools");
   if (r.swings >= 50 && r.hits >= .75 * r.swings) out.push("Wastes no swing");

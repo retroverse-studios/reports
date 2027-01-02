@@ -63,7 +63,7 @@ function draw() {
   if (open) {
     document.title = `${open.name || G.title(open.report)}: ${G.name}`;
     $("report").className = G.id;
-    G.draw($("report"), open.report, { name: open.name, most: history.MOST, rename });
+    G.draw($("report"), open.report, { name: open.name, most: history.MOST, rename, saved: saved().map((r) => r.code) });
   }
   $("book").hidden = !open || !G.book || !G.book(open.report);
   $("print").textContent = $("book").hidden ? "Print, or save as PDF" : "Print the report only";
