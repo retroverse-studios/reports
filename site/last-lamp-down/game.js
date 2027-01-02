@@ -80,7 +80,7 @@ function draw(root, r, o) {
   if (next.length) { const d = el("div", "", "next"); d.append(el("h2", done(r) ? "For the next lamplighter" : "For the next trip"), ...next.map((t) => el("p", t))); kit.append(d); }
 
   const again = el("p", "", "again"), link = el("a", "Play Last Lamp Down");
-  link.href = "https://last-lamp.retroverse.studio/";
+  link.href = "https://last-lamp-down.retroverse.studio/";
   again.append(link);
   root.replaceChildren(cover, way, money, kit, again);
 }
